@@ -1,0 +1,122 @@
+---
+import SectionHeading from '@/components/layout/SectionHeading.astro';
+import type { HomePageContent, InsightPreview, SiteIdentity } from '@/types/content';
+
+interface Props {
+  insightsCopy: HomePageContent['insights'];
+  closingCopy: HomePageContent['closing'];
+  insights: InsightPreview[];
+  siteIdentity: SiteIdentity;
+}
+
+const { insightsCopy, closingCopy, insights, siteIdentity } = Astro.props;
+---
+
+<section aria-labelledby="insights-heading" class="py-[var(--space-section)]">
+  <div class="axxend-container space-y-20">
+    <!-- Insights Previews (Inactive Links in Phase 1) -->
+    <div class="space-y-10">
+      <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+        <SectionHeading
+          eyebrow={insightsCopy.eyebrow}
+          heading={insightsCopy.heading}
+          headingId="insights-heading"
+        />
+        <p class="max-w-md text-xs leading-relaxed text-[var(--text-muted)]">
+          {insightsCopy.phaseNotice}
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        {
+          insights.map((article) => (
+            <article class="group overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-card)]">
+              <div class="aspect-[16/9] overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--surface-inset)]">
+                <img
+                  src={article.image}
+                  alt={article.imageAlt}
+                  width={740}
+                  height={412}
+                  loading="lazy"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+              <div class="space-y-3 p-6">
+                <div class="flex items-center justify-between gap-3 text-xs">
+                  <span class="font-mono uppercase tracking-[0.14em] text-[var(--accent-secondary-text)]">
+                    {article.category}
+                  </span>
+                  <time datetime={article.publishedDate} class="font-mono text-[var(--text-muted)]">
+                    {article.publishedDate}
+                  </time>
+                </div>
+
+                <h3 class="font-display text-xl font-semibold leading-snug text-[var(--text-primary)]">
+                  {article.title}
+                </h3>
+
+                <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {article.excerpt}
+                </p>
+
+                <div class="pt-2">
+                  <span
+                    aria-disabled="true"
+                    data-nav-inactive="true"
+                    class="nav-item-inactive inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-muted)]"
+                  >
+                    Full Article Reader — Scheduled for Phase 2
+                  </span>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Closing Statement -->
+    <div
+      class="relative overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] p-8 sm:p-14"
+    >
+      <div class="relative z-10 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+        <div class="max-w-2xl space-y-4">
+          <p
+            class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-secondary-text)]"
+          >
+            {closingCopy.eyebrow}
+          </p>
+          <h2
+            class="font-display text-[length:var(--text-display)] font-semibold leading-[1.05] text-[var(--text-primary)]"
+          >
+            {closingCopy.headline}
+          </h2>
+          <p class="text-base leading-relaxed text-[var(--text-secondary)]">
+            {closingCopy.description}
+          </p>
+        </div>
+
+        <div class="space-y-3 lg:text-right">
+          <div class="flex flex-wrap gap-3 lg:justify-end">
+            <span
+              aria-disabled="true"
+              data-nav-inactive="true"
+              class="nav-item-inactive inline-flex min-h-12 items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-6 py-3 text-sm font-semibold text-[var(--text-muted)]"
+            >
+              {closingCopy.inactiveCtaLabel}
+            </span>
+            <a
+              href="/products/"
+              class="inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--accent-primary-fill)] px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+            >
+              <span>Explore Products Exhibition</span>
+            </a>
+          </div>
+          <p class="max-w-sm text-xs text-[var(--text-muted)] lg:ml-auto">
+            Direct office contact: {siteIdentity.phone} · {siteIdentity.email}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

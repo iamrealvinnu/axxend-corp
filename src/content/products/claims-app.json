@@ -1,0 +1,40 @@
+{
+  "id": "claims-app",
+  "slug": "claims-app",
+  "name": "Claims App",
+  "shortDescription": "Streamlines corporate claims submissions and multi-stage approval workflows with full status tracking and compliance audit trails.",
+  "longDescription": "The Claims App replaces fragmented manual claims submissions with a transparent, structured approval lifecycle. Employees submit requests digitally, approvers act with clear accountability, and finance or compliance teams gain real-time status visibility and a complete audit trail.",
+  "category": "Enterprise Operations",
+  "tagline": "Easier handling of claims requests and approvals.",
+  "features": [
+    "Structured digital claims request submission",
+    "Configurable multi-stage approval routing",
+    "Integration-ready API architecture for ERP and finance sync",
+    "Real-time request status updates for requesters and reviewers",
+    "Complete immutable audit trail for compliance oversight"
+  ],
+  "benefits": [
+    "Eliminates lost paper claims and email approval delays",
+    "Strengthens financial transparency and audit readiness",
+    "Delivers intuitive self-service experience for staff"
+  ],
+  "useCases": [
+    "Expense, operational, and reimbursement claim workflows",
+    "Branch-to-headquarters approval routing in financial institutions",
+    "Compliance audits requiring end-to-end decision traceability"
+  ],
+  "image": "/images/insights/scalable-it.webp",
+  "imageAlt": "Illustrative claims submission and approval audit workflow",
+  "accentToken": "enterprise",
+  "featured": false,
+  "displayOrder": 4,
+  "status": "published",
+  "demoTemplate": "claims",
+  "suiteGroup": "enterprise-suite",
+  "anchorId": "claims-app",
+  "seo": {
+    "title": "Claims App — Enterprise Applications | Axxend",
+    "description": "Enterprise claims submission, approval routing, real-time tracking, and audit trail software."
+  },
+  "officialUrl": "https://axxendcorp.com/enterprise-solutions/"
+}

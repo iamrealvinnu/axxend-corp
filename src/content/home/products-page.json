@@ -1,0 +1,36 @@
+{
+  "hero": {
+    "eyebrow": "PRODUCT EXHIBITION",
+    "headlineLine1": "Built for the real world.",
+    "headlineLine2": "Engineered for what comes next.",
+    "supportingText": "Explore intelligent digital products designed to simplify operations, connect people and help organizations move forward with confidence."
+  },
+  "universe": {
+    "eyebrow": "PRODUCT UNIVERSE",
+    "heading": "Four pillars across healthcare, access, intelligence, and enterprise flow",
+    "description": "Select a flagship platform or the Enterprise Applications suite to jump straight into its interactive stage and capabilities."
+  },
+  "enterpriseSection": {
+    "eyebrow": "MODULAR ENTERPRISE SUITE",
+    "heading": "Enterprise Applications built for internal velocity",
+    "description": "Six focused operational tools that replace fragmented spreadsheets, paper forms, and unstructured email threads with auditable workflows."
+  },
+  "discovery": {
+    "eyebrow": "CATALOGUE DISCOVERY",
+    "heading": "Filter and inspect every product",
+    "description": "Dynamically generated from Axxend's structured product collection. Select any product to launch Spotlight Mode and test its interactive blueprint.",
+    "emptyTitle": "No matching products found",
+    "emptyDescription": "Reset your category filter or clear the search query to inspect the full Axxend product catalogue."
+  },
+  "closing": {
+    "eyebrow": "PRODUCT ENGINEERING PHILOSOPHY",
+    "headline": "Designed for adoption. Built for governance.",
+    "description": "Every platform in the Axxend portfolio reflects over a decade of systems integration—prioritizing clarity for end users and auditability for enterprise teams.",
+    "inactiveCtaLabel": "Contact Sales (Phase 2)",
+    "inactiveNotice": "Sales inquiry forms open in Phase 2. Product demos above run purely on fictional, non-identifiable sample data."
+  },
+  "seo": {
+    "title": "Products — Axxend Corporation",
+    "description": "Interactive exhibition of Axxend Corporation's digital products: Healthneutron, iVisit, Stratify, and Enterprise Applications."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "bosch",
+  "name": "Robert Bosch Limited",
+  "sector": "Engineering & Industrial Technology",
+  "logoPath": "/images/clients/bosch.jpg",
+  "alt": "Bosch logo",
+  "displayOrder": 11
+}

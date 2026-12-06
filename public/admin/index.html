@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Axxend Corporation — Content Manager</title>
+    <script>
+      (function () {
+        var host = window.location.hostname;
+        var isLocal = host === 'localhost' || host === '127.0.0.1';
+        var link = document.createElement('link');
+        link.rel = 'cms-config-url';
+        link.type = 'text/yaml';
+        link.href = isLocal ? '/admin/config.local.yml' : '/admin/config.yml';
+        document.head.appendChild(link);
+      })();
+    </script>
+  </head>
+  <body>
+    <script src="https://unpkg.com/decap-cms@^3.3.3/dist/decap-cms.js"></script>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "id": "ivisit",
+  "slug": "ivisit",
+  "name": "iVisit",
+  "shortDescription": "Automated visitor and access management platform replacing paper logbooks with fast tablet check-in, host alerts, ID verification, and emergency occupancy visibility.",
+  "longDescription": "iVisit transforms corporate reception from a manual paper bottleneck into a secure, audited front-desk experience. Guests check in on a dedicated tablet interface, capture verified ID and photo credentials, trigger instant SMS or email alerts to hosts, and give security teams real-time building occupancy visibility—including instant emergency roll call.",
+  "category": "Visitor Management",
+  "tagline": "A smarter first impression.",
+  "features": [
+    "Fast digital visitor check-in replacing messy paper logbooks",
+    "Automated instant host notifications via SMS or email",
+    "Visitor identification and tablet photo capture verification",
+    "Live visitor activity log and lobby status visibility",
+    "Emergency occupancy list for rapid evacuation roll call"
+  ],
+  "benefits": [
+    "Protects visitor privacy compared to open paper sign-in sheets",
+    "Reduces lobby congestion and unannounced guest waits",
+    "Delivers verifiable security and compliance accountability"
+  ],
+  "useCases": [
+    "Corporate headquarters and financial institutions managing daily guest arrivals",
+    "Multi-tenant offices coordinating instant host notifications",
+    "Security and compliance teams requiring live emergency roll-call lists"
+  ],
+  "image": "/images/insights/scalable-it.webp",
+  "imageAlt": "Illustrative visitor check-in and security credential workflow for iVisit",
+  "accentToken": "ivisit",
+  "featured": true,
+  "displayOrder": 2,
+  "status": "published",
+  "demoTemplate": "ivisit",
+  "suiteGroup": "flagship",
+  "anchorId": "ivisit",
+  "seo": {
+    "title": "iVisit — Visitor Management System | Axxend",
+    "description": "Digital visitor check-in, host notifications, visitor ID and photo verification, and emergency occupancy visibility."
+  },
+  "officialUrl": "https://axxendcorp.com/ivisit/"
+}

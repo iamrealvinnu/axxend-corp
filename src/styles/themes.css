@@ -1,0 +1,114 @@
+/* ==========================================================================
+   AXXEND CORPORATION — Semantic Dark & Light Theme Tokens
+   Verified for WCAG 2.2 AA contrast and harmony with official Axxend marks.
+   ========================================================================== */
+
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-primary: #060910;
+  --bg-secondary: #0d1525;
+  --surface-elevated: #141e30;
+  --surface-card: rgba(16, 25, 42, 0.78);
+  --surface-glass: rgba(10, 16, 29, 0.82);
+  --surface-inset: #09101d;
+
+  --text-primary: #f4f7fc;
+  --text-secondary: #aab6c8;
+  --text-muted: #8494ad;
+  --text-on-accent: #ffffff;
+  --text-on-secondary-accent: #041917;
+
+  /* Brand & Semantic Accents */
+  --accent-primary: #5271ff;
+  --accent-primary-fill: #3b5bff;
+  --accent-primary-text: #7e96ff;
+  --accent-secondary: #20dcc3;
+  --accent-secondary-text: #3ae8d0;
+  --accent-premium: #dcc49a;
+  --accent-premium-text: #e6d3b1;
+
+  /* Product Showcase Accents */
+  --product-healthneutron: #20dcc3;
+  --product-ivisit: #5271ff;
+  --product-stratify: #dcc49a;
+  --product-enterprise: #7e96ff;
+
+  /* Architectural Borders & Grids */
+  --border-subtle: #263347;
+  --border-strong: #374a66;
+  --grid-line: rgba(82, 113, 255, 0.08);
+  --glow-primary: rgba(82, 113, 255, 0.22);
+  --glow-secondary: rgba(32, 220, 195, 0.16);
+  --glow-premium: rgba(220, 196, 154, 0.16);
+
+  /* Architectural Shadows */
+  --shadow-sm: 0 2px 10px rgba(2, 5, 12, 0.45);
+  --shadow-md: 0 12px 34px -8px rgba(2, 6, 16, 0.65);
+  --shadow-lg: 0 24px 64px -12px rgba(1, 4, 10, 0.8);
+  --shadow-accent: 0 0 36px -6px rgba(82, 113, 255, 0.34);
+
+  /* Client Plate Background for Uniform Raster Logos */
+  --client-plate-bg: #f8fafc;
+  --client-plate-border: #33435b;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --surface-elevated: #eef2f7;
+  --surface-card: rgba(255, 255, 255, 0.92);
+  --surface-glass: rgba(248, 250, 252, 0.88);
+  --surface-inset: #e7edf5;
+
+  --text-primary: #101828;
+  --text-secondary: #475569;
+  --text-muted: #58687f;
+  --text-on-accent: #ffffff;
+  --text-on-secondary-accent: #ffffff;
+
+  /* Harmonized with Axxend Royal Cobalt (#0038A8) & WCAG AA */
+  --accent-primary: #3455db;
+  --accent-primary-fill: #2847c9;
+  --accent-primary-text: #2541b8;
+  --accent-secondary: #007068;
+  --accent-secondary-text: #00665e;
+  --accent-premium: #82612b;
+  --accent-premium-text: #745522;
+
+  /* Product Showcase Accents */
+  --product-healthneutron: #007068;
+  --product-ivisit: #2847c9;
+  --product-stratify: #82612b;
+  --product-enterprise: #3455db;
+
+  /* Architectural Borders & Grids */
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --grid-line: rgba(52, 85, 219, 0.06);
+  --glow-primary: rgba(52, 85, 219, 0.1);
+  --glow-secondary: rgba(0, 112, 104, 0.09);
+  --glow-premium: rgba(130, 97, 43, 0.09);
+
+  /* Light Mode Architectural Shadows */
+  --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-md: 0 12px 30px -6px rgba(16, 24, 40, 0.08), 0 4px 10px -4px rgba(16, 24, 40, 0.04);
+  --shadow-lg: 0 24px 56px -12px rgba(16, 24, 40, 0.14);
+  --shadow-accent: 0 12px 32px -6px rgba(52, 85, 219, 0.22);
+
+  --client-plate-bg: #ffffff;
+  --client-plate-border: #d8e1ec;
+}
+
+/* Smooth theme transition when interactive & not in reduced-motion / lite mode */
+html[data-theme-ready='true']:not([data-reduced-motion='true']):not([data-tier='lite']) body,
+html[data-theme-ready='true']:not([data-reduced-motion='true']):not([data-tier='lite'])
+  .theme-transition {
+  transition:
+    background-color 280ms var(--ease-standard),
+    color 240ms var(--ease-standard),
+    border-color 240ms var(--ease-standard);
+}

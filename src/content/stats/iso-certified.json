@@ -1,0 +1,7 @@
+{
+  "id": "iso-certified",
+  "value": "ISO 27001",
+  "label": "Information Security Certified",
+  "detail": "ISO/IEC 27001:2022 Management System certified through MSECB.",
+  "displayOrder": 2
+}

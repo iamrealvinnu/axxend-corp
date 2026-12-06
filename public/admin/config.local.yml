@@ -1,0 +1,139 @@
+# Local Development Decap CMS Configuration
+# Loaded ONLY on localhost / 127.0.0.1 when running `npm run cms` alongside `npm run dev`.
+
+backend:
+  name: git-gateway
+  branch: main
+
+local_backend: true
+
+media_folder: 'public/images/uploads'
+public_folder: '/images/uploads'
+
+site_url: 'http://localhost:4321'
+display_url: 'http://localhost:4321'
+logo_url: '/brand/axxend-logo-dark.png'
+
+collections:
+  - name: 'site_config'
+    label: 'Site Identity'
+    files:
+      - label: 'Site Identity'
+        name: 'identity'
+        file: 'src/content/site/identity.json'
+        fields:
+          - { label: 'Brand Name', name: 'brandName', widget: 'string' }
+          - { label: 'Tagline', name: 'tagline', widget: 'string' }
+          - { label: 'Description', name: 'description', widget: 'text' }
+          - { label: 'Email', name: 'email', widget: 'string' }
+          - { label: 'Phone', name: 'phone', widget: 'string' }
+          - { label: 'Copyright Year', name: 'copyrightYear', widget: 'number', value_type: 'int' }
+
+  - name: 'pages_content'
+    label: 'Pages Content'
+    files:
+      - label: 'Home Page'
+        name: 'home'
+        file: 'src/content/home/home.json'
+        fields:
+          - label: 'Hero Section'
+            name: 'hero'
+            widget: 'object'
+            fields:
+              - { label: 'Eyebrow', name: 'eyebrow', widget: 'string' }
+              - { label: 'Headline Line 1', name: 'headlineLine1', widget: 'string' }
+              - { label: 'Headline Line 2', name: 'headlineLine2', widget: 'string' }
+              - { label: 'Supporting Text', name: 'supportingText', widget: 'text' }
+
+  - name: 'products'
+    label: 'Products'
+    folder: 'src/content/products'
+    extension: 'json'
+    format: 'json'
+    create: true
+    slug: '{{slug}}'
+    identifier_field: 'name'
+    fields:
+      - { label: 'ID', name: 'id', widget: 'string' }
+      - { label: 'Slug', name: 'slug', widget: 'string' }
+      - { label: 'Product Name', name: 'name', widget: 'string' }
+      - { label: 'Tagline', name: 'tagline', widget: 'string' }
+      - { label: 'Category', name: 'category', widget: 'string' }
+      - { label: 'Short Description', name: 'shortDescription', widget: 'text' }
+      - { label: 'Long Description', name: 'longDescription', widget: 'text' }
+      - {
+          label: 'Features',
+          name: 'features',
+          widget: 'list',
+          field: { label: 'Feature', name: 'feature', widget: 'string' },
+        }
+      - {
+          label: 'Benefits',
+          name: 'benefits',
+          widget: 'list',
+          field: { label: 'Benefit', name: 'benefit', widget: 'string' },
+        }
+      - {
+          label: 'Use Cases',
+          name: 'useCases',
+          widget: 'list',
+          field: { label: 'Use Case', name: 'useCase', widget: 'string' },
+        }
+      - { label: 'Image', name: 'image', widget: 'image' }
+      - { label: 'Image Alt Text', name: 'imageAlt', widget: 'string' }
+      - {
+          label: 'Accent Token',
+          name: 'accentToken',
+          widget: 'select',
+          options: ['healthneutron', 'ivisit', 'stratify', 'enterprise'],
+          default: 'enterprise',
+        }
+      - {
+          label: 'Suite Group',
+          name: 'suiteGroup',
+          widget: 'select',
+          options: ['flagship', 'enterprise-suite'],
+          default: 'enterprise-suite',
+        }
+      - {
+          label: 'Demo Template',
+          name: 'demoTemplate',
+          widget: 'select',
+          options:
+            [
+              'healthneutron',
+              'ivisit',
+              'stratify',
+              'claims',
+              'mail-to-sms',
+              'leave-management',
+              'memo',
+              'procurement',
+              'career-fair',
+              'generic',
+            ],
+          default: 'generic',
+        }
+      - { label: 'Anchor ID', name: 'anchorId', widget: 'string' }
+      - { label: 'Featured on Home', name: 'featured', widget: 'boolean', default: false }
+      - {
+          label: 'Display Order',
+          name: 'displayOrder',
+          widget: 'number',
+          value_type: 'int',
+          default: 10,
+        }
+      - {
+          label: 'Publication Status',
+          name: 'status',
+          widget: 'select',
+          options: ['published', 'draft'],
+          default: 'published',
+        }
+      - { label: 'Official Reference URL', name: 'officialUrl', widget: 'string' }
+      - label: 'SEO Metadata'
+        name: 'seo'
+        widget: 'object'
+        fields:
+          - { label: 'Title', name: 'title', widget: 'string' }
+          - { label: 'Description', name: 'description', widget: 'text' }

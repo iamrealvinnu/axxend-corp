@@ -1,0 +1,45 @@
+{
+  "brandName": "Axxend Corporation",
+  "legalName": "Axxend Corporation",
+  "internalDirection": "AXXEND — Intelligence in Motion",
+  "tagline": "Engineering intelligence. Delivering impact.",
+  "description": "Axxend brings artificial intelligence, software engineering, and enterprise technology together to transform ambitious ideas into intelligent digital products and stronger businesses.",
+  "defaultTitle": "Axxend Corporation — Intelligence in Motion",
+  "email": "info@axxendcorp.com",
+  "phone": "+233 55 930 6410",
+  "whatsappUrl": "https://wa.me/233559306410",
+  "copyrightYear": 2026,
+  "certification": {
+    "name": "ISO/IEC 27001:2022 Certified",
+    "issuer": "MSECB",
+    "badgePath": "/images/certifications/iso-27001-badge.png",
+    "badgeAlt": "ISO/IEC 27001:2022 Management System MSECB Certified badge"
+  },
+  "socials": [
+    {
+      "platform": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/company/axxend-corp/"
+    },
+    {
+      "platform": "twitter",
+      "label": "X (Twitter)",
+      "url": "https://twitter.com/axxend_corp"
+    },
+    {
+      "platform": "facebook",
+      "label": "Facebook",
+      "url": "https://www.facebook.com/AxxendCorp/"
+    },
+    {
+      "platform": "instagram",
+      "label": "Instagram",
+      "url": "https://www.instagram.com/axxend_corp/"
+    }
+  ],
+  "seo": {
+    "siteUrl": "https://axxendcorp.com",
+    "ogImage": "/brand/axxend-logo-dark.png",
+    "twitterHandle": "@axxend_corp"
+  }
+}

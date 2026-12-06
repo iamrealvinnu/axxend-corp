@@ -1,0 +1,191 @@
+---
+import '@/styles/global.css';
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import { SiteHeader } from '@/components/navigation/SiteHeader';
+import { contentProvider } from '@/lib/content/astro-provider';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  structuredData?: Array<Record<string, unknown>>;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = '/',
+  ogImage,
+  structuredData = [],
+  noindex = false,
+} = Astro.props;
+
+const [identity, navigation, offices] = await Promise.all([
+  contentProvider.getSiteIdentity(),
+  contentProvider.getNavigation(),
+  contentProvider.getOffices(),
+]);
+
+const pageTitle = title ?? identity.defaultTitle;
+const pageDescription = description ?? identity.description;
+const canonicalUrl = new URL(canonicalPath, identity.seo.siteUrl).toString();
+const resolvedOgImage = new URL(ogImage ?? identity.seo.ogImage, identity.seo.siteUrl).toString();
+const currentPathname = Astro.url.pathname;
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: identity.legalName,
+  url: identity.seo.siteUrl,
+  logo: new URL('/brand/axxend-logo-dark.png', identity.seo.siteUrl).toString(),
+  email: identity.email,
+  telephone: identity.phone,
+  sameAs: identity.socials.map((s) => s.url),
+  address: offices.map((office) => ({
+    '@type': 'PostalAddress',
+    streetAddress: office.address,
+    addressLocality: office.city,
+    addressCountry: office.country,
+  })),
+};
+
+const allSchemas = [organizationSchema, ...structuredData];
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark" data-tier="balanced">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={identity.brandName} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={resolvedOgImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={identity.seo.twitterHandle} />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={resolvedOgImage} />
+
+    <!-- Zero-flash theme & adaptive capability bootstrap -->
+    <script is:inline>
+      (function () {
+        const root = document.documentElement;
+        try {
+          const storedTheme = localStorage.getItem('axxend-theme-preference') || 'system';
+          const sysDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const resolvedTheme =
+            storedTheme === 'dark' || storedTheme === 'light'
+              ? storedTheme
+              : sysDark
+                ? 'dark'
+                : 'light';
+          root.setAttribute('data-theme', resolvedTheme);
+          root.setAttribute('data-theme-preference', storedTheme);
+          root.style.colorScheme = resolvedTheme;
+
+          const storedTier = localStorage.getItem('axxend-experience-tier') || 'auto';
+          const reduced =
+            window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const conn = navigator.connection;
+          const saveData = Boolean(conn && conn.saveData);
+          const net = conn && conn.effectiveType ? String(conn.effectiveType).toLowerCase() : '';
+          const cores = navigator.hardwareConcurrency;
+          const mem = navigator.deviceMemory;
+          const finePointer =
+            window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+          let resolvedTier = 'high';
+          if (storedTier === 'lite' || storedTier === 'balanced' || storedTier === 'high') {
+            resolvedTier = storedTier;
+          } else if (
+            reduced ||
+            saveData ||
+            net === 'slow-2g' ||
+            net === '2g' ||
+            net === '3g' ||
+            (typeof mem === 'number' && mem <= 2) ||
+            (typeof cores === 'number' && cores <= 2)
+          ) {
+            resolvedTier = 'lite';
+          } else if (
+            (typeof cores === 'number' && cores <= 4) ||
+            (typeof mem === 'number' && mem <= 4) ||
+            !finePointer
+          ) {
+            resolvedTier = 'balanced';
+          }
+
+          root.setAttribute('data-tier', resolvedTier);
+          root.setAttribute('data-tier-preference', storedTier);
+          root.setAttribute('data-reduced-motion', reduced ? 'true' : 'false');
+        } catch {
+          root.setAttribute('data-theme', 'dark');
+          root.setAttribute('data-tier', 'balanced');
+        }
+      })();
+    </script>
+
+    {
+      allSchemas.map((schema) => (
+        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
+  </head>
+  <body class="bg-[var(--bg-primary)] text-[var(--text-primary)] antialiased">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <SiteHeader client:load navItems={navigation.primary} currentPathname={currentPathname} />
+
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+
+    <SiteFooter identity={identity} navigation={navigation} offices={offices} />
+
+    <!-- Post-paint transition enablement, OS listener & background tab pausing -->
+    <script is:inline>
+      (function () {
+        const root = document.documentElement;
+        requestAnimationFrame(function () {
+          root.setAttribute('data-theme-ready', 'true');
+        });
+
+        function syncVisibility() {
+          root.setAttribute(
+            'data-page-hidden',
+            document.visibilityState === 'hidden' ? 'true' : 'false',
+          );
+        }
+        syncVisibility();
+        document.addEventListener('visibilitychange', syncVisibility);
+
+        if (window.matchMedia) {
+          const colorQuery = window.matchMedia('(prefers-color-scheme: dark)');
+          if (colorQuery.addEventListener) {
+            colorQuery.addEventListener('change', function (ev) {
+              if ((root.getAttribute('data-theme-preference') || 'system') === 'system') {
+                const next = ev.matches ? 'dark' : 'light';
+                root.setAttribute('data-theme', next);
+                root.style.colorScheme = next;
+              }
+            });
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

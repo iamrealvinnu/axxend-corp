@@ -1,0 +1,93 @@
+{
+  "primary": [
+    {
+      "id": "home",
+      "label": "Home",
+      "href": "/",
+      "active": true
+    },
+    {
+      "id": "services",
+      "label": "Our Services",
+      "href": "#phase-2-services",
+      "active": false,
+      "phaseNote": "Scheduled for future release"
+    },
+    {
+      "id": "products",
+      "label": "Products",
+      "href": "/products/",
+      "active": true
+    },
+    {
+      "id": "company",
+      "label": "Our Company",
+      "href": "#phase-2-company",
+      "active": false,
+      "phaseNote": "Scheduled for future release"
+    },
+    {
+      "id": "faqs",
+      "label": "FAQs",
+      "href": "#phase-2-faqs",
+      "active": false,
+      "phaseNote": "Scheduled for future release"
+    },
+    {
+      "id": "contact",
+      "label": "Get in Touch",
+      "href": "#phase-2-contact",
+      "active": false,
+      "phaseNote": "Scheduled for future release"
+    }
+  ],
+  "footerSections": [
+    {
+      "title": "Platform",
+      "items": [
+        { "label": "Home", "href": "/", "active": true },
+        { "label": "Products Exhibition", "href": "/products/", "active": true },
+        { "label": "Our Services", "href": "#services", "active": false },
+        { "label": "Our Company", "href": "#company", "active": false },
+        { "label": "FAQs", "href": "#faqs", "active": false }
+      ]
+    },
+    {
+      "title": "Products",
+      "items": [
+        { "label": "Healthneutron", "href": "/products/#healthneutron", "active": true },
+        { "label": "iVisit", "href": "/products/#ivisit", "active": true },
+        { "label": "Stratify", "href": "/products/#stratify", "active": true },
+        {
+          "label": "Enterprise Applications",
+          "href": "/products/#enterprise-applications",
+          "active": true
+        }
+      ]
+    },
+    {
+      "title": "Enterprise Solutions",
+      "items": [
+        { "label": "Claims App", "href": "/products/#claims-app", "active": true },
+        { "label": "Mail to SMS Solution", "href": "/products/#mail-to-sms", "active": true },
+        {
+          "label": "Leave Management System",
+          "href": "/products/#leave-management",
+          "active": true
+        },
+        { "label": "Memo App", "href": "/products/#memo-app", "active": true },
+        {
+          "label": "Procurement Request App",
+          "href": "/products/#procurement-request",
+          "active": true
+        },
+        { "label": "Virtual Career Fair", "href": "/products/#virtual-career-fair", "active": true }
+      ]
+    }
+  ],
+  "legalItems": [
+    { "label": "Information Security Policy", "href": "#security-policy", "active": false },
+    { "label": "Privacy Policy", "href": "#privacy-policy", "active": false },
+    { "label": "Terms & Conditions", "href": "#terms", "active": false }
+  ]
+}

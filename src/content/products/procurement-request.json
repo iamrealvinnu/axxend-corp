@@ -1,0 +1,39 @@
+{
+  "id": "procurement-request",
+  "slug": "procurement-request",
+  "name": "Procurement Request App",
+  "shortDescription": "Centralizes purchasing requisitions with unit-based routing, role access controls, supporting document management, and end-to-end audit trails.",
+  "longDescription": "Built to eliminate purchasing delays, bottlenecks, and scattered documentation, the Procurement Request App standardizes requisition intake, enforces unit-based routing and role permissions, tracks approval progress in real time, and attaches supporting vendor documents inside an auditable control trail.",
+  "category": "Enterprise Operations",
+  "tagline": "Streamline procurement, strengthen control.",
+  "features": [
+    "Standardized procurement request creation and intake",
+    "Unit-based approval routing and role access control",
+    "Real-time status tracking across finance and procurement stages",
+    "Centralized vendor document management and compliance audit trail"
+  ],
+  "benefits": [
+    "Prevents unauthorized spend and informal purchasing requests",
+    "Shortens requisition turnaround across departments and finance",
+    "Keeps quotes, invoices, and approval logs together for audit review"
+  ],
+  "useCases": [
+    "Departmental IT, office, and capital equipment requisitioning",
+    "Multi-unit enterprise purchasing governance and budget routing",
+    "Audit-ready procurement documentation and vendor tracking"
+  ],
+  "image": "/images/insights/scalable-it.webp",
+  "imageAlt": "Illustrative procurement requisition and unit-based approval blueprint",
+  "accentToken": "enterprise",
+  "featured": false,
+  "displayOrder": 8,
+  "status": "published",
+  "demoTemplate": "procurement",
+  "suiteGroup": "enterprise-suite",
+  "anchorId": "procurement-request",
+  "seo": {
+    "title": "Procurement Request App — Enterprise Applications | Axxend",
+    "description": "Centralized procurement requisitions, unit-based approval routing, document management, and audit trails."
+  },
+  "officialUrl": "https://axxendcorp.com/enterprise-solutions/"
+}

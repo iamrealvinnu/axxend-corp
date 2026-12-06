@@ -1,0 +1,105 @@
+/* ==========================================================================
+   AXXEND CORPORATION — Motion & Adaptive Performance Styles
+   Tiered Choreography: HIGH | BALANCED | LITE
+   ========================================================================== */
+
+/* Marquee strip for client trust logos — GPU transform only, paused on hover/focus/lite */
+@keyframes axxend-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes axxend-shimmer {
+  0% {
+    background-position: 180% 0;
+  }
+  100% {
+    background-position: -80% 0;
+  }
+}
+
+@keyframes axxend-signal-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.axxend-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 1rem;
+  animation: axxend-marquee 42s linear infinite;
+  will-change: transform;
+}
+
+.axxend-marquee-container:hover .axxend-marquee-track,
+.axxend-marquee-container:focus-within .axxend-marquee-track,
+.axxend-marquee-container[data-paused='true'] .axxend-marquee-track {
+  animation-play-state: paused;
+}
+
+.axxend-shimmer-text {
+  background: linear-gradient(
+    110deg,
+    var(--text-secondary) 0%,
+    var(--text-secondary) 42%,
+    var(--accent-primary-text) 50%,
+    var(--text-secondary) 58%,
+    var(--text-secondary) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: axxend-shimmer 7s linear infinite;
+}
+
+/* Tier & Accessibility Fallbacks (LITE / reduced-motion / tab hidden) */
+html[data-tier='lite'] .axxend-marquee-track,
+html[data-reduced-motion='true'] .axxend-marquee-track,
+html[data-page-hidden='true'] .axxend-marquee-track {
+  animation: none !important;
+  transform: none !important;
+}
+
+html[data-tier='lite'] .axxend-shimmer-text,
+html[data-reduced-motion='true'] .axxend-shimmer-text {
+  animation: none !important;
+  background: none !important;
+  color: var(--accent-primary-text) !important;
+}
+
+html[data-tier='lite'] .axxend-backdrop-blur,
+html[data-reduced-motion='true'] .axxend-backdrop-blur {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background-color: var(--bg-secondary) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .axxend-marquee-track,
+  .axxend-shimmer-text {
+    animation: none !important;
+  }
+
+  .axxend-shimmer-text {
+    background: none !important;
+    color: var(--accent-primary-text) !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}

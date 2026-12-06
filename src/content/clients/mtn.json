@@ -1,0 +1,8 @@
+{
+  "id": "mtn",
+  "name": "MTN",
+  "sector": "Telecommunications",
+  "logoPath": "/images/clients/mtn.jpg",
+  "alt": "MTN logo",
+  "displayOrder": 3
+}

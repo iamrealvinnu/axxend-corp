@@ -1,0 +1,40 @@
+{
+  "id": "leave-management",
+  "slug": "leave-management",
+  "name": "Leave Management System",
+  "shortDescription": "Centralized digital HR platform replacing paper leave forms with configurable entitlement rules, real-time balances, and multi-tier approval dashboards.",
+  "longDescription": "The Leave Management System gives HR teams and managers a single governed platform for employee time-off lifecycles. Configurable leave types and entitlement rules automatically compute real-time balances, trigger structured approval flows, issue automated reminders, and export monthly, quarterly, or annual audit reports.",
+  "category": "Workforce Management",
+  "tagline": "Simplify leave management with ease.",
+  "features": [
+    "Employee self-service leave application portal",
+    "Configurable leave types and policy entitlement rules",
+    "Real-time leave balance calculation and tracking",
+    "Multi-level manager and HR approval flows with reminders",
+    "Role-based access control, audit trails, and periodic reporting exports"
+  ],
+  "benefits": [
+    "Replaces manual spreadsheets and paper sign-off chains",
+    "Ensures consistent HR policy compliance across departments",
+    "Gives managers clear team coverage visibility before approving requests"
+  ],
+  "useCases": [
+    "Annual, sick, and special leave administration across enterprise teams",
+    "HR compliance reporting across monthly, quarterly, and annual cycles",
+    "Distributed branch workforces needing transparent self-service access"
+  ],
+  "image": "/images/insights/scalable-it.webp",
+  "imageAlt": "Illustrative leave entitlement and approval workflow interface",
+  "accentToken": "enterprise",
+  "featured": false,
+  "displayOrder": 6,
+  "status": "published",
+  "demoTemplate": "leave-management",
+  "suiteGroup": "enterprise-suite",
+  "anchorId": "leave-management",
+  "seo": {
+    "title": "Leave Management System — Enterprise Applications | Axxend",
+    "description": "Digital employee leave self-service, entitlement rules, real-time balances, and HR approval dashboards."
+  },
+  "officialUrl": "https://axxendcorp.com/enterprise-solutions/"
+}

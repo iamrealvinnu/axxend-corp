@@ -1,0 +1,8 @@
+{
+  "id": "calbank",
+  "name": "CalBank",
+  "sector": "Banking & Financial Services",
+  "logoPath": "/images/clients/calbank.jpg",
+  "alt": "CalBank Ghana logo",
+  "displayOrder": 8
+}

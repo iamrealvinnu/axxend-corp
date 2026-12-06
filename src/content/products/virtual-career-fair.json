@@ -1,0 +1,39 @@
+{
+  "id": "virtual-career-fair",
+  "slug": "virtual-career-fair",
+  "name": "Virtual Career Fair Solution",
+  "shortDescription": "End-to-end hiring and career event platform managing candidate registration, CV scoring, shortlisting, interview scheduling, and analytics.",
+  "longDescription": "The Virtual Career Fair Solution structures high-volume recruitment from candidate registration and CV upload through pre-screening, structured scoring, shortlisting, appointment scheduling, approval workflows, and live recruitment analytics—delivering a cohesive experience for both hiring teams and applicants.",
+  "category": "Workforce Management",
+  "tagline": "Streamline registration, screening and interviews with ease.",
+  "features": [
+    "Candidate registration portal with profile and CV upload",
+    "Structured candidate screening, CV review, and scoring workflows",
+    "Automated shortlisting and interview appointment scheduling",
+    "Approval workflows, candidate notifications, and recruitment analytics"
+  ],
+  "benefits": [
+    "Handles high applicant volume without spreadsheet bottlenecks",
+    "Standardizes CV evaluation and scoring across hiring panels",
+    "Improves applicant communication with scheduled appointments and status updates"
+  ],
+  "useCases": [
+    "Graduate recruitment drives and enterprise virtual career fairs",
+    "Multi-panel CV screening and structured candidate scoring",
+    "Coordinated interview scheduling and hiring governance reporting"
+  ],
+  "image": "/images/insights/ai-privacy.webp",
+  "imageAlt": "Illustrative virtual career fair candidate pipeline and interview scheduler",
+  "accentToken": "enterprise",
+  "featured": false,
+  "displayOrder": 9,
+  "status": "published",
+  "demoTemplate": "career-fair",
+  "suiteGroup": "enterprise-suite",
+  "anchorId": "virtual-career-fair",
+  "seo": {
+    "title": "Virtual Career Fair Solution — Enterprise Applications | Axxend",
+    "description": "Candidate registration, CV scoring, shortlisting, interview scheduling, and hiring analytics platform."
+  },
+  "officialUrl": "https://axxendcorp.com/enterprise-solutions/"
+}

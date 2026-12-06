@@ -1,0 +1,8 @@
+{
+  "id": "volta-river-authority",
+  "name": "Volta River Authority",
+  "sector": "Energy & Utilities",
+  "logoPath": "/images/clients/vra.jpg",
+  "alt": "Volta River Authority (VRA) logo",
+  "displayOrder": 10
+}

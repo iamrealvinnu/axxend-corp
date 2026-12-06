@@ -1,0 +1,116 @@
+---
+import { ProductDemoRouter } from '@/components/demos/ProductDemoRouter';
+import { SpotlightTriggerButton } from '@/components/products/SpotlightTriggerButton';
+import type { ProductRecord } from '@/types/content';
+
+interface Props {
+  product: ProductRecord;
+  sectionIndex: string;
+  reversed?: boolean;
+}
+
+const { product, sectionIndex, reversed = false } = Astro.props;
+const accentVar = `var(--product-${product.accentToken})`;
+---
+
+<section
+  id={product.anchorId}
+  aria-labelledby={`heading-${product.id}`}
+  class="scroll-mt-24 border-b border-[var(--border-subtle)] py-[var(--space-section-sm)]"
+>
+  <div class="axxend-container">
+    <div class="grid items-start gap-10 lg:grid-cols-12">
+      <!-- Narrative & Verified Capabilities -->
+      <div class:list={['min-w-0 space-y-6 lg:col-span-5', reversed && 'lg:order-2']}>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span
+            class="inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs font-semibold uppercase tracking-[0.14em]"
+            style={`border-color: ${accentVar}; color: ${accentVar};`}
+          >
+            <span>{sectionIndex}</span>
+            <span>·</span>
+            <span>{product.category}</span>
+          </span>
+        </div>
+
+        <div>
+          <h2
+            id={`heading-${product.id}`}
+            class="font-display text-[length:var(--text-display)] font-semibold leading-tight text-[var(--text-primary)]"
+          >
+            {product.name}
+          </h2>
+          <p class="mt-1.5 font-display text-lg font-medium" style={`color: ${accentVar};`}>
+            {product.tagline}
+          </p>
+        </div>
+
+        <p class="text-base leading-relaxed text-[var(--text-secondary)]">
+          {product.longDescription}
+        </p>
+
+        <div class="space-y-3 border-t border-[var(--border-subtle)] pt-4">
+          <p
+            class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]"
+          >
+            Verified Capabilities
+          </p>
+          <ul class="space-y-2">
+            {
+              product.features.map((feature) => (
+                <li class="flex items-start gap-2.5 text-sm text-[var(--text-primary)]">
+                  <span
+                    class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
+                    style={`background-color: ${accentVar};`}
+                    aria-hidden="true"
+                  />
+                  <span>{feature}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <SpotlightTriggerButton client:visible slug={product.slug} productName={product.name} />
+          <a
+            href={product.officialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs font-semibold text-[var(--text-secondary)] underline-offset-4 hover:text-[var(--text-primary)] hover:underline"
+          >
+            Official Reference ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive Conceptual Product Stage -->
+      <div class:list={['min-w-0 space-y-4 lg:col-span-7', reversed && 'lg:order-1']}>
+        <ProductDemoRouter client:visible product={product} />
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div
+            class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4"
+          >
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
+              Key Outcomes
+            </p>
+            <ul class="mt-2 space-y-1.5 text-xs text-[var(--text-secondary)]">
+              {product.benefits.map((b) => <li>• {b}</li>)}
+            </ul>
+          </div>
+          <div
+            class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4"
+          >
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
+              Deployment Contexts
+            </p>
+            <ul class="mt-2 space-y-1.5 text-xs text-[var(--text-secondary)]">
+              {product.useCases.map((u) => <li>• {u}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

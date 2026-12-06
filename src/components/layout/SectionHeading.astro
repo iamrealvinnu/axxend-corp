@@ -1,0 +1,37 @@
+---
+interface Props {
+  eyebrow: string;
+  heading: string;
+  description?: string;
+  align?: 'left' | 'center';
+  headingId?: string;
+}
+
+const { eyebrow, heading, description, align = 'left', headingId } = Astro.props;
+const isCenter = align === 'center';
+---
+
+<div class:list={['space-y-4', isCenter ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl']}>
+  <p
+    class:list={[
+      'inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-primary-text)]',
+      isCenter && 'justify-center',
+    ]}
+  >
+    <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent-secondary)]" aria-hidden="true"></span>
+    <span>{eyebrow}</span>
+  </p>
+  <h2
+    id={headingId}
+    class="font-display text-[length:var(--text-display)] font-semibold leading-[1.08] tracking-tight text-[var(--text-primary)]"
+  >
+    {heading}
+  </h2>
+  {
+    description && (
+      <p class="text-[length:var(--text-body-lg)] leading-relaxed text-[var(--text-secondary)]">
+        {description}
+      </p>
+    )
+  }
+</div>

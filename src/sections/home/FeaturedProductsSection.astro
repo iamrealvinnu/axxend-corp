@@ -1,0 +1,46 @@
+---
+import { FeaturedProductsStage } from '@/components/visualizations/FeaturedProductsStage';
+import type { HomePageContent, ProductRecord } from '@/types/content';
+
+interface Props {
+  copy: HomePageContent['featuredProducts'];
+  products: ProductRecord[];
+}
+
+const { copy, products } = Astro.props;
+const flagshipProducts = products.filter((p) => p.suiteGroup === 'flagship');
+const enterpriseApps = products.filter((p) => p.suiteGroup === 'enterprise-suite');
+---
+
+<section
+  aria-labelledby="featured-products-heading"
+  class="border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-[var(--space-section)]"
+>
+  <div class="axxend-container space-y-12">
+    <div class="max-w-3xl space-y-4">
+      <p
+        class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-primary-text)]"
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent-secondary)]" aria-hidden="true"
+        ></span>
+        <span>{copy.eyebrow}</span>
+      </p>
+      <h2
+        id="featured-products-heading"
+        class="font-display text-[length:var(--text-display)] font-semibold leading-[1.08] tracking-tight text-[var(--text-primary)]"
+      >
+        <span class="block">{copy.headlineLine1}</span>
+        <span class="block text-[var(--accent-premium-text)]">{copy.headlineLine2}</span>
+      </h2>
+      <p class="text-[length:var(--text-body-lg)] leading-relaxed text-[var(--text-secondary)]">
+        {copy.description}
+      </p>
+    </div>
+
+    <FeaturedProductsStage
+      client:visible
+      flagshipProducts={flagshipProducts}
+      enterpriseApps={enterpriseApps}
+    />
+  </div>
+</section>

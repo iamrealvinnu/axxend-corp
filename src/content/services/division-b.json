@@ -1,0 +1,44 @@
+{
+  "id": "foundational-business-support",
+  "divisionCode": "B",
+  "title": "Foundational Business Support",
+  "subtitle": "Secure enterprise foundations, licensing, and managed reliability",
+  "summary": "High-performing software needs dependable infrastructure beneath it. We manage cloud modernization, compliant licensing, and ongoing operational support.",
+  "accentToken": "secondary",
+  "displayOrder": 2,
+  "services": [
+    {
+      "id": "microsoft-solutions",
+      "title": "Microsoft Solutions",
+      "description": "Comprehensive implementation, migration, and licensing optimization across Microsoft 365 and Azure environments for modern enterprise collaboration.",
+      "highlights": [
+        "On-premise to Microsoft 365 cloud migrations",
+        "Azure infrastructure & security optimization",
+        "Right-sized enterprise licensing governance"
+      ],
+      "illustrationKey": "microsoft-cloud"
+    },
+    {
+      "id": "adobe-licensing-esignature",
+      "title": "Adobe Licensing and e-Signature Solutions",
+      "description": "Tailored licensing access across the Adobe creative, document management, and digital e-signature portfolio to keep distributed teams compliant and agile.",
+      "highlights": [
+        "Enterprise Creative Cloud & Acrobat provisioning",
+        "Compliant e-signature document workflows",
+        "Centralized license lifecycle management"
+      ],
+      "illustrationKey": "adobe-esign"
+    },
+    {
+      "id": "managed-services",
+      "title": "Managed Services",
+      "description": "Responsive annual and flexible pay-as-you-go IT engineering support designed to keep critical cloud, cybersecurity, and workplace systems healthy.",
+      "highlights": [
+        "Annual managed service & SLA engineering",
+        "Flexible hourly or prepaid engineering blocks",
+        "Proactive cybersecurity & system continuity"
+      ],
+      "illustrationKey": "managed-nodes"
+    }
+  ]
+}

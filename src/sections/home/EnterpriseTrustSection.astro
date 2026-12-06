@@ -1,0 +1,133 @@
+---
+import type { ClientLogo, HomePageContent } from '@/types/content';
+
+interface Props {
+  trust: HomePageContent['trust'];
+  clients: ClientLogo[];
+}
+
+const { trust, clients } = Astro.props;
+---
+
+<section
+  aria-labelledby="enterprise-trust-heading"
+  class="border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-14 sm:py-16"
+>
+  <div class="axxend-container">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div class="space-y-2">
+        <p
+          class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-primary-text)]"
+        >
+          {trust.eyebrow}
+        </p>
+        <h2
+          id="enterprise-trust-heading"
+          class="font-display text-xl font-semibold text-[var(--text-primary)] sm:text-2xl"
+        >
+          {trust.heading}
+        </h2>
+      </div>
+
+      <button
+        type="button"
+        id="client-marquee-toggle"
+        aria-pressed="false"
+        class="inline-flex w-fit items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-4 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+      >
+        <span
+          id="client-marquee-dot"
+          class="h-2 w-2 rounded-full bg-[var(--accent-secondary)]"
+          aria-hidden="true"></span>
+        <span id="client-marquee-label">Pause Showcase</span>
+      </button>
+    </div>
+
+    <!-- Restrained Moving Strip on Capable Devices, Static Grid in Lite / Reduced Motion -->
+    <div
+      id="client-marquee-container"
+      data-paused="false"
+      class="axxend-marquee-container mt-8 overflow-hidden"
+    >
+      <div class="axxend-marquee-track" id="client-marquee-track">
+        {
+          clients.map((client) => (
+            <figure class="flex w-44 shrink-0 flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-3">
+              <div class="flex h-16 items-center justify-center overflow-hidden rounded-xl border border-[var(--client-plate-border)] bg-[var(--client-plate-bg)] px-3 py-2">
+                <img
+                  src={client.logoPath}
+                  alt={client.alt}
+                  width={160}
+                  height={90}
+                  decoding="async"
+                  class="max-h-12 w-auto object-contain"
+                />
+              </div>
+              <figcaption class="mt-2 truncate text-center text-[11px] font-medium text-[var(--text-muted)]">
+                {client.name}
+              </figcaption>
+            </figure>
+          ))
+        }
+        {
+          clients.map((client) => (
+            <figure
+              aria-hidden="true"
+              data-marquee-duplicate="true"
+              class="flex w-44 shrink-0 flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-3"
+            >
+              <div class="flex h-16 items-center justify-center overflow-hidden rounded-xl border border-[var(--client-plate-border)] bg-[var(--client-plate-bg)] px-3 py-2">
+                <img
+                  src={client.logoPath}
+                  alt=""
+                  width={160}
+                  height={90}
+                  loading="lazy"
+                  class="max-h-12 w-auto object-contain"
+                />
+              </div>
+              <figcaption class="mt-2 truncate text-center text-[11px] font-medium text-[var(--text-muted)]">
+                {client.name}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+
+    <p class="mt-5 text-xs text-[var(--text-muted)]">{trust.disclaimer}</p>
+  </div>
+</section>
+
+<style>
+  html[data-tier='lite'] #client-marquee-track,
+  html[data-reduced-motion='true'] #client-marquee-track {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+
+  html[data-tier='lite'] [data-marquee-duplicate='true'],
+  html[data-reduced-motion='true'] [data-marquee-duplicate='true'],
+  html[data-tier='lite'] #client-marquee-toggle,
+  html[data-reduced-motion='true'] #client-marquee-toggle {
+    display: none;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const toggle = document.getElementById('client-marquee-toggle');
+    const container = document.getElementById('client-marquee-container');
+    const label = document.getElementById('client-marquee-label');
+    if (!toggle || !container || !label) return;
+
+    toggle.addEventListener('click', function () {
+      const paused = container.getAttribute('data-paused') === 'true';
+      const next = !paused;
+      container.setAttribute('data-paused', next ? 'true' : 'false');
+      toggle.setAttribute('aria-pressed', next ? 'true' : 'false');
+      label.textContent = next ? 'Resume Showcase' : 'Pause Showcase';
+    });
+  })();
+</script>

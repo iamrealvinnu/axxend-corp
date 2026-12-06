@@ -1,0 +1,60 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { contentProvider } from '@/lib/content/astro-provider';
+import BusinessIdentitySection from '@/sections/home/BusinessIdentitySection.astro';
+import EcosystemSection from '@/sections/home/EcosystemSection.astro';
+import EngineeringCapabilitiesSection from '@/sections/home/EngineeringCapabilitiesSection.astro';
+import EnterpriseTrustSection from '@/sections/home/EnterpriseTrustSection.astro';
+import FeaturedProductsSection from '@/sections/home/FeaturedProductsSection.astro';
+import GlobalPresenceSection from '@/sections/home/GlobalPresenceSection.astro';
+import HeroSection from '@/sections/home/HeroSection.astro';
+import InsightsClosingSection from '@/sections/home/InsightsClosingSection.astro';
+import WhyAxxendSection from '@/sections/home/WhyAxxendSection.astro';
+
+const [
+  siteIdentity,
+  homeContent,
+  products,
+  services,
+  clients,
+  testimonials,
+  offices,
+  insights,
+  stats,
+] = await Promise.all([
+  contentProvider.getSiteIdentity(),
+  contentProvider.getHomeContent(),
+  contentProvider.getProducts(),
+  contentProvider.getServices(),
+  contentProvider.getClients(),
+  contentProvider.getTestimonials(),
+  contentProvider.getOffices(),
+  contentProvider.getInsights(),
+  contentProvider.getStats(),
+]);
+---
+
+<BaseLayout
+  title={homeContent.seo.title}
+  description={homeContent.seo.description}
+  canonicalPath="/"
+>
+  <HeroSection hero={homeContent.hero} identity={siteIdentity} />
+  <EnterpriseTrustSection trust={homeContent.trust} clients={clients} />
+  <BusinessIdentitySection
+    identityCopy={homeContent.identity}
+    siteIdentity={siteIdentity}
+    stats={stats}
+  />
+  <EcosystemSection ecosystem={homeContent.ecosystem} />
+  <EngineeringCapabilitiesSection copy={homeContent.capabilities} divisions={services} />
+  <FeaturedProductsSection copy={homeContent.featuredProducts} products={products} />
+  <WhyAxxendSection whyCopy={homeContent.whyAxxend} testimonials={testimonials} />
+  <GlobalPresenceSection copy={homeContent.globalPresence} offices={offices} />
+  <InsightsClosingSection
+    insightsCopy={homeContent.insights}
+    closingCopy={homeContent.closing}
+    insights={insights}
+    siteIdentity={siteIdentity}
+  />
+</BaseLayout>

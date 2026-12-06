@@ -1,0 +1,39 @@
+{
+  "id": "memo-app",
+  "slug": "memo-app",
+  "name": "Memo App",
+  "shortDescription": "Collaborative internal memo platform centralizing drafting, inline commenting, formal approval routing, notifications, and document export.",
+  "longDescription": "Instead of circulating critical internal directives across scattered email chains and paper folders, the Memo App brings structured memo drafting, real-time reviewer commenting, formal sign-off routing, notifications, and governed export into one auditable workspace.",
+  "category": "Communication",
+  "tagline": "Streamline your memos, simplify your workflow.",
+  "features": [
+    "Structured internal memo drafting workspace",
+    "Real-time reviewer commenting and revision clarity",
+    "Traceable approval workflow and formal sign-off tracking",
+    "Automated stakeholder notifications and export sharing"
+  ],
+  "benefits": [
+    "Eliminates fragmented email attachments and lost approvals",
+    "Accelerates executive and cross-department review cycles",
+    "Maintains an organized institutional archive of approved memos"
+  ],
+  "useCases": [
+    "Executive directives and policy announcements requiring formal sign-off",
+    "Cross-department operational proposals with multi-reviewer commentary",
+    "Regulated enterprises needing clear memo approval documentation"
+  ],
+  "image": "/images/insights/ai-privacy.webp",
+  "imageAlt": "Illustrative collaborative memo drafting and approval timeline",
+  "accentToken": "enterprise",
+  "featured": false,
+  "displayOrder": 7,
+  "status": "published",
+  "demoTemplate": "memo",
+  "suiteGroup": "enterprise-suite",
+  "anchorId": "memo-app",
+  "seo": {
+    "title": "Memo App — Enterprise Applications | Axxend",
+    "description": "Collaborative memo drafting, commenting, approval routing, and governed sharing platform."
+  },
+  "officialUrl": "https://axxendcorp.com/enterprise-solutions/"
+}

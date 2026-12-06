@@ -1,0 +1,41 @@
+{
+  "id": "stratify",
+  "slug": "stratify",
+  "name": "Stratify",
+  "shortDescription": "CRM and business intelligence hub uniting lead, opportunity, and contact pipelines with order workflows, analytics reporting, email sync, and customer segmentation.",
+  "longDescription": "Stratify goes beyond passive contact directories to serve as a unified CRM and operational intelligence hub. By connecting lead and opportunity management with integrated order and inventory workflows, native email synchronization, audience segmentation, and multi-format analytics exports, teams replace scattered silos with a single operational source of truth.",
+  "category": "CRM and Analytics",
+  "tagline": "Turn relationships into momentum.",
+  "features": [
+    "End-to-end lead, opportunity, and contact pipeline management",
+    "Integrated order and inventory control workflows",
+    "Reporting and analytics with PDF, CSV, and Excel export",
+    "Native email integration and team-wide interaction history",
+    "Precision customer segmentation and workflow automation"
+  ],
+  "benefits": [
+    "Eliminates spreadsheet fragmentation across sales and fulfillment teams",
+    "Gives leadership 360-degree visibility across active revenue pipelines",
+    "Accelerates follow-ups with automated engagement workflows"
+  ],
+  "useCases": [
+    "B2B commercial teams tracking multi-stage deals from discovery to closure",
+    "Growing businesses aligning sales pipelines with order and inventory tracking",
+    "Operations leaders generating executive pipeline and segmentation reports"
+  ],
+  "image": "/images/insights/ai-privacy.webp",
+  "imageAlt": "Illustrative pipeline analytics and CRM workspace blueprint for Stratify",
+  "accentToken": "stratify",
+  "featured": true,
+  "displayOrder": 3,
+  "status": "published",
+  "demoTemplate": "stratify",
+  "suiteGroup": "flagship",
+  "anchorId": "stratify",
+  "seo": {
+    "title": "Stratify — CRM and Business Intelligence | Axxend",
+    "description": "Unified lead, contact, order, and inventory CRM with customer segmentation, analytics, and workflow automation."
+  },
+  "officialUrl": "https://axxendcorp.com/stratify/",
+  "externalProductUrl": "https://mystratify.com/"
+}

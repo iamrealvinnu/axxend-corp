@@ -1,0 +1,28 @@
+---
+import SectionHeading from '@/components/layout/SectionHeading.astro';
+import { GlobalPresenceMap } from '@/components/visualizations/GlobalPresenceMap';
+import type { HomePageContent, OfficeLocation } from '@/types/content';
+
+interface Props {
+  copy: HomePageContent['globalPresence'];
+  offices: OfficeLocation[];
+}
+
+const { copy, offices } = Astro.props;
+---
+
+<section
+  aria-labelledby="global-presence-heading"
+  class="border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-[var(--space-section)]"
+>
+  <div class="axxend-container space-y-12">
+    <SectionHeading
+      eyebrow={copy.eyebrow}
+      heading={copy.heading}
+      description={copy.description}
+      headingId="global-presence-heading"
+    />
+
+    <GlobalPresenceMap client:visible offices={offices} />
+  </div>
+</section>

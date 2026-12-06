@@ -1,0 +1,8 @@
+{
+  "id": "orabank",
+  "name": "Orabank",
+  "sector": "Regional Banking",
+  "logoPath": "/images/clients/orabank.jpg",
+  "alt": "Orabank logo",
+  "displayOrder": 9
+}

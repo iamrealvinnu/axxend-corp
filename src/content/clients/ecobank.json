@@ -1,0 +1,8 @@
+{
+  "id": "ecobank",
+  "name": "Ecobank",
+  "sector": "Pan-African Banking",
+  "logoPath": "/images/clients/ecobank.jpg",
+  "alt": "Ecobank The Pan African Bank logo",
+  "displayOrder": 7
+}

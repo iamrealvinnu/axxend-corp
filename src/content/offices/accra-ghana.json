@@ -1,0 +1,18 @@
+{
+  "id": "accra-ghana",
+  "city": "Accra",
+  "country": "Ghana",
+  "regionLabel": "West Africa Engineering Hub",
+  "role": "Ghana Office",
+  "address": "Near American House, East Legon, Accra, Ghana",
+  "phone": "+233 55 930 6410",
+  "email": "info@axxendcorp.com",
+  "coordinates": {
+    "svgX": 239,
+    "svgY": 198,
+    "latitude": 5.6037,
+    "longitude": -0.187
+  },
+  "timezone": "GMT (UTC+0)",
+  "displayOrder": 1
+}

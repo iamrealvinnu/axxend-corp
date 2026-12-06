@@ -1,0 +1,17 @@
+{
+  "id": "port-louis-mauritius",
+  "city": "Port Louis",
+  "country": "Mauritius",
+  "regionLabel": "Indian Ocean Regional Hub",
+  "role": "Mauritius Office",
+  "address": "5th Floor, Barkly Wharf, Le Caudan Waterfront, Port Louis, Mauritius",
+  "email": "info@axxendcorp.com",
+  "coordinates": {
+    "svgX": 673,
+    "svgY": 321,
+    "latitude": -20.1609,
+    "longitude": 57.5012
+  },
+  "timezone": "MUT (UTC+4)",
+  "displayOrder": 2
+}

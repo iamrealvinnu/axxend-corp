@@ -1,0 +1,17 @@
+{
+  "id": "monrovia-liberia",
+  "city": "Monrovia",
+  "country": "Liberia",
+  "regionLabel": "West Africa Operations",
+  "role": "Liberia Office",
+  "address": "20th Street Sinkor, Opposite Access Bank, Tubman Boulevard, Monrovia, Liberia",
+  "email": "info@axxendcorp.com",
+  "coordinates": {
+    "svgX": 159,
+    "svgY": 195,
+    "latitude": 6.3005,
+    "longitude": -10.7969
+  },
+  "timezone": "GMT (UTC+0)",
+  "displayOrder": 3
+}

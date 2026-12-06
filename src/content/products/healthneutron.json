@@ -1,0 +1,41 @@
+{
+  "id": "healthneutron",
+  "slug": "healthneutron",
+  "name": "Healthneutron",
+  "shortDescription": "Integrated digital health and telemedicine platform uniting virtual medical consultations, diagnostic lab bookings, digital health records, and pharmacy fulfillment.",
+  "longDescription": "Healthneutron is an integrated telemedicine and digital health companion engineered by Axxend to simplify every step of the care journey. By centralizing virtual doctor consultations, integrated lab diagnostic bookings and digital results, encrypted health records, prescription pharmacy fulfillment, and daily vitals monitoring into one unified experience, it removes fragmented clinics and paper queues.",
+  "category": "Healthcare",
+  "tagline": "Healthcare, connected.",
+  "features": [
+    "Virtual consultations via video or secure chat with certified specialists",
+    "Diagnostic lab test bookings with digital results delivered in-app",
+    "Encrypted digital health vault for medical history and lab records",
+    "Prescription-linked e-pharmacy services with tracked delivery",
+    "Proactive health monitoring across blood pressure, glucose, and vitals"
+  ],
+  "benefits": [
+    "Reduces waiting room delays with remote specialist access",
+    "Eliminates physical lab result pickups and fragmented records",
+    "Supports continuous preventive health tracking from any location"
+  ],
+  "useCases": [
+    "Patients booking remote physician consultations and diagnostic panels",
+    "Individuals maintaining longitudinal lab results and vitals records",
+    "Employer and corporate wellness programs requiring coordinated telehealth"
+  ],
+  "image": "/images/insights/ai-privacy.webp",
+  "imageAlt": "Illustrative digital healthcare consultation and health records blueprint for Healthneutron",
+  "accentToken": "healthneutron",
+  "featured": true,
+  "displayOrder": 1,
+  "status": "published",
+  "demoTemplate": "healthneutron",
+  "suiteGroup": "flagship",
+  "anchorId": "healthneutron",
+  "seo": {
+    "title": "Healthneutron — Digital Healthcare Platform | Axxend",
+    "description": "Virtual consultations, diagnostic bookings, digital health records, e-pharmacy services, and health monitoring."
+  },
+  "officialUrl": "https://axxendcorp.com/healthneutron/",
+  "externalProductUrl": "https://healthneutron.com/"
+}

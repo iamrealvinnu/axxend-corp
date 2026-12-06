@@ -1,0 +1,8 @@
+{
+  "id": "first-atlantic-bank",
+  "name": "First Atlantic Bank",
+  "sector": "Banking & Financial Services",
+  "logoPath": "/images/clients/first-atlantic.jpg",
+  "alt": "First Atlantic Bank logo",
+  "displayOrder": 2
+}

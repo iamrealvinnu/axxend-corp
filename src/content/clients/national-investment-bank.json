@@ -1,0 +1,8 @@
+{
+  "id": "national-investment-bank",
+  "name": "National Investment Bank",
+  "sector": "Banking & Financial Services",
+  "logoPath": "/images/clients/nib.jpg",
+  "alt": "National Investment Bank (NIB) logo",
+  "displayOrder": 5
+}

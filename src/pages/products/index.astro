@@ -1,0 +1,99 @@
+---
+import SectionHeading from '@/components/layout/SectionHeading.astro';
+import { EnterpriseSuiteSection } from '@/components/products/EnterpriseSuiteSection';
+import { ProductDiscoveryCatalog } from '@/components/products/ProductDiscoveryCatalog';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { contentProvider } from '@/lib/content/astro-provider';
+import FlagshipProductSection from '@/sections/products/FlagshipProductSection.astro';
+import ProductsClosingSection from '@/sections/products/ProductsClosingSection.astro';
+import ProductsHeroUniverseSection from '@/sections/products/ProductsHeroUniverseSection.astro';
+
+const [siteIdentity, pageContent, allProducts] = await Promise.all([
+  contentProvider.getSiteIdentity(),
+  contentProvider.getProductsPageContent(),
+  contentProvider.getProducts(),
+]);
+
+const flagshipProducts = allProducts.filter((p) => p.suiteGroup === 'flagship');
+const enterpriseApps = allProducts.filter((p) => p.suiteGroup === 'enterprise-suite');
+
+const softwareSchemas = flagshipProducts.map((product) => ({
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: product.name,
+  applicationCategory: product.category,
+  description: product.shortDescription,
+  url: new URL(`/products/#${product.anchorId}`, siteIdentity.seo.siteUrl).toString(),
+  publisher: {
+    '@type': 'Organization',
+    name: siteIdentity.legalName,
+  },
+}));
+---
+
+<BaseLayout
+  title={pageContent.seo.title}
+  description={pageContent.seo.description}
+  canonicalPath="/products/"
+  structuredData={softwareSchemas}
+>
+  <ProductsHeroUniverseSection
+    hero={pageContent.hero}
+    universe={pageContent.universe}
+    flagshipProducts={flagshipProducts}
+    enterpriseCount={enterpriseApps.length}
+  />
+
+  {
+    flagshipProducts.map((product, index) => (
+      <FlagshipProductSection
+        product={product}
+        sectionIndex={`0${index + 2}`}
+        reversed={index % 2 === 1}
+      />
+    ))
+  }
+
+  <!-- Section 05: Enterprise Applications -->
+  <section
+    id="enterprise-applications"
+    aria-labelledby="enterprise-suite-heading"
+    class="scroll-mt-24 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-[var(--space-section)]"
+  >
+    <div class="axxend-container space-y-10">
+      <SectionHeading
+        eyebrow={pageContent.enterpriseSection.eyebrow}
+        heading={pageContent.enterpriseSection.heading}
+        description={pageContent.enterpriseSection.description}
+        headingId="enterprise-suite-heading"
+      />
+
+      <EnterpriseSuiteSection client:visible apps={enterpriseApps} />
+    </div>
+  </section>
+
+  <!-- Sections 06 & 07: Dynamic Product Discovery & Spotlight Mode -->
+  <section
+    id="product-discovery"
+    aria-labelledby="product-discovery-heading"
+    class="scroll-mt-24 border-b border-[var(--border-subtle)] py-[var(--space-section)]"
+  >
+    <div class="axxend-container space-y-10">
+      <SectionHeading
+        eyebrow={pageContent.discovery.eyebrow}
+        heading={pageContent.discovery.heading}
+        description={pageContent.discovery.description}
+        headingId="product-discovery-heading"
+      />
+
+      <ProductDiscoveryCatalog
+        client:visible
+        products={allProducts}
+        emptyTitle={pageContent.discovery.emptyTitle}
+        emptyDescription={pageContent.discovery.emptyDescription}
+      />
+    </div>
+  </section>
+
+  <ProductsClosingSection closing={pageContent.closing} siteIdentity={siteIdentity} />
+</BaseLayout>

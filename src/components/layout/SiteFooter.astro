@@ -1,0 +1,176 @@
+---
+import { SITE_DEFAULTS } from '@/config/site';
+import type { NavigationConfig, OfficeLocation, SiteIdentity } from '@/types/content';
+
+interface Props {
+  identity: SiteIdentity;
+  navigation: NavigationConfig;
+  offices: OfficeLocation[];
+}
+
+const { identity, navigation, offices } = Astro.props;
+---
+
+<footer class="border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)] pt-16 pb-10">
+  <div class="axxend-container">
+    <div class="grid gap-12 lg:grid-cols-12">
+      <!-- Brand Column -->
+      <div class="space-y-5 lg:col-span-4">
+        <a href="/" class="inline-flex items-center gap-3" aria-label="Axxend Corporation Home">
+          <img
+            src={SITE_DEFAULTS.darkLogoPath}
+            alt={identity.brandName}
+            width={150}
+            height={79}
+            class="logo-for-dark h-10 w-auto"
+            loading="lazy"
+          />
+          <img
+            src={SITE_DEFAULTS.lightLogoPath}
+            alt={identity.brandName}
+            width={150}
+            height={79}
+            class="logo-for-light h-10 w-auto"
+            loading="lazy"
+          />
+        </a>
+        <p class="max-w-sm text-sm leading-relaxed text-[var(--text-secondary)]">
+          {identity.description}
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-1">
+          <img
+            src={identity.certification.badgePath}
+            alt={identity.certification.badgeAlt}
+            width={44}
+            height={52}
+            class="h-12 w-auto rounded-md"
+            loading="lazy"
+          />
+          <div class="text-xs text-[var(--text-muted)]">
+            <p class="font-semibold text-[var(--text-primary)]">{identity.certification.name}</p>
+            <p>Certified via {identity.certification.issuer}</p>
+          </div>
+        </div>
+
+        <div class="space-y-1.5 pt-2 text-sm text-[var(--text-secondary)]">
+          <p>
+            <span class="text-[var(--text-muted)]">Tel:</span>{' '}
+            <a
+              href={`tel:${identity.phone.replace(/\s+/g, '')}`}
+              class="font-medium text-[var(--text-primary)] underline-offset-4 hover:underline"
+            >
+              {identity.phone}
+            </a>
+          </p>
+          <p>
+            <span class="text-[var(--text-muted)]">Email:</span>{' '}
+            <a
+              href={`mailto:${identity.email}`}
+              class="font-medium text-[var(--text-primary)] underline-offset-4 hover:underline"
+            >
+              {identity.email}
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Navigation Skeleton Columns -->
+      <div class="grid gap-8 sm:grid-cols-3 lg:col-span-5">
+        {
+          navigation.footerSections.map((section) => (
+            <div class="space-y-3.5">
+              <h3 class="font-display text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
+                {section.title}
+              </h3>
+              <ul class="space-y-2.5 text-sm">
+                {section.items.map((item) => (
+                  <li>
+                    {item.active ? (
+                      <a
+                        href={item.href}
+                        class="text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-primary-text)]"
+                      >
+                        {item.label}
+                      </a>
+                    ) : (
+                      <span
+                        aria-disabled="true"
+                        data-nav-inactive="true"
+                        class="nav-item-inactive text-[var(--text-muted)]"
+                      >
+                        {item.label}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+
+      <!-- Regional Offices & Verified Social Channels -->
+      <div class="space-y-5 lg:col-span-3">
+        <h3
+          class="font-display text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]"
+        >
+          Regional Offices
+        </h3>
+        <ul class="space-y-4 text-xs leading-relaxed text-[var(--text-secondary)]">
+          {
+            offices.map((office) => (
+              <li class="border-l-2 border-[var(--border-strong)] pl-3">
+                <p class="font-semibold text-[var(--text-primary)]">
+                  {office.city}, {office.country}
+                </p>
+                <p>{office.address}</p>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="pt-2">
+          <p
+            class="mb-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]"
+          >
+            Social Channels
+          </p>
+          <div class="flex flex-wrap gap-2">
+            {
+              identity.socials.map((social) => (
+                <a
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"
+                >
+                  {social.label}
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Legal & Phase Bar -->
+    <div
+      class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center"
+    >
+      <p>
+        © {identity.copyrightYear}
+        {identity.legalName}. All rights reserved. · {identity.internalDirection}
+      </p>
+      <div class="flex flex-wrap items-center gap-5">
+        {
+          navigation.legalItems.map((item) => (
+            <span aria-disabled="true" data-nav-inactive="true" class="nav-item-inactive">
+              {item.label}
+            </span>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,56 @@
+---
+import type { ProductsPageContent, SiteIdentity } from '@/types/content';
+
+interface Props {
+  closing: ProductsPageContent['closing'];
+  siteIdentity: SiteIdentity;
+}
+
+const { closing, siteIdentity } = Astro.props;
+---
+
+<section aria-labelledby="products-closing-heading" class="py-[var(--space-section)]">
+  <div class="axxend-container">
+    <div
+      class="flex flex-col justify-between gap-8 rounded-3xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] p-8 sm:p-12 lg:flex-row lg:items-end"
+    >
+      <div class="max-w-2xl space-y-4">
+        <p
+          class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-secondary-text)]"
+        >
+          {closing.eyebrow}
+        </p>
+        <h2
+          id="products-closing-heading"
+          class="font-display text-[length:var(--text-display)] font-semibold leading-tight text-[var(--text-primary)]"
+        >
+          {closing.headline}
+        </h2>
+        <p class="text-base leading-relaxed text-[var(--text-secondary)]">
+          {closing.description}
+        </p>
+      </div>
+
+      <div class="space-y-3 lg:text-right">
+        <div class="flex flex-wrap gap-3 lg:justify-end">
+          <span
+            aria-disabled="true"
+            data-nav-inactive="true"
+            class="nav-item-inactive inline-flex min-h-12 items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-6 py-3 text-sm font-semibold text-[var(--text-muted)]"
+          >
+            {closing.inactiveCtaLabel}
+          </span>
+          <a
+            href="/"
+            class="inline-flex min-h-12 items-center rounded-full bg-[var(--accent-primary-fill)] px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
+          >
+            Back to Home Overview
+          </a>
+        </div>
+        <p class="max-w-sm text-xs text-[var(--text-muted)] lg:ml-auto">
+          {closing.inactiveNotice} · {siteIdentity.phone}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
