@@ -169,14 +169,14 @@ export function EnterpriseAppDemo({ template, product }: EnterpriseAppDemoProps)
   return (
     <div
       data-testid={`demo-${product.slug}`}
-      className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-4 sm:p-5"
+      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-4 sm:p-5"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5 text-[11px] font-mono">
-        <span className="inline-flex items-center gap-1.5 text-[var(--accent-primary-text)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5 text-xs">
+        <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--accent-primary-text)]">
           <Layers className="h-3.5 w-3.5" aria-hidden="true" />
           {workflow.header}
         </span>
-        <span className="text-[var(--text-muted)]">Interactive Sample Flow</span>
+        <span className="text-[11px] text-[var(--text-muted)]">Interactive Sample</span>
       </div>
 
       <div

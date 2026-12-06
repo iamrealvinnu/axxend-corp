@@ -27,11 +27,11 @@ Measured against the static build (`npm run build`) previewed via `npm run previ
 
 Measured in Chromium Playwright via CDP under **Fast 3G (`1.6 Mbps` down / `750 Kbps` up / `150 ms` RTT) + `4x` CPU throttling** with browser cache disabled on `/`:
 
-- **First Contentful Paint (FCP)**: `556 ms`
-- **DOMContentLoaded**: `547 ms`
-- **Load Event**: `2,097 ms`
-- **Initial JS Transfer Size (compressed)**: `122,064 bytes` (`~119.2 KB`, within `150 KB` target)
-- **Total Initial Page Transfer Size**: `378,874 bytes` (`~370.0 KB`, within `500 KB` target)
+- **First Contentful Paint (FCP)**: `596 ms`
+- **DOMContentLoaded**: `584 ms`
+- **Load Event**: `2,161 ms`
+- **Initial JS Transfer Size (compressed)**: `123,954 bytes` (`~121.0 KB`, within `150 KB` target)
+- **Total Initial Page Transfer Size**: `374,583 bytes` (`~365.8 KB`, within `500 KB` target)
 
 _(Note: Dedicated Google Lighthouse CLI scores were not collected because `lighthouse` is not installed in the current workstation environment; all above figures reflect direct Chromium CDP measurements.)_
 

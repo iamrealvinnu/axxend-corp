@@ -33,7 +33,7 @@
   h4,
   .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.025em;
+    letter-spacing: -0.03em;
   }
 
   :focus-visible {
@@ -48,7 +48,6 @@
   }
 }
 
-/* Architectural Grid & Hairline Surface Utilities */
 .axxend-container {
   width: 100%;
   max-width: var(--container-max);
@@ -56,11 +55,15 @@
   padding-inline: var(--space-gutter);
 }
 
-.axxend-grid-backdrop {
+/* Soft editorial ambient wash (replaces generic developer graph grid) */
+.axxend-editorial-wash {
   background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 64px 64px;
+    radial-gradient(ellipse 70% 55% at 78% 18%, var(--glow-primary), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 15% 85%, var(--glow-premium), transparent 72%);
+}
+
+html[data-tier='lite'] .axxend-editorial-wash {
+  background-image: none;
 }
 
 .axxend-hairline {
@@ -79,7 +82,6 @@
   box-shadow: var(--shadow-md);
 }
 
-/* Skip to main content */
 .skip-link {
   position: fixed;
   top: -100%;
@@ -99,7 +101,6 @@
   top: 1rem;
 }
 
-/* Theme logo visibility helpers without flash */
 .logo-for-dark {
   display: block;
 }
@@ -114,9 +115,8 @@
   display: block;
 }
 
-/* Inactive navigation items (Phase 1 scope) */
 .nav-item-inactive {
   cursor: default;
   user-select: none;
-  opacity: 0.62;
+  opacity: 0.56;
 }

@@ -184,10 +184,12 @@ export function FeaturedProductsStage({
 
             {/* Right Illustrative Conceptual Interface */}
             <div className="lg:col-span-6">
-              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-5 shadow-[var(--shadow-md)]">
-                <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3 text-[11px] font-mono text-[var(--text-muted)]">
-                  <span>CONCEPTUAL INTERFACE BLUEPRINT</span>
-                  <span style={{ color: current.accentCssVar }}>{current.name.toUpperCase()}</span>
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-5 shadow-[var(--shadow-md)]">
+                <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3 text-xs text-[var(--text-muted)]">
+                  <span className="font-medium">Conceptual Product Preview</span>
+                  <span className="font-semibold" style={{ color: current.accentCssVar }}>
+                    {current.name}
+                  </span>
                 </div>
 
                 {current.previewKind === 'healthneutron' && (

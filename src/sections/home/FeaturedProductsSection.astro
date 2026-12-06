@@ -19,10 +19,9 @@ const enterpriseApps = products.filter((p) => p.suiteGroup === 'enterprise-suite
   <div class="axxend-container space-y-12">
     <div class="max-w-3xl space-y-4">
       <p
-        class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-primary-text)]"
+        class="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-premium-text)]"
       >
-        <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent-secondary)]" aria-hidden="true"
-        ></span>
+        <span class="h-px w-6 bg-[var(--accent-premium)]" aria-hidden="true"></span>
         <span>{copy.eyebrow}</span>
       </p>
       <h2
@@ -30,7 +29,7 @@ const enterpriseApps = products.filter((p) => p.suiteGroup === 'enterprise-suite
         class="font-display text-[length:var(--text-display)] font-semibold leading-[1.08] tracking-tight text-[var(--text-primary)]"
       >
         <span class="block">{copy.headlineLine1}</span>
-        <span class="block text-[var(--accent-premium-text)]">{copy.headlineLine2}</span>
+        <span class="block text-[var(--accent-primary-text)]">{copy.headlineLine2}</span>
       </h2>
       <p class="text-[length:var(--text-body-lg)] leading-relaxed text-[var(--text-secondary)]">
         {copy.description}

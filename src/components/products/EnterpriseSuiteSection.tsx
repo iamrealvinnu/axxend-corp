@@ -39,7 +39,7 @@ export function EnterpriseSuiteSection({ apps }: EnterpriseSuiteSectionProps) {
             key={app.id}
             id={app.anchorId}
             className={cn(
-              'scroll-mt-24 overflow-hidden rounded-3xl border transition-colors',
+              'scroll-mt-24 overflow-hidden rounded-xl border transition-colors',
               isExpanded
                 ? 'border-[var(--accent-primary)] bg-[var(--surface-elevated)] shadow-[var(--shadow-sm)]'
                 : 'border-[var(--border-subtle)] bg-[var(--surface-card)]',
@@ -47,13 +47,11 @@ export function EnterpriseSuiteSection({ apps }: EnterpriseSuiteSectionProps) {
           >
             <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
               <div className="space-y-1.5">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="font-mono text-xs font-semibold text-[var(--accent-primary-text)]">
+                <div className="flex flex-wrap items-center gap-2.5 text-xs">
+                  <span className="font-display font-semibold text-[var(--accent-premium-text)]">
                     0{index + 1}
                   </span>
-                  <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-muted)]">
-                    {app.category}
-                  </span>
+                  <span className="text-[var(--text-muted)]">{app.category}</span>
                 </div>
                 <h3 className="font-display text-xl font-semibold text-[var(--text-primary)] sm:text-2xl">
                   {app.name}

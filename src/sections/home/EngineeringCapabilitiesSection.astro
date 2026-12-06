@@ -28,12 +28,21 @@ const { copy, divisions } = Astro.props;
       {
         divisions.map((division, divIndex) => {
           const isReversed = divIndex % 2 === 1;
-          const accentClass =
+          const accentText =
             division.accentToken === 'primary'
-              ? 'text-[var(--accent-primary-text)] border-[var(--accent-primary)]'
-              : 'text-[var(--accent-secondary-text)] border-[var(--accent-secondary)]';
+              ? 'text-[var(--accent-primary-text)]'
+              : 'text-[var(--accent-secondary-text)]';
+          const accentBar =
+            division.accentToken === 'primary'
+              ? 'border-t-2 border-[var(--accent-primary)]'
+              : 'border-t-2 border-[var(--accent-secondary)]';
           return (
-            <div class="grid gap-10 rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 sm:p-10 lg:grid-cols-12">
+            <div
+              class:list={[
+                'grid gap-10 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 sm:p-10 lg:grid-cols-12',
+                accentBar,
+              ]}
+            >
               {/* Division Editorial Column */}
               <div
                 class:list={[
@@ -42,42 +51,36 @@ const { copy, divisions } = Astro.props;
                 ]}
               >
                 <div class="space-y-4">
-                  <span
-                    class:list={[
-                      'inline-flex items-center rounded-full border px-3 py-1 font-mono text-xs font-semibold uppercase tracking-[0.16em]',
-                      accentClass,
-                    ]}
-                  >
+                  <p class:list={['text-xs font-semibold uppercase tracking-[0.16em]', accentText]}>
                     Division {division.divisionCode}
-                  </span>
+                  </p>
                   <h3 class="font-display text-[length:var(--text-heading)] font-semibold leading-tight text-[var(--text-primary)]">
                     {division.title}
                   </h3>
-                  <p class="text-sm font-medium text-[var(--accent-primary-text)]">
-                    {division.subtitle}
-                  </p>
+                  <p class="text-sm font-medium text-[var(--text-primary)]">{division.subtitle}</p>
                   <p class="text-base leading-relaxed text-[var(--text-secondary)]">
                     {division.summary}
                   </p>
                 </div>
 
-                <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-4 text-xs text-[var(--text-muted)]">
-                  <span>
-                    Division {division.divisionCode} architectural tracks (
-                    {division.services.length} specialized capabilities). Dedicated service detail
-                    routes launch in Phase 2.
-                  </span>
-                </div>
+                <p class="border-t border-[var(--border-subtle)] pt-4 text-xs text-[var(--text-muted)]">
+                  Full {division.title} service documentation expands in Phase 2.
+                </p>
               </div>
 
-              {/* Staggered Capability Modules */}
-              <div class:list={['space-y-4 lg:col-span-7', isReversed && 'lg:order-1']}>
+              {/* Architectural Ruled Capability Rows (No nested boxes) */}
+              <div
+                class:list={[
+                  'divide-y divide-[var(--border-subtle)] border-t border-b border-[var(--border-subtle)] lg:col-span-7',
+                  isReversed && 'lg:order-1',
+                ]}
+              >
                 {division.services.map((service, sIndex) => (
-                  <article class="flex flex-col gap-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-5 sm:flex-row sm:items-start sm:justify-between">
+                  <article class="flex flex-col gap-5 py-6 sm:flex-row sm:items-start sm:justify-between">
                     <div class="space-y-2.5">
-                      <div class="flex items-center gap-2.5">
-                        <span class="font-mono text-xs text-[var(--text-muted)]">
-                          {division.divisionCode}.{sIndex + 1}
+                      <div class="flex items-baseline gap-3">
+                        <span class="text-xs font-semibold text-[var(--text-muted)]">
+                          0{sIndex + 1}
                         </span>
                         <h4 class="font-display text-lg font-semibold text-[var(--text-primary)]">
                           {service.title}
@@ -86,10 +89,14 @@ const { copy, divisions } = Astro.props;
                       <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
                         {service.description}
                       </p>
-                      <ul class="flex flex-wrap gap-2 pt-1">
+                      <ul class="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-xs text-[var(--text-muted)]">
                         {service.highlights.map((highlight) => (
-                          <li class="rounded-full border border-[var(--border-subtle)] bg-[var(--surface-card)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)]">
-                            {highlight}
+                          <li class="inline-flex items-center gap-1.5">
+                            <span
+                              class="h-1 w-1 rounded-full bg-[var(--accent-premium)]"
+                              aria-hidden="true"
+                            />
+                            <span>{highlight}</span>
                           </li>
                         ))}
                       </ul>

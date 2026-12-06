@@ -1,5 +1,5 @@
 import * as Dialog from '@radix-ui/react-dialog';
-import { ArrowUpRight, Lock, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { isNavItemCurrent } from '@/config/navigation';
 import { SITE_DEFAULTS } from '@/config/site';
@@ -36,36 +36,36 @@ export function SiteHeader({ navItems, currentPathname }: SiteHeaderProps) {
       className={cn(
         'sticky top-0 z-[var(--z-header)] w-full border-b transition-all duration-300',
         scrolled
-          ? 'axxend-backdrop-blur border-[var(--border-subtle)] bg-[var(--surface-glass)] py-2.5 backdrop-blur-md shadow-[var(--shadow-sm)]'
-          : 'border-transparent bg-[var(--bg-primary)]/90 py-4',
+          ? 'axxend-backdrop-blur border-[var(--border-subtle)] bg-[var(--surface-glass)] py-3 backdrop-blur-md shadow-[var(--shadow-sm)]'
+          : 'border-transparent bg-[var(--bg-primary)]/95 py-5',
       )}
     >
-      <div className="axxend-container flex items-center justify-between gap-4">
+      <div className="axxend-container flex items-center justify-between gap-6">
         {/* Official Brand Logo (theme-aware via CSS without hydration flash) */}
         <a
           href="/"
-          className="group inline-flex shrink-0 items-center gap-3 rounded-lg py-1 focus-visible:outline-2 focus-visible:outline-[var(--accent-primary)]"
+          className="group inline-flex shrink-0 items-center rounded-md py-0.5 focus-visible:outline-2 focus-visible:outline-[var(--accent-primary)]"
           aria-label="Axxend Corporation — Return to Home"
         >
           <img
             src={SITE_DEFAULTS.darkLogoPath}
             alt="Axxend Corporation"
-            width={132}
-            height={69}
-            className="logo-for-dark h-8 w-auto transition-transform duration-200 group-hover:scale-[1.02] sm:h-9"
+            width={136}
+            height={72}
+            className="logo-for-dark h-8 w-auto transition-opacity duration-200 group-hover:opacity-90 sm:h-9"
           />
           <img
             src={SITE_DEFAULTS.lightLogoPath}
             alt="Axxend Corporation"
-            width={132}
-            height={69}
-            className="logo-for-light h-8 w-auto transition-transform duration-200 group-hover:scale-[1.02] sm:h-9"
+            width={136}
+            height={72}
+            className="logo-for-light h-8 w-auto transition-opacity duration-200 group-hover:opacity-85 sm:h-9"
           />
         </a>
 
-        {/* Desktop Navigation */}
+        {/* Clean Editorial Desktop Navigation */}
         <nav aria-label="Primary Navigation" className="hidden lg:block">
-          <ul className="flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-card)] px-2 py-1">
+          <ul className="flex items-center gap-7">
             {navItems.map((item) => {
               const isCurrent = isNavItemCurrent(item, currentPathname);
               if (!item.active) {
@@ -75,7 +75,7 @@ export function SiteHeader({ navItems, currentPathname }: SiteHeaderProps) {
                       aria-disabled="true"
                       data-nav-inactive="true"
                       title={item.phaseNote ?? 'Planned for a future phase'}
-                      className="nav-item-inactive inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-sm font-medium text-[var(--text-muted)]"
+                      className="nav-item-inactive inline-block py-1.5 text-sm font-medium text-[var(--text-muted)]"
                     >
                       {item.label}
                     </span>
@@ -89,16 +89,16 @@ export function SiteHeader({ navItems, currentPathname }: SiteHeaderProps) {
                     href={item.href}
                     aria-current={isCurrent ? 'page' : undefined}
                     className={cn(
-                      'relative inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition-colors',
+                      'relative inline-flex items-center py-1.5 text-sm font-medium transition-colors',
                       isCurrent
-                        ? 'border border-[var(--border-strong)] bg-[var(--surface-elevated)] text-[var(--text-primary)] shadow-xs'
-                        : 'border border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]',
+                        ? 'text-[var(--text-primary)]'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]',
                     )}
                   >
-                    <span className="relative z-10">{item.label}</span>
+                    <span>{item.label}</span>
                     {isCurrent && (
                       <span
-                        className="relative z-10 h-1.5 w-1.5 rounded-full bg-[var(--accent-secondary)]"
+                        className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-[var(--accent-premium)]"
                         aria-hidden="true"
                       />
                     )}
@@ -109,9 +109,8 @@ export function SiteHeader({ navItems, currentPathname }: SiteHeaderProps) {
           </ul>
         </nav>
 
-        {/* Controls & Mobile Trigger */}
-        <div className="flex items-center gap-2">
-          <ExperienceTierControl className="hidden md:inline-flex" />
+        {/* Refined Theme Switch & Mobile Menu */}
+        <div className="flex items-center gap-2.5">
           <ThemeToggle reducedMotion={disableMotion} />
 
           <Dialog.Root open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -120,14 +119,14 @@ export function SiteHeader({ navItems, currentPathname }: SiteHeaderProps) {
                 type="button"
                 aria-label="Open navigation menu"
                 data-testid="mobile-menu-trigger"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] lg:hidden"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] lg:hidden"
               >
                 <Menu className="h-4 w-4" aria-hidden="true" />
               </button>
             </Dialog.Trigger>
 
             <Dialog.Portal>
-              <Dialog.Overlay className="fixed inset-0 z-[var(--z-drawer)] bg-black/65 backdrop-blur-xs" />
+              <Dialog.Overlay className="fixed inset-0 z-[var(--z-drawer)] bg-black/60 backdrop-blur-xs" />
               <Dialog.Content
                 aria-describedby={undefined}
                 className="fixed inset-y-0 right-0 z-[var(--z-modal)] flex w-full max-w-sm flex-col justify-between border-l border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-6 shadow-[var(--shadow-lg)] focus:outline-none"
@@ -135,7 +134,7 @@ export function SiteHeader({ navItems, currentPathname }: SiteHeaderProps) {
                 <div>
                   <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
                     <Dialog.Title className="font-display text-base font-semibold text-[var(--text-primary)]">
-                      Navigation
+                      Menu
                     </Dialog.Title>
                     <Dialog.Close asChild>
                       <button
@@ -149,21 +148,20 @@ export function SiteHeader({ navItems, currentPathname }: SiteHeaderProps) {
                   </div>
 
                   <nav aria-label="Mobile Navigation" className="mt-6">
-                    <ul className="space-y-2">
+                    <ul className="divide-y divide-[var(--border-subtle)]">
                       {navItems.map((item) => {
                         const isCurrent = isNavItemCurrent(item, currentPathname);
                         if (!item.active) {
                           return (
-                            <li key={item.id}>
+                            <li key={item.id} className="py-3">
                               <div
                                 aria-disabled="true"
                                 data-nav-inactive="true"
-                                className="nav-item-inactive flex items-center justify-between rounded-xl border border-transparent px-4 py-3 text-sm font-medium text-[var(--text-muted)]"
+                                className="nav-item-inactive flex items-center justify-between text-sm font-medium text-[var(--text-muted)]"
                               >
                                 <span>{item.label}</span>
-                                <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] px-2 py-0.5 text-[10px] uppercase tracking-wider">
-                                  <Lock className="h-2.5 w-2.5" aria-hidden="true" />
-                                  Phase 2
+                                <span className="text-[11px] text-[var(--text-muted)]">
+                                  Coming Soon
                                 </span>
                               </div>
                             </li>
@@ -171,23 +169,20 @@ export function SiteHeader({ navItems, currentPathname }: SiteHeaderProps) {
                         }
 
                         return (
-                          <li key={item.id}>
+                          <li key={item.id} className="py-3">
                             <a
                               href={item.href}
                               aria-current={isCurrent ? 'page' : undefined}
                               onClick={() => setMobileOpen(false)}
                               className={cn(
-                                'flex items-center justify-between rounded-xl border px-4 py-3 text-base font-medium transition-colors',
+                                'flex items-center justify-between text-base font-medium transition-colors',
                                 isCurrent
-                                  ? 'border-[var(--accent-primary)] bg-[var(--surface-elevated)] text-[var(--text-primary)]'
-                                  : 'border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]',
+                                  ? 'text-[var(--accent-primary-text)]'
+                                  : 'text-[var(--text-primary)]',
                               )}
                             >
                               <span>{item.label}</span>
-                              <ArrowUpRight
-                                className="h-4 w-4 text-[var(--accent-primary-text)]"
-                                aria-hidden="true"
-                              />
+                              <ArrowUpRight className="h-4 w-4 opacity-70" aria-hidden="true" />
                             </a>
                           </li>
                         );
@@ -205,14 +200,10 @@ export function SiteHeader({ navItems, currentPathname }: SiteHeaderProps) {
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-medium text-[var(--text-secondary)]">
-                      Performance Tier
+                      Visual Motion
                     </span>
                     <ExperienceTierControl />
                   </div>
-                  <p className="text-xs text-[var(--text-muted)]">
-                    Phase 1 focuses on Home and the Products Exhibition. Additional routes roll out
-                    in Phase 2.
-                  </p>
                 </div>
               </Dialog.Content>
             </Dialog.Portal>

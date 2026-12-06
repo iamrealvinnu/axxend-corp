@@ -68,11 +68,15 @@ export function IVisitDemo() {
   return (
     <div
       data-testid="demo-ivisit"
-      className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-5 shadow-[var(--shadow-md)]"
+      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-5 shadow-[var(--shadow-md)]"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3 text-[11px] font-mono">
-        <span className="text-[var(--product-ivisit)]">CONCEPTUAL VISITOR WORKFLOW · IVISIT</span>
-        <span className="text-[var(--text-muted)]">No real guest data or camera access</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3 text-xs">
+        <span className="font-semibold text-[var(--product-ivisit)]">
+          iVisit · Visitor Access Preview
+        </span>
+        <span className="text-[11px] text-[var(--text-muted)]">
+          Simulated Flow · No Camera Access
+        </span>
       </div>
 
       {/* Interactive Stepper */}

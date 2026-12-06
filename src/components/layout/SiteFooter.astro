@@ -1,4 +1,5 @@
 ---
+import { ExperienceTierControl } from '@/components/ui/ExperienceTierControl';
 import { SITE_DEFAULTS } from '@/config/site';
 import type { NavigationConfig, OfficeLocation, SiteIdentity } from '@/types/content';
 
@@ -44,7 +45,7 @@ const { identity, navigation, offices } = Astro.props;
             alt={identity.certification.badgeAlt}
             width={44}
             height={52}
-            class="h-12 w-auto rounded-md"
+            class="h-11 w-auto rounded-sm"
             loading="lazy"
           />
           <div class="text-xs text-[var(--text-muted)]">
@@ -80,7 +81,7 @@ const { identity, navigation, offices } = Astro.props;
         {
           navigation.footerSections.map((section) => (
             <div class="space-y-3.5">
-              <h3 class="font-display text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
+              <h3 class="font-display text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
                 {section.title}
               </h3>
               <ul class="space-y-2.5 text-sm">
@@ -89,7 +90,7 @@ const { identity, navigation, offices } = Astro.props;
                     {item.active ? (
                       <a
                         href={item.href}
-                        class="text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-primary-text)]"
+                        class="text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
                       >
                         {item.label}
                       </a>
@@ -113,14 +114,14 @@ const { identity, navigation, offices } = Astro.props;
       <!-- Regional Offices & Verified Social Channels -->
       <div class="space-y-5 lg:col-span-3">
         <h3
-          class="font-display text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]"
+          class="font-display text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]"
         >
           Regional Offices
         </h3>
         <ul class="space-y-4 text-xs leading-relaxed text-[var(--text-secondary)]">
           {
             offices.map((office) => (
-              <li class="border-l-2 border-[var(--border-strong)] pl-3">
+              <li class="border-l border-[var(--border-strong)] pl-3">
                 <p class="font-semibold text-[var(--text-primary)]">
                   {office.city}, {office.country}
                 </p>
@@ -132,18 +133,18 @@ const { identity, navigation, offices } = Astro.props;
 
         <div class="pt-2">
           <p
-            class="mb-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]"
+            class="mb-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]"
           >
-            Social Channels
+            Connect
           </p>
-          <div class="flex flex-wrap gap-2">
+          <div class="flex flex-wrap gap-3 text-xs">
             {
               identity.socials.map((social) => (
                 <a
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"
+                  class="font-medium text-[var(--text-secondary)] underline-offset-4 transition-colors hover:text-[var(--text-primary)] hover:underline"
                 >
                   {social.label}
                 </a>
@@ -154,14 +155,15 @@ const { identity, navigation, offices } = Astro.props;
       </div>
     </div>
 
-    <!-- Bottom Legal & Phase Bar -->
+    <!-- Bottom Legal, Adaptive Visual Mode & Copyright Bar -->
     <div
-      class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center"
+      class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--text-muted)] lg:flex-row lg:items-center"
     >
       <p>
         © {identity.copyrightYear}
-        {identity.legalName}. All rights reserved. · {identity.internalDirection}
+        {identity.legalName}. All rights reserved.
       </p>
+
       <div class="flex flex-wrap items-center gap-5">
         {
           navigation.legalItems.map((item) => (
@@ -170,6 +172,7 @@ const { identity, navigation, offices } = Astro.props;
             </span>
           ))
         }
+        <ExperienceTierControl client:visible />
       </div>
     </div>
   </div>

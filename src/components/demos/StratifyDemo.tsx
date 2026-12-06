@@ -50,14 +50,14 @@ export function StratifyDemo() {
   return (
     <div
       data-testid="demo-stratify"
-      className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-5 shadow-[var(--shadow-md)]"
+      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-5 shadow-[var(--shadow-md)]"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3 text-[11px] font-mono">
-        <span className="inline-flex items-center gap-1.5 text-[var(--product-stratify)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3 text-xs">
+        <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--product-stratify)]">
           <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
-          CONCEPTUAL CRM WORKSPACE · STRATIFY
+          Stratify · CRM Pipeline Preview
         </span>
-        <span className="text-[var(--text-muted)]">Illustrative Fictional Pipeline Only</span>
+        <span className="text-[11px] text-[var(--text-muted)]">Illustrative Sample Accounts</span>
       </div>
 
       {/* Pipeline Stage Filter */}

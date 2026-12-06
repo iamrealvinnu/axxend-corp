@@ -142,6 +142,7 @@ test.describe('Axxend Corporation — Phase 1 Quality & Behavioral Verification'
     await expect(page.locator('html')).toHaveAttribute('data-theme', toggledTheme);
 
     const tierBtn = page.getByTestId('experience-tier-toggle').first();
+    await tierBtn.scrollIntoViewIfNeeded();
     await expect(tierBtn).toBeVisible();
     await tierBtn.click(); // auto -> high
     await expect(page.locator('html')).toHaveAttribute('data-tier', 'high');

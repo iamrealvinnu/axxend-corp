@@ -1,25 +1,25 @@
 # Design System & Theme Architecture
 
-## Brand Alignment & Contrast Verification
+## Executive Palette & Brand Alignment
 
-The visual identity harmonizes Axxend Corporation's official royal cobalt mark (`/brand/axxend-logo-dark.png` for light surfaces and `/brand/axxend-logo-white.png` for dark surfaces) with a dual-theme semantic token architecture in `src/styles/tokens.css` and `src/styles/themes.css`.
+The visual identity pairs Axxend Corporation's official royal cobalt mark (`/brand/axxend-logo-dark.png` for light surfaces and `/brand/axxend-logo-white.png` for dark surfaces) with an editorial **Warm Obsidian & Travertine Ivory** token architecture in `src/styles/tokens.css` and `src/styles/themes.css`—eliminating sterile grid backgrounds and monospace developer aesthetics in favor of warm architectural authority.
 
 ### Semantic Token Matrix
 
-| Token                   | Dark Theme | Light Theme | Purpose                                                   |
-| ----------------------- | ---------- | ----------- | --------------------------------------------------------- |
-| `--bg-primary`          | `#060910`  | `#F8FAFC`   | Primary page canvas                                       |
-| `--bg-secondary`        | `#0D1525`  | `#FFFFFF`   | Secondary bands & containers                              |
-| `--surface-elevated`    | `#141E30`  | `#EEF2F7`   | Cards, stage panels, elevated headers                     |
-| `--text-primary`        | `#F4F7FC`  | `#101828`   | Primary headlines & copy                                  |
-| `--text-secondary`      | `#AAB6C8`  | `#475569`   | Body & descriptive copy                                   |
-| `--text-muted`          | `#8494AD`  | `#58687F`   | Captions & metadata (>= 4.5:1 AA)                         |
-| `--accent-primary`      | `#5271FF`  | `#3455DB`   | Interactive vectors & borders                             |
-| `--accent-primary-fill` | `#3B5BFF`  | `#2847C9`   | Solid CTA fills paired with white `#FFFFFF` (>= 5.3:1 AA) |
-| `--accent-primary-text` | `#7E96FF`  | `#2541B8`   | Readable accent text on surface backgrounds               |
-| `--accent-secondary`    | `#20DCC3`  | `#007068`   | Intelligence telemetry & healthcare accents               |
-| `--accent-premium`      | `#DCC49A`  | `#82612B`   | Executive & Stratify highlights (>= 5.0:1 AA)             |
-| `--border-subtle`       | `#263347`  | `#E2E8F0`   | Architectural hairlines                                   |
+| Token                   | Dark Theme (Obsidian)       | Light Theme (Travertine Ivory) | Purpose                                            |
+| ----------------------- | --------------------------- | ------------------------------ | -------------------------------------------------- |
+| `--bg-primary`          | `#090B0F`                   | `#F6F4EF`                      | Primary page canvas                                |
+| `--bg-secondary`        | `#101319`                   | `#FFFFFF`                      | Secondary bands & containers                       |
+| `--surface-elevated`    | `#171B24`                   | `#ECE9E1`                      | Stage panels & elevated surfaces                   |
+| `--text-primary`        | `#F6F4EF`                   | `#12141A`                      | Primary headlines & copy                           |
+| `--text-secondary`      | `#B7B4AC`                   | `#484B54`                      | Body & descriptive copy                            |
+| `--text-muted`          | `#8B8880`                   | `#656873`                      | Captions & metadata (`>= 4.5:1` AA)                |
+| `--accent-primary`      | `#4F73FF`                   | `#133EC2`                      | Interactive vectors & borders                      |
+| `--accent-primary-fill` | `#2448D8`                   | `#0F36AD`                      | Solid CTA fills paired with `#FFFFFF`              |
+| `--accent-primary-text` | `#8FA9FF`                   | `#0F36AD`                      | Accessible display accent text                     |
+| `--accent-secondary`    | `#3EB59F`                   | `#0F6B5D`                      | Mineral teal accents (Healthneutron & telemetry)   |
+| `--accent-premium`      | `#D6B98C`                   | `#84612B`                      | Burnished champagne / bronze architectural accents |
+| `--border-subtle`       | `rgba(246, 244, 239, 0.09)` | `rgba(18, 20, 26, 0.10)`       | Hairline editorial rules                           |
 
 ## Self-Hosted Typography
 

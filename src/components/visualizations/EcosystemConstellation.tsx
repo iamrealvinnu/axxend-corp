@@ -32,17 +32,17 @@ export function EcosystemConstellation({ nodes }: EcosystemConstellationProps) {
     <div className="grid items-start gap-8 lg:grid-cols-12">
       {/* Interactive Constellation Graph & Accessible Button Grid */}
       <div className="space-y-5 lg:col-span-7">
-        <div className="relative overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4 sm:p-6">
+        <div className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-5 sm:p-7">
           <div className="mb-3 flex items-center justify-between text-xs text-[var(--text-muted)]">
-            <span className="inline-flex items-center gap-2 font-mono uppercase tracking-[0.14em]">
+            <span className="inline-flex items-center gap-2 font-medium text-[var(--text-secondary)]">
               <Network
-                className="h-3.5 w-3.5 text-[var(--accent-secondary-text)]"
+                className="h-3.5 w-3.5 text-[var(--accent-premium-text)]"
                 aria-hidden="true"
               />
-              Interactive Capability Topology
+              Capability Architecture Map
             </span>
-            <span className="font-mono text-[11px]">
-              {activeNode.connectedIds.length} active links
+            <span className="text-[11px]">
+              {activeNode.connectedIds.length} connected disciplines
             </span>
           </div>
 
@@ -209,15 +209,13 @@ export function EcosystemConstellation({ nodes }: EcosystemConstellationProps) {
       <div className="space-y-6 lg:col-span-5">
         <div
           aria-live="polite"
-          className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-6 sm:p-7"
+          className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-6 sm:p-7"
         >
           <div className="flex items-center justify-between gap-3">
-            <span className="inline-flex items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent-secondary-text)]">
-              Selected Node
+            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-premium-text)]">
+              Selected Discipline
             </span>
-            <span className="font-mono text-xs text-[var(--text-muted)]">
-              {activeNode.shortLabel}
-            </span>
+            <span className="text-xs text-[var(--text-muted)]">{activeNode.shortLabel}</span>
           </div>
 
           <h3 className="mt-4 font-display text-2xl font-semibold text-[var(--text-primary)]">

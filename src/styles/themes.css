@@ -1,106 +1,106 @@
 /* ==========================================================================
-   AXXEND CORPORATION — Semantic Dark & Light Theme Tokens
-   Verified for WCAG 2.2 AA contrast and harmony with official Axxend marks.
+   AXXEND CORPORATION — Editorial Dark & Light Theme Tokens
+   Obsidian & Burnished Gold (Dark) | Warm Ivory & Royal Sapphire (Light)
+   Verified for WCAG 2.2 AA contrast.
    ========================================================================== */
 
 :root,
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --bg-primary: #060910;
-  --bg-secondary: #0d1525;
-  --surface-elevated: #141e30;
-  --surface-card: rgba(16, 25, 42, 0.78);
-  --surface-glass: rgba(10, 16, 29, 0.82);
-  --surface-inset: #09101d;
+  --bg-primary: #090b0f;
+  --bg-secondary: #101319;
+  --surface-elevated: #171b24;
+  --surface-card: #12161e;
+  --surface-glass: rgba(9, 11, 15, 0.86);
+  --surface-inset: #0c0f15;
 
-  --text-primary: #f4f7fc;
-  --text-secondary: #aab6c8;
-  --text-muted: #8494ad;
+  --text-primary: #f6f4ef;
+  --text-secondary: #b7b4ac;
+  --text-muted: #8b8880;
   --text-on-accent: #ffffff;
-  --text-on-secondary-accent: #041917;
+  --text-on-secondary-accent: #071915;
 
-  /* Brand & Semantic Accents */
-  --accent-primary: #5271ff;
-  --accent-primary-fill: #3b5bff;
-  --accent-primary-text: #7e96ff;
-  --accent-secondary: #20dcc3;
-  --accent-secondary-text: #3ae8d0;
-  --accent-premium: #dcc49a;
-  --accent-premium-text: #e6d3b1;
+  /* Refined Royal Sapphire, Mineral Jade & Burnished Champagne */
+  --accent-primary: #4f73ff;
+  --accent-primary-fill: #2448d8;
+  --accent-primary-text: #8fa9ff;
+  --accent-secondary: #3eb59f;
+  --accent-secondary-text: #59cdb7;
+  --accent-premium: #d6b98c;
+  --accent-premium-text: #e3cba5;
 
-  /* Product Showcase Accents */
-  --product-healthneutron: #20dcc3;
-  --product-ivisit: #5271ff;
-  --product-stratify: #dcc49a;
-  --product-enterprise: #7e96ff;
+  /* Product Accents */
+  --product-healthneutron: #4bc2ad;
+  --product-ivisit: #7c9aff;
+  --product-stratify: #d6b98c;
+  --product-enterprise: #98afff;
 
-  /* Architectural Borders & Grids */
-  --border-subtle: #263347;
-  --border-strong: #374a66;
-  --grid-line: rgba(82, 113, 255, 0.08);
-  --glow-primary: rgba(82, 113, 255, 0.22);
-  --glow-secondary: rgba(32, 220, 195, 0.16);
-  --glow-premium: rgba(220, 196, 154, 0.16);
+  /* Architectural Hairline Borders */
+  --border-subtle: rgba(246, 244, 239, 0.09);
+  --border-strong: rgba(246, 244, 239, 0.19);
+  --grid-line: rgba(246, 244, 239, 0.03);
+  --glow-primary: rgba(59, 102, 255, 0.14);
+  --glow-secondary: rgba(62, 181, 159, 0.1);
+  --glow-premium: rgba(214, 185, 140, 0.12);
 
-  /* Architectural Shadows */
-  --shadow-sm: 0 2px 10px rgba(2, 5, 12, 0.45);
-  --shadow-md: 0 12px 34px -8px rgba(2, 6, 16, 0.65);
-  --shadow-lg: 0 24px 64px -12px rgba(1, 4, 10, 0.8);
-  --shadow-accent: 0 0 36px -6px rgba(82, 113, 255, 0.34);
+  /* Layered Architectural Shadows */
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.36);
+  --shadow-md: 0 18px 42px -12px rgba(0, 0, 0, 0.62);
+  --shadow-lg: 0 28px 72px -16px rgba(0, 0, 0, 0.78);
+  --shadow-accent: 0 12px 36px -10px rgba(36, 72, 216, 0.45);
 
-  /* Client Plate Background for Uniform Raster Logos */
-  --client-plate-bg: #f8fafc;
-  --client-plate-border: #33435b;
+  --client-plate-bg: #f6f4ef;
+  --client-plate-border: rgba(246, 244, 239, 0.14);
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
 
-  --bg-primary: #f8fafc;
+  --bg-primary: #f6f4ef;
   --bg-secondary: #ffffff;
-  --surface-elevated: #eef2f7;
-  --surface-card: rgba(255, 255, 255, 0.92);
-  --surface-glass: rgba(248, 250, 252, 0.88);
-  --surface-inset: #e7edf5;
+  --surface-elevated: #ece9e1;
+  --surface-card: #ffffff;
+  --surface-glass: rgba(246, 244, 239, 0.9);
+  --surface-inset: #efece5;
 
-  --text-primary: #101828;
-  --text-secondary: #475569;
-  --text-muted: #58687f;
+  --text-primary: #12141a;
+  --text-secondary: #484b54;
+  --text-muted: #656873;
   --text-on-accent: #ffffff;
   --text-on-secondary-accent: #ffffff;
 
-  /* Harmonized with Axxend Royal Cobalt (#0038A8) & WCAG AA */
-  --accent-primary: #3455db;
-  --accent-primary-fill: #2847c9;
-  --accent-primary-text: #2541b8;
-  --accent-secondary: #007068;
-  --accent-secondary-text: #00665e;
-  --accent-premium: #82612b;
-  --accent-premium-text: #745522;
+  /* Harmonized with Axxend Official Mark (#0038A8) */
+  --accent-primary: #133ec2;
+  --accent-primary-fill: #0f36ad;
+  --accent-primary-text: #0f36ad;
+  --accent-secondary: #0f6b5d;
+  --accent-secondary-text: #0c5e51;
+  --accent-premium: #84612b;
+  --accent-premium-text: #735322;
 
-  /* Product Showcase Accents */
-  --product-healthneutron: #007068;
-  --product-ivisit: #2847c9;
-  --product-stratify: #82612b;
-  --product-enterprise: #3455db;
+  /* Product Accents */
+  --product-healthneutron: #0c5e51;
+  --product-ivisit: #0f36ad;
+  --product-stratify: #7c5b26;
+  --product-enterprise: #1d43b8;
 
-  /* Architectural Borders & Grids */
-  --border-subtle: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --grid-line: rgba(52, 85, 219, 0.06);
-  --glow-primary: rgba(52, 85, 219, 0.1);
-  --glow-secondary: rgba(0, 112, 104, 0.09);
-  --glow-premium: rgba(130, 97, 43, 0.09);
+  /* Architectural Hairlines */
+  --border-subtle: rgba(18, 20, 26, 0.1);
+  --border-strong: rgba(18, 20, 26, 0.2);
+  --grid-line: rgba(18, 20, 26, 0.04);
+  --glow-primary: rgba(15, 54, 173, 0.08);
+  --glow-secondary: rgba(15, 107, 93, 0.07);
+  --glow-premium: rgba(132, 97, 43, 0.08);
 
-  /* Light Mode Architectural Shadows */
-  --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.04);
-  --shadow-md: 0 12px 30px -6px rgba(16, 24, 40, 0.08), 0 4px 10px -4px rgba(16, 24, 40, 0.04);
-  --shadow-lg: 0 24px 56px -12px rgba(16, 24, 40, 0.14);
-  --shadow-accent: 0 12px 32px -6px rgba(52, 85, 219, 0.22);
+  /* Editorial Paper Elevation */
+  --shadow-sm: 0 1px 2px rgba(18, 20, 26, 0.04), 0 4px 12px -2px rgba(18, 20, 26, 0.04);
+  --shadow-md: 0 16px 36px -10px rgba(18, 20, 26, 0.09), 0 4px 12px -4px rgba(18, 20, 26, 0.04);
+  --shadow-lg: 0 28px 64px -16px rgba(18, 20, 26, 0.16);
+  --shadow-accent: 0 12px 28px -8px rgba(15, 54, 173, 0.28);
 
   --client-plate-bg: #ffffff;
-  --client-plate-border: #d8e1ec;
+  --client-plate-border: rgba(18, 20, 26, 0.09);
 }
 
 /* Smooth theme transition when interactive & not in reduced-motion / lite mode */

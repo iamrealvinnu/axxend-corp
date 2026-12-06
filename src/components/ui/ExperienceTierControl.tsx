@@ -40,7 +40,7 @@ export function ExperienceTierControl({ className }: { className?: string }) {
   };
 
   const Icon = tier === 'lite' ? ZapOff : tier === 'high' ? Sparkles : Gauge;
-  const label = preference === 'auto' ? `Auto (${tier})` : tier;
+  const label = preference === 'auto' ? `Motion: Auto (${tier})` : `Motion: ${tier}`;
 
   return (
     <button
@@ -48,15 +48,15 @@ export function ExperienceTierControl({ className }: { className?: string }) {
       onClick={cycleTier}
       data-testid="experience-tier-toggle"
       aria-label={`Experience quality mode: ${label}. Click to cycle between Auto, High, Balanced, and Lite data-saver mode.`}
-      title="Adaptive Motion & Data-Saver Mode (Auto / High / Balanced / Lite)"
+      title="Switch Visual Motion & Data-Saver Mode"
       className={cn(
-        'inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3 text-xs font-medium capitalize text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]',
+        'inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 text-[11px] font-medium capitalize text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]',
         tier === 'lite' && 'border-[var(--accent-secondary)] text-[var(--accent-secondary-text)]',
         className,
       )}
     >
-      <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-      <span className="hidden sm:inline">{label}</span>
+      <Icon className="h-3 w-3 shrink-0" aria-hidden="true" />
+      <span>{label}</span>
     </button>
   );
 }

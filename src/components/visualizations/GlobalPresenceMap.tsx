@@ -22,16 +22,13 @@ export function GlobalPresenceMap({ offices }: GlobalPresenceMapProps) {
   return (
     <div className="grid gap-8 lg:grid-cols-12">
       {/* Lightweight Architectural SVG Regional Map */}
-      <div className="relative overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4 sm:p-6 lg:col-span-7">
+      <div className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-5 sm:p-7 lg:col-span-7">
         <div className="mb-3 flex items-center justify-between text-xs text-[var(--text-muted)]">
-          <span className="inline-flex items-center gap-2 font-mono uppercase tracking-[0.14em]">
-            <Globe2
-              className="h-3.5 w-3.5 text-[var(--accent-secondary-text)]"
-              aria-hidden="true"
-            />
-            Verified Regional Hubs
+          <span className="inline-flex items-center gap-2 font-medium text-[var(--text-secondary)]">
+            <Globe2 className="h-3.5 w-3.5 text-[var(--accent-premium-text)]" aria-hidden="true" />
+            Regional Presence
           </span>
-          <span className="font-mono text-[11px]">West Africa · Indian Ocean</span>
+          <span className="text-[11px]">West Africa &amp; Indian Ocean</span>
         </div>
 
         <svg

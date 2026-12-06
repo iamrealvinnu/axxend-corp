@@ -97,14 +97,14 @@ export function HealthneutronDemo() {
   return (
     <div
       data-testid="demo-healthneutron"
-      className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-5 shadow-[var(--shadow-md)]"
+      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-5 shadow-[var(--shadow-md)]"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3 text-[11px] font-mono">
-        <span className="inline-flex items-center gap-1.5 text-[var(--product-healthneutron)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3 text-xs">
+        <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--product-healthneutron)]">
           <Activity className="h-3.5 w-3.5" aria-hidden="true" />
-          CONCEPTUAL INTERACTIVE BLUEPRINT · HEALTHNEUTRON
+          Healthneutron · Interactive Preview
         </span>
-        <span className="text-[var(--text-muted)]">Fictional Sample Data Only</span>
+        <span className="text-[11px] text-[var(--text-muted)]">Sample Data Only</span>
       </div>
 
       {/* Interactive Module Selector */}

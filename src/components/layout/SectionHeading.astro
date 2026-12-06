@@ -14,11 +14,11 @@ const isCenter = align === 'center';
 <div class:list={['space-y-4', isCenter ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl']}>
   <p
     class:list={[
-      'inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-primary-text)]',
+      'inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-premium-text)]',
       isCenter && 'justify-center',
     ]}
   >
-    <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent-secondary)]" aria-hidden="true"></span>
+    <span class="h-px w-6 bg-[var(--accent-premium)]" aria-hidden="true"></span>
     <span>{eyebrow}</span>
   </p>
   <h2

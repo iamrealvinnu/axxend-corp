@@ -19,10 +19,9 @@ const { identityCopy, siteIdentity, stats } = Astro.props;
       <!-- Editorial Left Anchor -->
       <div class="space-y-6 lg:col-span-5">
         <p
-          class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-primary-text)]"
+          class="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-premium-text)]"
         >
-          <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent-secondary)]" aria-hidden="true"
-          ></span>
+          <span class="h-px w-6 bg-[var(--accent-premium)]" aria-hidden="true"></span>
           <span>{identityCopy.eyebrow}</span>
         </p>
 
@@ -31,35 +30,33 @@ const { identityCopy, siteIdentity, stats } = Astro.props;
           class="font-display text-[length:var(--text-display)] font-semibold leading-[1.06] tracking-tight text-[var(--text-primary)]"
         >
           <span class="block">{identityCopy.headlineLine1}</span>
-          <span class="mt-1 block text-[var(--accent-secondary-text)]">
+          <span class="mt-1 block text-[var(--accent-primary-text)]">
             {identityCopy.headlineLine2}
           </span>
         </h2>
 
-        <div
-          class="flex items-center gap-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4"
-        >
+        <div class="flex items-center gap-4 border-t border-[var(--border-subtle)] pt-6">
           <img
             src={siteIdentity.certification.badgePath}
             alt={siteIdentity.certification.badgeAlt}
             width={52}
             height={61}
             loading="lazy"
-            class="h-14 w-auto rounded-md"
+            class="h-14 w-auto rounded-sm"
           />
           <div>
             <p class="font-display text-sm font-semibold text-[var(--text-primary)]">
               {siteIdentity.certification.name}
             </p>
             <p class="mt-0.5 text-xs text-[var(--text-secondary)]">
-              Audited security governance certified via {siteIdentity.certification.issuer}.
+              Certified information security governance via {siteIdentity.certification.issuer}.
             </p>
           </div>
         </div>
       </div>
 
-      <!-- Right Prose & Verified Architectural Ledger -->
-      <div class="space-y-8 lg:col-span-7">
+      <!-- Right Editorial Prose & Architectural Hairline Ledger -->
+      <div class="space-y-10 lg:col-span-7">
         <div
           class="space-y-5 text-[length:var(--text-body-lg)] leading-relaxed text-[var(--text-secondary)]"
         >
@@ -67,17 +64,17 @@ const { identityCopy, siteIdentity, stats } = Astro.props;
           <p>{identityCopy.secondaryNarrative}</p>
         </div>
 
-        <dl class="grid gap-4 sm:grid-cols-2">
+        <dl class="grid gap-x-8 gap-y-8 border-t border-[var(--border-subtle)] pt-8 sm:grid-cols-2">
           {
             stats.map((stat) => (
-              <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-5">
-                <dt class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--text-muted)]">
+              <div class="border-l border-[var(--border-strong)] pl-5">
+                <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--text-muted)]">
                   {stat.label}
                 </dt>
-                <dd class="mt-2 font-display text-3xl font-semibold text-[var(--text-primary)]">
+                <dd class="mt-1.5 font-display text-3xl font-semibold text-[var(--text-primary)]">
                   {stat.value}
                 </dd>
-                <p class="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                <p class="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
                   {stat.detail}
                 </p>
               </div>
