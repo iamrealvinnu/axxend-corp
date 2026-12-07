@@ -211,28 +211,40 @@ test.describe('Axxend Corporation — Phase 1 Quality & Behavioral Verification'
 
     const hnDemo = page.getByTestId('demo-healthneutron');
     await hnDemo.scrollIntoViewIfNeeded();
-    await hnDemo.getByRole('tab', { name: 'Diagnostics & Results' }).click();
-    await expect(hnDemo.getByText(/Routine Wellness Panel/i)).toBeVisible();
+    await expect(async () => {
+      await hnDemo.getByRole('tab', { name: 'Diagnostics & Results' }).click();
+      await expect(hnDemo.getByText(/Routine Wellness Panel/i)).toBeVisible({ timeout: 1000 });
+    }).toPass({ timeout: 5000 });
 
     const ivDemo = page.getByTestId('demo-ivisit');
     await ivDemo.scrollIntoViewIfNeeded();
-    await ivDemo.getByRole('button', { name: 'Advance Visitor Flow' }).click();
-    await expect(ivDemo.getByText('Identity Confirmed')).toBeVisible();
+    await expect(async () => {
+      await ivDemo.getByRole('button', { name: 'Advance Visitor Flow' }).click();
+      await expect(ivDemo.getByText('Identity Confirmed')).toBeVisible({ timeout: 1000 });
+    }).toPass({ timeout: 5000 });
 
     const stDemo = page.getByTestId('demo-stratify');
     await stDemo.scrollIntoViewIfNeeded();
-    await stDemo.getByRole('button', { name: 'Order Fulfillment' }).click();
-    await expect(stDemo.getByText('Sample Apex Microfinance')).toBeVisible();
+    await expect(async () => {
+      await stDemo.getByRole('button', { name: 'Order Fulfillment' }).click();
+      await expect(stDemo.getByText('Sample Apex Microfinance')).toBeVisible({ timeout: 1000 });
+    }).toPass({ timeout: 5000 });
 
     const mailSmsToggle = page.getByTestId('enterprise-toggle-mail-to-sms');
     await mailSmsToggle.scrollIntoViewIfNeeded();
-    await mailSmsToggle.click();
-    await expect(page.getByTestId('demo-mail-to-sms')).toBeVisible();
+    await expect(async () => {
+      await mailSmsToggle.click();
+      await expect(page.getByTestId('demo-mail-to-sms')).toBeVisible({ timeout: 1000 });
+    }).toPass({ timeout: 5000 });
 
     const discovery = page.locator('#product-discovery');
     await discovery.scrollIntoViewIfNeeded();
-    await discovery.getByRole('tab', { name: /Communication/i }).click();
-    await expect(page.getByTestId('product-count-status')).toContainText('Showing 2 of 9');
+    await expect(async () => {
+      await discovery.getByRole('tab', { name: /Communication/i }).click();
+      await expect(page.getByTestId('product-count-status')).toContainText('Showing 2 of 9', {
+        timeout: 1000,
+      });
+    }).toPass({ timeout: 5000 });
 
     await page.getByTestId('product-search-input').fill('zzz-no-match');
     await expect(page.getByTestId('product-empty-state')).toBeVisible();

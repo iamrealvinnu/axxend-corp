@@ -182,6 +182,8 @@ export const testimonialSchema = z.object({
   role: safeText(2, 160),
   organization: safeText(2, 140),
   quote: safeText(15, 700),
+  logoPath: safeText(2, 200).optional(),
+  logoAlt: safeText(4, 200).optional(),
   displayOrder: z.number().int().min(1),
 });
 

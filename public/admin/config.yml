@@ -231,4 +231,6 @@ collections:
       - { label: 'Role', name: 'role', widget: 'string' }
       - { label: 'Organization', name: 'organization', widget: 'string' }
       - { label: 'Quote', name: 'quote', widget: 'text' }
+      - { label: 'Company Logo Path', name: 'logoPath', widget: 'image', required: false }
+      - { label: 'Company Logo Alt Text', name: 'logoAlt', widget: 'string', required: false }
       - { label: 'Display Order', name: 'displayOrder', widget: 'number', value_type: 'int' }

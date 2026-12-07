@@ -136,6 +136,8 @@ export interface ClientTestimonial {
   role: string;
   organization: string;
   quote: string;
+  logoPath?: string;
+  logoAlt?: string;
   displayOrder: number;
 }
 

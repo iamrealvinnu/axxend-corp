@@ -45,38 +45,153 @@ const { whyCopy, testimonials } = Astro.props;
       }
     </div>
 
-    <!-- Verified Client Voices -->
+    <!-- Verified Client Perspectives: Continuous Marquee Matching Enterprise Logos -->
     <div class="space-y-8 border-t border-[var(--border-subtle)] pt-14">
-      <div class="flex flex-wrap items-baseline justify-between gap-2">
-        <p
-          class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-premium-text)]"
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div class="space-y-1.5">
+          <p
+            class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-premium-text)]"
+          >
+            Client Perspectives
+          </p>
+          <p class="text-xs text-[var(--text-muted)]">
+            Verified stakeholder statements published on axxendcorp.com
+          </p>
+        </div>
+
+        <button
+          type="button"
+          id="testimonial-marquee-toggle"
+          aria-pressed="false"
+          class="inline-flex w-fit items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-4 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
         >
-          Client Perspectives
-        </p>
-        <p class="text-xs text-[var(--text-muted)]">
-          Verified stakeholder statements published on axxendcorp.com
-        </p>
+          <span
+            id="testimonial-marquee-dot"
+            class="h-2 w-2 rounded-full bg-[var(--accent-premium)]"
+            aria-hidden="true"></span>
+          <span id="testimonial-marquee-label">Pause Perspectives</span>
+        </button>
       </div>
 
-      <div class="grid gap-8 md:grid-cols-2">
-        {
-          testimonials.map((item) => (
-            <blockquote class="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-7 shadow-[var(--shadow-sm)]">
-              <p class="text-sm leading-relaxed text-[var(--text-primary)] sm:text-base">
-                “{item.quote}”
-              </p>
-              <footer class="mt-6 border-t border-[var(--border-subtle)] pt-4">
-                <p class="font-display text-sm font-semibold text-[var(--text-primary)]">
-                  {item.author}
-                </p>
-                <p class="text-xs text-[var(--text-muted)]">
-                  {item.role} · {item.organization}
-                </p>
-              </footer>
-            </blockquote>
-          ))
-        }
+      <div
+        id="testimonial-marquee-container"
+        data-paused="false"
+        class="axxend-marquee-container overflow-hidden"
+      >
+        <div class="axxend-marquee-track--testimonials" id="testimonial-marquee-track">
+          {/* Primary Accessible Set */}
+          <div id="testimonial-marquee-primary" class="flex shrink-0 gap-6 pr-6">
+            {
+              testimonials.map((item) => (
+                <blockquote class="flex w-[18.5rem] shrink-0 flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 shadow-[var(--shadow-sm)] sm:w-[25rem] sm:p-7">
+                  <div class="space-y-5">
+                    {item.logoPath && (
+                      <div class="inline-flex h-12 max-w-[140px] items-center justify-center overflow-hidden rounded-xl border border-[var(--client-plate-border)] bg-[var(--client-plate-bg)] px-3 py-1.5">
+                        <img
+                          src={item.logoPath}
+                          alt={item.logoAlt ?? `${item.organization} logo`}
+                          width={120}
+                          height={44}
+                          decoding="async"
+                          class="max-h-8 w-auto object-contain"
+                        />
+                      </div>
+                    )}
+                    <p class="text-sm leading-relaxed text-[var(--text-primary)]">“{item.quote}”</p>
+                  </div>
+                  <footer class="mt-6 border-t border-[var(--border-subtle)] pt-4">
+                    <p class="font-display text-sm font-semibold text-[var(--text-primary)]">
+                      {item.author}
+                    </p>
+                    <p class="mt-0.5 text-xs text-[var(--text-muted)]">
+                      {item.role} · {item.organization}
+                    </p>
+                  </footer>
+                </blockquote>
+              ))
+            }
+          </div>
+
+          {/* Seamless Mirror Set for Continuous Infinite Flow */}
+          <div aria-hidden="true" data-marquee-duplicate="true" class="flex shrink-0 gap-6 pr-6">
+            {
+              testimonials.map((item) => (
+                <blockquote class="flex w-[18.5rem] shrink-0 flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 shadow-[var(--shadow-sm)] sm:w-[25rem] sm:p-7">
+                  <div class="space-y-5">
+                    {item.logoPath && (
+                      <div class="inline-flex h-12 max-w-[140px] items-center justify-center overflow-hidden rounded-xl border border-[var(--client-plate-border)] bg-[var(--client-plate-bg)] px-3 py-1.5">
+                        <img
+                          src={item.logoPath}
+                          alt=""
+                          width={120}
+                          height={44}
+                          loading="lazy"
+                          decoding="async"
+                          class="max-h-8 w-auto object-contain"
+                        />
+                      </div>
+                    )}
+                    <p class="text-sm leading-relaxed text-[var(--text-primary)]">“{item.quote}”</p>
+                  </div>
+                  <footer class="mt-6 border-t border-[var(--border-subtle)] pt-4">
+                    <p class="font-display text-sm font-semibold text-[var(--text-primary)]">
+                      {item.author}
+                    </p>
+                    <p class="mt-0.5 text-xs text-[var(--text-muted)]">
+                      {item.role} · {item.organization}
+                    </p>
+                  </footer>
+                </blockquote>
+              ))
+            }
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
+
+<style>
+  html[data-tier='lite'] #testimonial-marquee-track,
+  html[data-reduced-motion='true'] #testimonial-marquee-track {
+    display: block;
+    width: 100%;
+  }
+
+  html[data-tier='lite'] #testimonial-marquee-primary,
+  html[data-reduced-motion='true'] #testimonial-marquee-primary {
+    display: grid;
+    width: 100%;
+    padding-right: 0;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  }
+
+  html[data-tier='lite'] #testimonial-marquee-primary > blockquote,
+  html[data-reduced-motion='true'] #testimonial-marquee-primary > blockquote {
+    width: 100%;
+  }
+
+  html[data-tier='lite'] #testimonial-marquee-container [data-marquee-duplicate='true'],
+  html[data-reduced-motion='true'] #testimonial-marquee-container [data-marquee-duplicate='true'],
+  html[data-tier='lite'] #testimonial-marquee-toggle,
+  html[data-reduced-motion='true'] #testimonial-marquee-toggle {
+    display: none;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const toggle = document.getElementById('testimonial-marquee-toggle');
+    const container = document.getElementById('testimonial-marquee-container');
+    const label = document.getElementById('testimonial-marquee-label');
+    if (!toggle || !container || !label) return;
+
+    toggle.addEventListener('click', function () {
+      const paused = container.getAttribute('data-paused') === 'true';
+      const next = !paused;
+      container.setAttribute('data-paused', next ? 'true' : 'false');
+      toggle.setAttribute('aria-pressed', next ? 'true' : 'false');
+      label.textContent = next ? 'Resume Perspectives' : 'Pause Perspectives';
+    });
+  })();
+</script>
