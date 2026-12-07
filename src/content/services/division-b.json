@@ -3,14 +3,14 @@
   "divisionCode": "B",
   "title": "Foundational Business Support",
   "subtitle": "Secure enterprise foundations, licensing, and managed reliability",
-  "summary": "High-performing software needs dependable infrastructure beneath it. We manage cloud modernization, compliant licensing, and ongoing operational support.",
+  "summary": "Cloud modernization, compliant licensing, and dependable ongoing IT support.",
   "accentToken": "secondary",
   "displayOrder": 2,
   "services": [
     {
       "id": "microsoft-solutions",
       "title": "Microsoft Solutions",
-      "description": "Comprehensive implementation, migration, and licensing optimization across Microsoft 365 and Azure environments for modern enterprise collaboration.",
+      "description": "Implementation, migration, and licensing across Microsoft 365 and Azure.",
       "highlights": [
         "On-premise to Microsoft 365 cloud migrations",
         "Azure infrastructure & security optimization",
@@ -21,7 +21,7 @@
     {
       "id": "adobe-licensing-esignature",
       "title": "Adobe Licensing and e-Signature Solutions",
-      "description": "Tailored licensing access across the Adobe creative, document management, and digital e-signature portfolio to keep distributed teams compliant and agile.",
+      "description": "Enterprise Adobe creative tools, Acrobat workflows, and compliant digital signatures.",
       "highlights": [
         "Enterprise Creative Cloud & Acrobat provisioning",
         "Compliant e-signature document workflows",
@@ -32,7 +32,7 @@
     {
       "id": "managed-services",
       "title": "Managed Services",
-      "description": "Responsive annual and flexible pay-as-you-go IT engineering support designed to keep critical cloud, cybersecurity, and workplace systems healthy.",
+      "description": "Annual and pay-as-you-go engineering support for cloud and cybersecurity continuity.",
       "highlights": [
         "Annual managed service & SLA engineering",
         "Flexible hourly or prepaid engineering blocks",

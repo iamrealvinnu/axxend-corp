@@ -3,7 +3,7 @@
     "eyebrow": "ENGINEERING INTELLIGENCE. DELIVERING IMPACT.",
     "headlineLine1": "We build what's next.",
     "headlineLine2": "We engineer what matters.",
-    "supportingText": "Axxend brings artificial intelligence, software engineering and enterprise technology together to transform ambitious ideas into intelligent digital products and stronger businesses.",
+    "supportingText": "Axxend unites AI, software engineering, and enterprise infrastructure to build intelligent digital products.",
     "primaryCtaLabel": "Explore Our Products",
     "primaryCtaHref": "/products/",
     "secondaryCtaLabel": "Discover Our Capabilities",
@@ -12,25 +12,25 @@
   "trust": {
     "eyebrow": "ENTERPRISE FOOTPRINT",
     "heading": "Trusted across banking, telecommunications, energy, and industry",
-    "disclaimer": "Representative institutions featured in Axxend Corporation's published client roster."
+    "disclaimer": "Representative institutions from Axxend Corporation's client roster."
   },
   "identity": {
     "eyebrow": "EVOLUTION & HERITAGE",
     "headlineLine1": "Built on experience.",
     "headlineLine2": "Driven by what comes next.",
-    "narrative": "For over a decade, Axxend has delivered systems integration, Microsoft infrastructure modernization, and strategic IT advisory across demanding enterprise environments.",
-    "secondaryNarrative": "Backed by ISO/IEC 27001:2022 security discipline, we channel that operational foundation into proprietary digital products, applied artificial intelligence, and resilient software systems."
+    "narrative": "Over a decade delivering systems integration, Microsoft infrastructure, and strategic IT advisory.",
+    "secondaryNarrative": "Backed by ISO/IEC 27001:2022 security discipline, we engineer proprietary platforms and applied AI."
   },
   "ecosystem": {
     "eyebrow": "INTELLIGENCE ECOSYSTEM",
     "heading": "Six connected disciplines powering modern enterprises",
-    "description": "Select any capability node to inspect how Axxend connects AI, core business applications, automation, and foundational infrastructure.",
+    "description": "Inspect how Axxend connects AI, core business apps, automation, and infrastructure.",
     "nodes": [
       {
         "id": "intelligent-solutions",
         "title": "Intelligent Solutions",
         "shortLabel": "Intelligent",
-        "summary": "AI-enabled platforms, business automation, and custom software engineered to eliminate friction and surface measurable operational clarity.",
+        "summary": "AI-enabled platforms and custom software built for operational clarity.",
         "capabilities": [
           "Applied AI integration",
           "Custom business platforms",
@@ -48,7 +48,7 @@
         "id": "predictive-intelligence",
         "title": "Predictive Intelligence",
         "shortLabel": "Predictive",
-        "summary": "Machine learning models and analytical pipelines that help decision-makers spot patterns early, manage operational risk, and act on timely signals.",
+        "summary": "Machine learning pipelines surfacing early operational signals and risk telemetry.",
         "capabilities": [
           "Analytical decision pipelines",
           "Risk & anomaly visibility",
@@ -66,7 +66,7 @@
         "id": "core-business-applications",
         "title": "Core Business Applications",
         "shortLabel": "Applications",
-        "summary": "Purpose-built enterprise applications—from CRM and visitor access to claims, procurement, and workforce workflows—designed to replace siloed spreadsheets.",
+        "summary": "Purpose-built enterprise tools replacing scattered spreadsheets and paper workflows.",
         "capabilities": [
           "Modular enterprise workflows",
           "Audit trails & role governance",
@@ -84,7 +84,7 @@
         "id": "automation-control",
         "title": "Automation & Control",
         "shortLabel": "Automation",
-        "summary": "Policy-aware approval routing, instant alerting, and deterministic workflow controls built for governance, compliance, and audit readiness.",
+        "summary": "Policy-aware approval routing and audit-ready operational controls.",
         "capabilities": [
           "Multi-tier approval flows",
           "Real-time operational alerts",
@@ -102,7 +102,7 @@
         "id": "enterprise-infrastructure",
         "title": "Enterprise Infrastructure",
         "shortLabel": "Infrastructure",
-        "summary": "Microsoft 365, Azure architecture, identity protection, and managed engineering support engineered for resilient enterprise uptime.",
+        "summary": "Microsoft 365, Azure architecture, identity protection, and managed engineering support.",
         "capabilities": [
           "Microsoft 365 & Azure cloud",
           "ISO/IEC 27001:2022 controls",
@@ -120,7 +120,7 @@
         "id": "digital-product-engineering",
         "title": "Digital Product Engineering",
         "shortLabel": "Engineering",
-        "summary": "Full-lifecycle web, mobile, and SaaS product architecture turning domain complexity into intuitive digital products organizations own and scale.",
+        "summary": "Full-lifecycle web, mobile, and SaaS platforms organizations own and scale.",
         "capabilities": [
           "Web & mobile architecture",
           "Product strategy & UX systems",
@@ -139,13 +139,13 @@
   "capabilities": {
     "eyebrow": "ENGINEERING CAPABILITIES",
     "heading": "Two synchronized divisions. One cohesive architecture.",
-    "description": "Axxend unites proprietary digital product development with dependable enterprise licensing, cloud integration, and ongoing managed operations."
+    "description": "Proprietary software engineering paired with resilient enterprise infrastructure."
   },
   "featuredProducts": {
     "eyebrow": "PROPRIETARY PRODUCTS",
     "headlineLine1": "Different challenges.",
     "headlineLine2": "One engineering mindset.",
-    "description": "Inspect our core digital platforms and modular enterprise suite. Each product opens inside the interactive Products Exhibition."
+    "description": "A concise glimpse at our flagship platforms. Open interactive previews inside Products."
   },
   "whyAxxend": {
     "eyebrow": "THE AXXEND STANDARD",
@@ -154,39 +154,39 @@
       {
         "index": "01",
         "title": "Custom product innovation",
-        "summary": "We engineer proprietary web, mobile, and AI-enabled software tailored to operational realities rather than forcing generic off-the-shelf workarounds.",
-        "detail": "From concept architecture and domain workflows to production rollout, you build durable digital assets aligned with long-term ownership."
+        "summary": "Proprietary web, mobile, and AI software tailored to real workflows.",
+        "detail": "Built for full organizational ownership from day one."
       },
       {
         "index": "02",
-        "title": "Connected and reliable technology foundations",
-        "summary": "Enterprise innovation fails when the underlying estate is fragmented. We bring deep Microsoft ecosystem expertise, Adobe licensing, and structured security discipline.",
-        "detail": "Backed by ISO/IEC 27001:2022 management practices, your identity, collaboration, and cloud foundations stay coherent and governed."
+        "title": "Connected technology foundations",
+        "summary": "Deep Microsoft cloud, Adobe licensing, and ISO 27001 security discipline.",
+        "detail": "Governed identity, collaboration, and uptime across teams."
       },
       {
         "index": "03",
         "title": "Long-term technology support",
-        "summary": "We stay accountable long after launch—combining strategic technology advisory with responsive, pay-as-you-go or structured managed support.",
-        "detail": "Your engineering and operations teams gain a consistent partner focused on stability, iteration, and measurable system continuity."
+        "summary": "Responsive advisory paired with flexible managed engineering.",
+        "detail": "Consistent partnership focused on stability and growth."
       }
     ]
   },
   "globalPresence": {
     "eyebrow": "REGIONAL FOOTPRINT",
     "heading": "Engineered across West Africa and the Indian Ocean",
-    "description": "Select a verified Axxend Corporation hub to view regional office coordinates and contact information."
+    "description": "Select a hub to view regional coordinates."
   },
   "insights": {
     "eyebrow": "ENGINEERING PERSPECTIVES",
     "heading": "Insights from our practice",
-    "phaseNotice": "Full article reader routes are scheduled for Phase 2. Previews below reflect verified publications from axxendcorp.com."
+    "phaseNotice": "Full article reader routes open in Phase 2."
   },
   "closing": {
     "eyebrow": "NEXT PHASE",
     "headline": "Let's engineer what comes next.",
-    "description": "Explore our flagship digital platforms and enterprise workflow suite today. Direct inquiry portals activate in the next release phase.",
+    "description": "Explore our digital products today. Inquiry portals activate in Phase 2.",
     "inactiveCtaLabel": "Get in Touch (Phase 2)",
-    "inactiveNotice": "Contact forms and inquiry workflows are intentionally inactive in Phase 1. Reach verified hubs via +233 55 930 6410 or info@axxendcorp.com."
+    "inactiveNotice": "Contact forms open in Phase 2. Reach verified hubs via +233 55 930 6410 or info@axxendcorp.com."
   },
   "seo": {
     "title": "Axxend Corporation — Intelligence in Motion",

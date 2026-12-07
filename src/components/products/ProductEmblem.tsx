@@ -35,7 +35,7 @@ export function ProductEmblem({ kind, size = 'md', accentVar, className }: Produ
       viewBox="0 0 48 48"
       fill="none"
       aria-hidden="true"
-      className={cn(SIZE_CLASSES[size], 'shrink-0', className)}
+      className={cn('axxend-product-emblem', SIZE_CLASSES[size], 'shrink-0', className)}
     >
       {kind === 'healthneutron' && (
         <>

@@ -1,9 +1,11 @@
 import { ArrowDownRight, Maximize2, RotateCcw, Search, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { ProductEmblem } from '@/components/products/ProductEmblem';
 import { ProductSpotlightDialog } from '@/components/products/ProductSpotlightDialog';
 import { ContinuousTabs } from '@/components/ui/ContinuousTabs';
 import { useAdaptiveTier } from '@/hooks/useAdaptiveTier';
+import { MOTION_EASING } from '@/lib/animation/tokens';
 import {
   ALL_CATEGORIES_FILTER,
   deriveProductCategories,
@@ -28,6 +30,7 @@ export function ProductDiscoveryCatalog({
   const [spotlightSlug, setSpotlightSlug] = useState<string | null>(null);
   const [spotlightTrigger, setSpotlightTrigger] = useState<HTMLElement | null>(null);
   const { isLite, reducedMotion } = useAdaptiveTier();
+  const disableMotion = isLite || reducedMotion;
 
   const categories = useMemo(() => deriveProductCategories(products), [products]);
   const filteredProducts = useMemo(
@@ -57,8 +60,8 @@ export function ProductDiscoveryCatalog({
 
   return (
     <div className="space-y-8">
-      {/* Unified Executive Filter & Search Toolbar */}
-      <div className="flex flex-col gap-4 rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+      {/* Unboxed Open Filter Controls */}
+      <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
         <ContinuousTabs
           ariaLabel="Filter products by category"
           options={tabOptions}
@@ -81,7 +84,7 @@ export function ProductDiscoveryCatalog({
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search products or capabilities..."
+            placeholder="Search products..."
             className="w-full rounded-full border border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-2.5 pr-9 pl-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
           />
           {searchQuery && (
@@ -97,8 +100,8 @@ export function ProductDiscoveryCatalog({
         </div>
       </div>
 
-      {/* Live Status Summary Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-1">
+      {/* Live Status Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
         <p
           aria-live="polite"
           data-testid="product-count-status"
@@ -109,7 +112,7 @@ export function ProductDiscoveryCatalog({
             {filteredProducts.length}
           </span>{' '}
           of <span className="font-semibold text-[var(--text-primary)]">{products.length}</span>{' '}
-          published products
+          products
         </p>
 
         {hasActiveFilter && filteredProducts.length > 0 && (
@@ -124,11 +127,11 @@ export function ProductDiscoveryCatalog({
         )}
       </div>
 
-      {/* Curated Directory Grid or Accessible Empty State */}
+      {/* Scannable, Breathable Directory Grid */}
       {filteredProducts.length === 0 ? (
         <div
           data-testid="product-empty-state"
-          className="rounded-3xl border border-dashed border-[var(--border-strong)] bg-[var(--surface-card)] p-10 text-center"
+          className="rounded-3xl border border-dashed border-[var(--border-strong)] bg-[var(--surface-card)] p-12 text-center"
         >
           <p className="font-display text-xl font-semibold text-[var(--text-primary)]">
             {emptyTitle}
@@ -147,99 +150,80 @@ export function ProductDiscoveryCatalog({
         </div>
       ) : (
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {filteredProducts.map((product) => {
-            const accentVar = `var(--product-${product.accentToken})`;
-            const isFlagship = product.suiteGroup === 'flagship';
-            return (
-              <article
-                key={product.id}
-                data-testid={`product-card-${product.slug}`}
-                className={cn(
-                  'group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-3xl border p-6 transition-colors',
-                  isFlagship
-                    ? 'border-[var(--border-strong)] bg-[var(--surface-elevated)] hover:border-[var(--accent-premium)]'
-                    : 'border-[var(--border-subtle)] bg-[var(--surface-card)] hover:border-[var(--border-strong)]',
-                )}
-              >
-                <span
-                  className="absolute inset-x-0 top-0 h-0.5 opacity-80"
-                  style={{ backgroundColor: accentVar }}
-                  aria-hidden="true"
-                />
+          <AnimatePresence mode={disableMotion ? undefined : 'popLayout'} initial={false}>
+            {filteredProducts.map((product) => {
+              const accentVar = `var(--product-${product.accentToken})`;
+              const isFlagship = product.suiteGroup === 'flagship';
+              return (
+                <motion.article
+                  key={product.id}
+                  layout={!disableMotion}
+                  initial={disableMotion ? false : { opacity: 0, scale: 0.98 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={disableMotion ? undefined : { opacity: 0, scale: 0.97 }}
+                  transition={{ duration: disableMotion ? 0 : 0.24, ease: MOTION_EASING.precision }}
+                  data-testid={`product-card-${product.slug}`}
+                  className={cn(
+                    'group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-6 transition-colors',
+                    isFlagship
+                      ? 'border-[var(--border-strong)] bg-[var(--surface-elevated)] hover:border-[var(--accent-premium)]'
+                      : 'border-[var(--border-subtle)] bg-[var(--surface-card)] hover:border-[var(--border-strong)]',
+                  )}
+                >
+                  <span
+                    className="absolute inset-x-0 top-0 h-0.5 opacity-80"
+                    style={{ backgroundColor: accentVar }}
+                    aria-hidden="true"
+                  />
 
-                <div>
-                  <div className="flex items-start justify-between gap-3">
-                    <ProductEmblem kind={product.accentToken} size="sm" accentVar={accentVar} />
-                    <span
-                      className={cn(
-                        'rounded-full border px-2.5 py-0.5 text-[11px] font-medium',
-                        isFlagship
-                          ? 'border-[var(--accent-premium)]/45 bg-[var(--bg-secondary)] text-[var(--accent-premium-text)]'
-                          : 'border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-muted)]',
-                      )}
-                    >
-                      {isFlagship ? 'Flagship Platform' : 'Enterprise Suite'}
-                    </span>
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <ProductEmblem kind={product.accentToken} size="sm" accentVar={accentVar} />
+                      <span className="text-[11px] font-medium text-[var(--text-muted)]">
+                        {isFlagship ? 'Flagship' : 'Enterprise'}
+                      </span>
+                    </div>
+
+                    <p className="mt-4 text-xs font-medium" style={{ color: accentVar }}>
+                      {product.category}
+                    </p>
+                    <h3 className="mt-1 font-display text-xl font-semibold text-[var(--text-primary)]">
+                      {product.name}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                      {product.shortDescription}
+                    </p>
                   </div>
 
-                  <p
-                    className="mt-4 text-xs font-semibold tracking-wide"
-                    style={{ color: accentVar }}
-                  >
-                    {product.category}
-                  </p>
-                  <h3 className="mt-1 font-display text-xl font-semibold text-[var(--text-primary)]">
-                    {product.name}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                    {product.shortDescription}
-                  </p>
+                  <div className="mt-6 flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4">
+                    <a
+                      href={`#${product.anchorId}`}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--accent-primary-text)]"
+                    >
+                      <span>View Section</span>
+                      <ArrowDownRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
 
-                  <ul className="mt-4 space-y-1.5 border-t border-[var(--border-subtle)] pt-3.5">
-                    {product.features.slice(0, 2).map((feat) => (
-                      <li
-                        key={feat}
-                        className="flex items-start gap-2 text-xs text-[var(--text-secondary)]"
-                      >
-                        <span
-                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
-                          style={{ backgroundColor: accentVar }}
-                          aria-hidden="true"
-                        />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-6 flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4">
-                  <a
-                    href={`#${product.anchorId}`}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--accent-primary-text)]"
-                  >
-                    <span>Jump to Stage</span>
-                    <ArrowDownRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-
-                  <button
-                    type="button"
-                    data-testid={`catalog-spotlight-${product.slug}`}
-                    onClick={(event) => {
-                      setSpotlightTrigger(event.currentTarget);
-                      setSpotlightSlug(product.slug);
-                    }}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-premium)]"
-                  >
-                    <Maximize2
-                      className="h-3 w-3 text-[var(--accent-premium-text)]"
-                      aria-hidden="true"
-                    />
-                    <span>Spotlight</span>
-                  </button>
-                </div>
-              </article>
-            );
-          })}
+                    <button
+                      type="button"
+                      data-testid={`catalog-spotlight-${product.slug}`}
+                      onClick={(event) => {
+                        setSpotlightTrigger(event.currentTarget);
+                        setSpotlightSlug(product.slug);
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-premium)]"
+                    >
+                      <Maximize2
+                        className="h-3 w-3 text-[var(--accent-premium-text)]"
+                        aria-hidden="true"
+                      />
+                      <span>Spotlight</span>
+                    </button>
+                  </div>
+                </motion.article>
+              );
+            })}
+          </AnimatePresence>
         </div>
       )}
 

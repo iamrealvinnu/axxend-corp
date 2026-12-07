@@ -3,14 +3,14 @@
   "divisionCode": "A",
   "title": "Intelligent Product Development",
   "subtitle": "Custom digital architecture from strategy through launch",
-  "summary": "We partner with forward-looking organizations to conceptualize, architect, and ship proprietary web, mobile, and AI-enabled products built for scale.",
+  "summary": "Architecting proprietary web, mobile, and AI-enabled products built for scale.",
   "accentToken": "primary",
   "displayOrder": 1,
   "services": [
     {
       "id": "web-mobile-engineering",
       "title": "Web and Mobile App Development",
-      "description": "End-to-end engineering of resilient web platforms and native or cross-platform mobile applications designed around real-world usability and performance.",
+      "description": "Resilient web platforms and mobile applications designed around usability and speed.",
       "highlights": [
         "Modular frontends & resilient API layers",
         "Responsive multi-device experience engineering",
@@ -21,7 +21,7 @@
     {
       "id": "ai-integration-automation",
       "title": "AI Integration and Automation",
-      "description": "Practical artificial intelligence and workflow automation embedded cleanly into business systems to eliminate repetitive bottlenecks and sharpen decision-making.",
+      "description": "Applied AI and workflow automation embedded cleanly to eliminate bottlenecks.",
       "highlights": [
         "Intelligent routing & document workflows",
         "Data-privacy conscious AI orchestration",
@@ -32,7 +32,7 @@
     {
       "id": "it-consulting-product-strategy",
       "title": "IT Consulting and Product Strategy",
-      "description": "Architectural guidance, technical discovery, and phased roadmapping that align product investments directly with institutional readiness and business goals.",
+      "description": "Technical discovery and architecture roadmaps aligned with business readiness.",
       "highlights": [
         "Systems integration & architecture blueprints",
         "Build-vs-integrate technical advisory",

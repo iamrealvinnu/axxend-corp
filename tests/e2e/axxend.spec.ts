@@ -179,7 +179,10 @@ test.describe('Axxend Corporation — Phase 1 Quality & Behavioral Verification'
 
     const featuredTab = page.getByRole('tab', { name: /iVisit/i });
     await featuredTab.scrollIntoViewIfNeeded();
-    await featuredTab.click();
+    await expect(async () => {
+      await featuredTab.click();
+      await expect(featuredTab).toHaveAttribute('aria-selected', 'true', { timeout: 1000 });
+    }).toPass({ timeout: 5000 });
     await expect(page.getByRole('link', { name: /Explore iVisit/i })).toHaveAttribute(
       'href',
       '/products/#ivisit',

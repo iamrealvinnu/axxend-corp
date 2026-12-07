@@ -13,7 +13,7 @@ interface EnterpriseSuiteSectionProps {
 }
 
 export function EnterpriseSuiteSection({ apps }: EnterpriseSuiteSectionProps) {
-  const [expandedId, setExpandedId] = useState<string>(apps[0]?.id ?? 'claims-app');
+  const [expandedId, setExpandedId] = useState<string>('');
   const { isLite, reducedMotion } = useAdaptiveTier();
   const disableMotion = isLite || reducedMotion;
 

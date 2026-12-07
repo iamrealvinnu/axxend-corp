@@ -2,6 +2,7 @@
 import SectionHeading from '@/components/layout/SectionHeading.astro';
 import { EnterpriseSuiteSection } from '@/components/products/EnterpriseSuiteSection';
 import { ProductDiscoveryCatalog } from '@/components/products/ProductDiscoveryCatalog';
+import { ProductsMotionEnhancer } from '@/components/products/ProductsMotionEnhancer';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { contentProvider } from '@/lib/content/astro-provider';
 import FlagshipProductSection from '@/sections/products/FlagshipProductSection.astro';
@@ -37,6 +38,7 @@ const softwareSchemas = flagshipProducts.map((product) => ({
   canonicalPath="/products/"
   structuredData={softwareSchemas}
 >
+  <ProductsMotionEnhancer client:idle />
   <ProductsHeroUniverseSection
     hero={pageContent.hero}
     universe={pageContent.universe}
