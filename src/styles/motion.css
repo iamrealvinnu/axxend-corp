@@ -34,6 +34,23 @@
   }
 }
 
+@keyframes axxend-eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.axxend-eq-bar {
+  transform-origin: bottom center;
+  animation: axxend-eq-bar 1.4s ease-in-out infinite;
+}
+
 .axxend-marquee-track {
   display: flex;
   width: max-content;
@@ -44,7 +61,7 @@
 .axxend-marquee-track--testimonials {
   display: flex;
   width: max-content;
-  animation: axxend-marquee 56s linear infinite;
+  animation: axxend-marquee 38s linear infinite;
   will-change: transform;
 }
 
@@ -79,7 +96,10 @@ html[data-reduced-motion='true'] .axxend-marquee-track,
 html[data-page-hidden='true'] .axxend-marquee-track,
 html[data-tier='lite'] .axxend-marquee-track--testimonials,
 html[data-reduced-motion='true'] .axxend-marquee-track--testimonials,
-html[data-page-hidden='true'] .axxend-marquee-track--testimonials {
+html[data-page-hidden='true'] .axxend-marquee-track--testimonials,
+html[data-tier='lite'] .axxend-eq-bar,
+html[data-reduced-motion='true'] .axxend-eq-bar,
+html[data-page-hidden='true'] .axxend-eq-bar {
   animation: none !important;
   transform: none !important;
 }
@@ -101,6 +121,7 @@ html[data-reduced-motion='true'] .axxend-backdrop-blur {
 @media (prefers-reduced-motion: reduce) {
   .axxend-marquee-track,
   .axxend-marquee-track--testimonials,
+  .axxend-eq-bar,
   .axxend-shimmer-text {
     animation: none !important;
   }

@@ -47,6 +47,8 @@ export const productSchema = z.object({
   image: safeText(1, 240),
   imageAlt: safeText(4, 240),
   logo: safeText(1, 240).optional(),
+  logoDark: safeText(1, 240).optional(),
+  logoIcon: safeText(1, 240).optional(),
   accentToken: z.enum(['healthneutron', 'ivisit', 'stratify', 'enterprise']),
   featured: z.boolean(),
   displayOrder: z.number().int().min(1).max(999),

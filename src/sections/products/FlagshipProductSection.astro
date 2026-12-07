@@ -1,6 +1,7 @@
 ---
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { ProductDemoRouter } from '@/components/demos/ProductDemoRouter';
+import { ProductBrandMark } from '@/components/products/ProductBrandMark';
 import { ProductEmblem } from '@/components/products/ProductEmblem';
 import { SpotlightTriggerButton } from '@/components/products/SpotlightTriggerButton';
 import type { ProductRecord } from '@/types/content';
@@ -14,6 +15,7 @@ interface Props {
 const { product, sectionIndex, reversed = false } = Astro.props;
 const accentVar = `var(--product-${product.accentToken})`;
 const isCenteredStage = product.accentToken === 'stratify';
+const hasBrandLogo = Boolean(product.logo);
 ---
 
 <section
@@ -29,15 +31,37 @@ const isCenteredStage = product.accentToken === 'stratify';
         <div class="space-y-12">
           <div class="mx-auto max-w-3xl space-y-5 text-center">
             <div class="inline-flex items-center justify-center gap-2.5">
-              <ProductEmblem kind={product.accentToken} size="sm" accentVar={accentVar} />
+              <ProductBrandMark
+                name={product.name}
+                accentToken={product.accentToken}
+                logoIcon={product.logoIcon}
+                mode="icon"
+                accentVar={accentVar}
+              />
               <span class="text-xs font-semibold tracking-[0.14em] uppercase text-[var(--text-muted)]">
                 {sectionIndex} · {product.category}
               </span>
             </div>
 
-            <h2 class="font-display text-4xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-5xl">
-              {product.name}
-            </h2>
+            {hasBrandLogo ? (
+              <div class="flex justify-center pt-1">
+                <ProductBrandMark
+                  name={product.name}
+                  accentToken={product.accentToken}
+                  logo={product.logo}
+                  logoDark={product.logoDark}
+                  logoIcon={product.logoIcon}
+                  mode="wordmark"
+                  size="lg"
+                  accentVar={accentVar}
+                />
+                <h2 class="sr-only">{product.name}</h2>
+              </div>
+            ) : (
+              <h2 class="font-display text-4xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-5xl">
+                {product.name}
+              </h2>
+            )}
 
             <p class="text-lg font-medium" style={`color: ${accentVar}`}>
               {product.tagline}
@@ -47,12 +71,36 @@ const isCenteredStage = product.accentToken === 'stratify';
               {product.shortDescription}
             </p>
 
+            <ul class="mx-auto flex max-w-2xl flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-1 text-xs font-medium text-[var(--text-primary)]">
+              {product.benefits.slice(0, 3).map((benefit) => (
+                <li class="inline-flex items-center gap-2">
+                  <span
+                    class="h-1.5 w-1.5 rounded-full"
+                    style={`background-color: ${accentVar};`}
+                    aria-hidden="true"
+                  />
+                  <span>{benefit}</span>
+                </li>
+              ))}
+            </ul>
+
             <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
               <SpotlightTriggerButton
                 client:visible
                 slug={product.slug}
                 productName={product.name}
               />
+              {product.externalProductUrl && (
+                <a
+                  href={product.externalProductUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] px-4 py-2.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                >
+                  <span>Visit Website</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              )}
             </div>
           </div>
 
@@ -76,10 +124,26 @@ const isCenteredStage = product.accentToken === 'stratify';
             </div>
 
             <div>
-              <h2 class="font-display text-4xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-5xl">
-                {product.name}
-              </h2>
-              <p class="mt-2 font-display text-lg font-medium" style={`color: ${accentVar}`}>
+              {hasBrandLogo ? (
+                <>
+                  <ProductBrandMark
+                    name={product.name}
+                    accentToken={product.accentToken}
+                    logo={product.logo}
+                    logoDark={product.logoDark}
+                    logoIcon={product.logoIcon}
+                    mode="wordmark"
+                    size="lg"
+                    accentVar={accentVar}
+                  />
+                  <h2 class="sr-only">{product.name}</h2>
+                </>
+              ) : (
+                <h2 class="font-display text-4xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-5xl">
+                  {product.name}
+                </h2>
+              )}
+              <p class="mt-2.5 font-display text-lg font-medium" style={`color: ${accentVar}`}>
                 {product.tagline}
               </p>
             </div>

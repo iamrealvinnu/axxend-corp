@@ -134,6 +134,9 @@ collections:
         }
       - { label: 'Image', name: 'image', widget: 'image' }
       - { label: 'Image Alt Text', name: 'imageAlt', widget: 'string' }
+      - { label: 'Product Wordmark Logo', name: 'logo', widget: 'image', required: false }
+      - { label: 'Product Dark Wordmark Logo', name: 'logoDark', widget: 'image', required: false }
+      - { label: 'Product Icon Logo', name: 'logoIcon', widget: 'image', required: false }
       - {
           label: 'Accent Token',
           name: 'accentToken',

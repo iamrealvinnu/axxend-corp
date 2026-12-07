@@ -1,5 +1,6 @@
 ---
 import SectionHeading from '@/components/layout/SectionHeading.astro';
+import { WhyAxxendShowcase } from '@/components/visualizations/WhyAxxendShowcase';
 import type { ClientTestimonial, HomePageContent } from '@/types/content';
 
 interface Props {
@@ -12,58 +13,38 @@ const { whyCopy, testimonials } = Astro.props;
 
 <section
   aria-labelledby="why-axxend-heading"
-  class="border-b border-[var(--border-subtle)] py-[var(--space-section)]"
+  class="border-b border-[var(--border-subtle)] py-16 sm:py-20"
 >
-  <div class="axxend-container space-y-20">
+  <div class="axxend-container space-y-10">
     <SectionHeading
       eyebrow={whyCopy.eyebrow}
       heading={whyCopy.heading}
       headingId="why-axxend-heading"
     />
 
-    <!-- Three Editorial Value Pillars -->
-    <div class="grid gap-10 border-t border-[var(--border-subtle)] pt-10 lg:grid-cols-3">
-      {
-        whyCopy.pillars.map((pillar) => (
-          <article class="flex flex-col justify-between space-y-6">
-            <div>
-              <span class="font-display text-3xl font-semibold text-[var(--accent-premium-text)]">
-                {pillar.index}
-              </span>
-              <h3 class="mt-3 font-display text-2xl font-semibold leading-snug text-[var(--text-primary)]">
-                {pillar.title}
-              </h3>
-              <p class="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-                {pillar.summary}
-              </p>
-            </div>
-            <p class="border-t border-[var(--border-subtle)] pt-4 text-xs leading-relaxed text-[var(--text-muted)]">
-              {pillar.detail}
-            </p>
-          </article>
-        ))
-      }
-    </div>
+    <!-- Interactive Animated Horizon Pillars -->
+    <WhyAxxendShowcase client:visible pillars={whyCopy.pillars} />
 
-    <!-- Verified Client Perspectives: Continuous Marquee Matching Enterprise Logos -->
-    <div class="space-y-8 border-t border-[var(--border-subtle)] pt-14">
-      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div class="space-y-1.5">
+    <!-- Verified Client Feedback: Compact Tight-Stack Animated Marquee (Zero Blank Gaps) -->
+    <div class="space-y-6 border-t border-[var(--border-subtle)] pt-8">
+      <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <p
             class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-premium-text)]"
           >
             Client Perspectives
           </p>
-          <p class="text-xs text-[var(--text-muted)]">
-            Verified stakeholder statements published on axxendcorp.com
-          </p>
+          <span class="hidden text-xs text-[var(--border-strong)] sm:inline" aria-hidden="true"
+            >·</span
+          >
+          <p class="text-xs text-[var(--text-muted)]">Direct partner feedback · axxendcorp.com</p>
         </div>
 
         <button
           type="button"
           id="testimonial-marquee-toggle"
           aria-pressed="false"
-          class="inline-flex w-fit items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-4 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+          class="inline-flex w-fit items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-4 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
         >
           <span
             id="testimonial-marquee-dot"
@@ -80,38 +61,59 @@ const { whyCopy, testimonials } = Astro.props;
       >
         <div class="axxend-marquee-track--testimonials" id="testimonial-marquee-track">
           {/* Primary Accessible Set */}
-          <div id="testimonial-marquee-primary" class="flex shrink-0 gap-6 pr-6">
+          <div id="testimonial-marquee-primary" class="flex shrink-0 items-start gap-8 pr-8">
             {
               testimonials.map((item) => (
-                <blockquote class="flex w-[18.5rem] shrink-0 flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 shadow-[var(--shadow-sm)] sm:w-[25rem] sm:p-7">
-                  <div class="space-y-5">
+                <blockquote class="flex w-[19rem] shrink-0 flex-col gap-3 border-l-2 border-[var(--accent-premium)]/45 pl-5 py-0.5 transition-colors hover:border-[var(--accent-premium)] sm:w-[22rem]">
+                  <div class="flex items-center justify-between gap-3">
                     {item.logoPath && (
-                      <>
+                      <div class="shrink-0">
                         <img
                           src={item.logoDarkPath ?? item.logoPath}
                           alt={item.logoAlt ?? `${item.organization} logo`}
-                          width={120}
-                          height={40}
+                          width={110}
+                          height={32}
                           decoding="async"
-                          class="logo-for-dark h-9 w-auto max-w-[132px] object-contain"
+                          class="logo-for-dark h-7 w-auto max-w-[116px] object-contain"
                         />
                         <img
                           src={item.logoPath}
                           alt={item.logoAlt ?? `${item.organization} logo`}
-                          width={120}
-                          height={40}
+                          width={110}
+                          height={32}
                           decoding="async"
-                          class="logo-for-light h-9 w-auto max-w-[132px] object-contain"
+                          class="logo-for-light h-7 w-auto max-w-[116px] object-contain"
                         />
-                      </>
+                      </div>
                     )}
-                    <p class="text-sm leading-relaxed text-[var(--text-primary)]">“{item.quote}”</p>
+
+                    {/* Animated Signal Equalizer Accent */}
+                    <div
+                      class="flex h-3.5 items-end gap-[3px] text-[var(--accent-premium)]"
+                      aria-hidden="true"
+                    >
+                      <span
+                        class="axxend-eq-bar h-full w-[2px] rounded-full bg-current"
+                        style="animation-delay: 0ms;"
+                      />
+                      <span
+                        class="axxend-eq-bar h-full w-[2px] rounded-full bg-current"
+                        style="animation-delay: 260ms;"
+                      />
+                      <span
+                        class="axxend-eq-bar h-full w-[2px] rounded-full bg-current"
+                        style="animation-delay: 520ms;"
+                      />
+                    </div>
                   </div>
-                  <footer class="mt-6 border-t border-[var(--border-subtle)] pt-4">
-                    <p class="font-display text-sm font-semibold text-[var(--text-primary)]">
+
+                  <p class="text-sm leading-snug text-[var(--text-primary)]">“{item.quote}”</p>
+
+                  <footer>
+                    <p class="font-display text-xs font-semibold text-[var(--text-primary)]">
                       {item.author}
                     </p>
-                    <p class="mt-0.5 text-xs text-[var(--text-muted)]">
+                    <p class="text-[11px] text-[var(--text-muted)]">
                       {item.role} · {item.organization}
                     </p>
                   </footer>
@@ -120,41 +122,65 @@ const { whyCopy, testimonials } = Astro.props;
             }
           </div>
 
-          {/* Seamless Mirror Set for Continuous Infinite Flow */}
-          <div aria-hidden="true" data-marquee-duplicate="true" class="flex shrink-0 gap-6 pr-6">
+          {/* Seamless Mirror Set */}
+          <div
+            aria-hidden="true"
+            data-marquee-duplicate="true"
+            class="flex shrink-0 items-start gap-8 pr-8"
+          >
             {
               testimonials.map((item) => (
-                <blockquote class="flex w-[18.5rem] shrink-0 flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-6 shadow-[var(--shadow-sm)] sm:w-[25rem] sm:p-7">
-                  <div class="space-y-5">
+                <blockquote class="flex w-[19rem] shrink-0 flex-col gap-3 border-l-2 border-[var(--accent-premium)]/45 pl-5 py-0.5 sm:w-[22rem]">
+                  <div class="flex items-center justify-between gap-3">
                     {item.logoPath && (
-                      <>
+                      <div class="shrink-0">
                         <img
                           src={item.logoDarkPath ?? item.logoPath}
                           alt=""
-                          width={120}
-                          height={40}
+                          width={110}
+                          height={32}
                           loading="lazy"
                           decoding="async"
-                          class="logo-for-dark h-9 w-auto max-w-[132px] object-contain"
+                          class="logo-for-dark h-7 w-auto max-w-[116px] object-contain"
                         />
                         <img
                           src={item.logoPath}
                           alt=""
-                          width={120}
-                          height={40}
+                          width={110}
+                          height={32}
                           loading="lazy"
                           decoding="async"
-                          class="logo-for-light h-9 w-auto max-w-[132px] object-contain"
+                          class="logo-for-light h-7 w-auto max-w-[116px] object-contain"
                         />
-                      </>
+                      </div>
                     )}
-                    <p class="text-sm leading-relaxed text-[var(--text-primary)]">“{item.quote}”</p>
+
+                    <div
+                      class="flex h-3.5 items-end gap-[3px] text-[var(--accent-premium)]"
+                      aria-hidden="true"
+                    >
+                      <span
+                        class="axxend-eq-bar h-full w-[2px] rounded-full bg-current"
+                        style="animation-delay: 0ms;"
+                      />
+                      <span
+                        class="axxend-eq-bar h-full w-[2px] rounded-full bg-current"
+                        style="animation-delay: 260ms;"
+                      />
+                      <span
+                        class="axxend-eq-bar h-full w-[2px] rounded-full bg-current"
+                        style="animation-delay: 520ms;"
+                      />
+                    </div>
                   </div>
-                  <footer class="mt-6 border-t border-[var(--border-subtle)] pt-4">
-                    <p class="font-display text-sm font-semibold text-[var(--text-primary)]">
+
+                  <p class="text-sm leading-snug text-[var(--text-primary)]">“{item.quote}”</p>
+
+                  <footer>
+                    <p class="font-display text-xs font-semibold text-[var(--text-primary)]">
                       {item.author}
                     </p>
-                    <p class="mt-0.5 text-xs text-[var(--text-muted)]">
+                    <p class="text-[11px] text-[var(--text-muted)]">
                       {item.role} · {item.organization}
                     </p>
                   </footer>
@@ -180,6 +206,7 @@ const { whyCopy, testimonials } = Astro.props;
     display: grid;
     width: 100%;
     padding-right: 0;
+    gap: 1.5rem 2rem;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   }
 

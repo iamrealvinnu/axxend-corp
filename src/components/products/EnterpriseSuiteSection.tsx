@@ -31,7 +31,7 @@ export function EnterpriseSuiteSection({ apps }: EnterpriseSuiteSectionProps) {
   }, [apps]);
 
   return (
-    <div className="divide-y divide-[var(--border-subtle)] overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-card)] shadow-[var(--shadow-sm)]">
+    <div className="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
       {apps.map((app, index) => {
         const isExpanded = expandedId === app.id;
         return (
@@ -41,12 +41,12 @@ export function EnterpriseSuiteSection({ apps }: EnterpriseSuiteSectionProps) {
             className={cn(
               'scroll-mt-24 transition-colors',
               isExpanded
-                ? 'bg-[var(--surface-elevated)]'
-                : 'bg-transparent hover:bg-[var(--bg-secondary)]/55',
+                ? 'bg-[var(--surface-elevated)]/65'
+                : 'bg-transparent hover:bg-[var(--surface-card)]/45',
             )}
           >
-            <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-              <div className="min-w-0 space-y-1.5">
+            <div className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-3">
+              <div className="min-w-0 space-y-2">
                 <div className="flex flex-wrap items-center gap-2.5 text-xs">
                   <span className="font-display font-semibold tabular-nums text-[var(--accent-premium-text)]">
                     0{index + 1}
@@ -60,6 +60,17 @@ export function EnterpriseSuiteSection({ apps }: EnterpriseSuiteSectionProps) {
                 <p className="max-w-2xl text-sm text-[var(--text-secondary)]">
                   {app.shortDescription}
                 </p>
+                <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-0.5 text-xs text-[var(--text-muted)]">
+                  {app.features.slice(0, 3).map((feat) => (
+                    <li key={feat} className="inline-flex items-center gap-1.5">
+                      <span
+                        className="h-1 w-1 rounded-full bg-[var(--product-enterprise)]"
+                        aria-hidden="true"
+                      />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <div className="flex flex-wrap items-center gap-2.5 shrink-0">

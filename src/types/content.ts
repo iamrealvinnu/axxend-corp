@@ -29,6 +29,8 @@ export interface ProductRecord {
   image: string;
   imageAlt: string;
   logo?: string;
+  logoDark?: string;
+  logoIcon?: string;
   accentToken: ProductAccentToken;
   featured: boolean;
   displayOrder: number;

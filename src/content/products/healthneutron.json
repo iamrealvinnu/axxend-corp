@@ -2,10 +2,10 @@
   "id": "healthneutron",
   "slug": "healthneutron",
   "name": "Healthneutron",
-  "shortDescription": "Integrated digital health and telemedicine platform uniting virtual medical consultations, diagnostic lab bookings, digital health records, and pharmacy fulfillment.",
-  "longDescription": "Healthneutron is an integrated telemedicine and digital health companion engineered by Axxend to simplify every step of the care journey. By centralizing virtual doctor consultations, integrated lab diagnostic bookings and digital results, encrypted health records, prescription pharmacy fulfillment, and daily vitals monitoring into one unified experience, it removes fragmented clinics and paper queues.",
+  "shortDescription": "No queues, no confusion — virtual medical consultations, diagnostic lab bookings, encrypted records, and e-pharmacy fulfillment in one secure platform.",
+  "longDescription": "Healthneutron is an integrated telemedicine and digital health companion engineered by Axxend to simplify the entire healthcare journey. Centralizing video and chat consultations, integrated diagnostics, e-pharmacy delivery, an encrypted health vault, and proactive daily monitoring removes clinic queues and fragmented records.",
   "category": "Healthcare",
-  "tagline": "Healthcare, connected.",
+  "tagline": "Healthcare that works around you.",
   "features": [
     "Virtual consultations via video or secure chat with certified specialists",
     "Diagnostic lab test bookings with digital results delivered in-app",
@@ -14,9 +14,9 @@
     "Proactive health monitoring across blood pressure, glucose, and vitals"
   ],
   "benefits": [
-    "Reduces waiting room delays with remote specialist access",
-    "Eliminates physical lab result pickups and fragmented records",
-    "Supports continuous preventive health tracking from any location"
+    "Instant access to certified medical professionals via video or chat in minutes",
+    "Integrated diagnostics with lab bookings and digital results directly in-app",
+    "Centralized encrypted history for consultations, prescriptions, and vitals"
   ],
   "useCases": [
     "Patients booking remote physician consultations and diagnostic panels",
@@ -25,6 +25,9 @@
   ],
   "image": "/images/insights/ai-privacy.webp",
   "imageAlt": "Illustrative digital healthcare consultation and health records blueprint for Healthneutron",
+  "logo": "/images/products/healthneutron-logo.webp",
+  "logoDark": "/images/products/healthneutron-logo.webp",
+  "logoIcon": "/images/products/healthneutron-icon.webp",
   "accentToken": "healthneutron",
   "featured": true,
   "displayOrder": 1,

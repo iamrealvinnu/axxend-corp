@@ -1,7 +1,7 @@
 import { ArrowDownRight, Maximize2, RotateCcw, Search, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useMemo, useState } from 'react';
-import { ProductEmblem } from '@/components/products/ProductEmblem';
+import { ProductBrandMark } from '@/components/products/ProductBrandMark';
 import { ProductSpotlightDialog } from '@/components/products/ProductSpotlightDialog';
 import { ContinuousTabs } from '@/components/ui/ContinuousTabs';
 import { useAdaptiveTier } from '@/hooks/useAdaptiveTier';
@@ -178,7 +178,13 @@ export function ProductDiscoveryCatalog({
 
                   <div>
                     <div className="flex items-center justify-between gap-3">
-                      <ProductEmblem kind={product.accentToken} size="sm" accentVar={accentVar} />
+                      <ProductBrandMark
+                        name={product.name}
+                        accentToken={product.accentToken}
+                        logoIcon={product.logoIcon}
+                        mode="icon"
+                        accentVar={accentVar}
+                      />
                       <span className="text-[11px] font-medium text-[var(--text-muted)]">
                         {isFlagship ? 'Flagship' : 'Enterprise'}
                       </span>
@@ -187,9 +193,24 @@ export function ProductDiscoveryCatalog({
                     <p className="mt-4 text-xs font-medium" style={{ color: accentVar }}>
                       {product.category}
                     </p>
-                    <h3 className="mt-1 font-display text-xl font-semibold text-[var(--text-primary)]">
-                      {product.name}
-                    </h3>
+                    {product.logo ? (
+                      <div className="mt-1.5">
+                        <ProductBrandMark
+                          name={product.name}
+                          accentToken={product.accentToken}
+                          logo={product.logo}
+                          logoDark={product.logoDark}
+                          mode="wordmark"
+                          size="sm"
+                          accentVar={accentVar}
+                        />
+                        <h3 className="sr-only">{product.name}</h3>
+                      </div>
+                    ) : (
+                      <h3 className="mt-1 font-display text-xl font-semibold text-[var(--text-primary)]">
+                        {product.name}
+                      </h3>
+                    )}
                     <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
                       {product.shortDescription}
                     </p>

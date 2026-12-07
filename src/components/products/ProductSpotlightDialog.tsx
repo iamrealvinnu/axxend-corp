@@ -2,7 +2,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { CheckCircle2, ExternalLink, Sparkles, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { ProductDemoRouter } from '@/components/demos/ProductDemoRouter';
-import { ProductEmblem } from '@/components/products/ProductEmblem';
+import { ProductBrandMark } from '@/components/products/ProductBrandMark';
 import type { ProductRecord } from '@/types/content';
 
 export const OPEN_SPOTLIGHT_EVENT = 'axxend:open-spotlight';
@@ -86,9 +86,11 @@ export function ProductSpotlightDialog({
               {/* Dialog Header */}
               <div className="flex items-start justify-between gap-4 border-b border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-6 py-5">
                 <div className="flex items-start gap-3.5">
-                  <ProductEmblem
-                    kind={selectedProduct.accentToken}
-                    size="md"
+                  <ProductBrandMark
+                    name={selectedProduct.name}
+                    accentToken={selectedProduct.accentToken}
+                    logoIcon={selectedProduct.logoIcon}
+                    mode="icon"
                     accentVar={`var(--product-${selectedProduct.accentToken})`}
                     className="mt-1 hidden sm:block"
                   />

@@ -2,10 +2,10 @@
   "id": "ivisit",
   "slug": "ivisit",
   "name": "iVisit",
-  "shortDescription": "Automated visitor and access management platform replacing paper logbooks with fast tablet check-in, host alerts, ID verification, and emergency occupancy visibility.",
-  "longDescription": "iVisit transforms corporate reception from a manual paper bottleneck into a secure, audited front-desk experience. Guests check in on a dedicated tablet interface, capture verified ID and photo credentials, trigger instant SMS or email alerts to hosts, and give security teams real-time building occupancy visibility—including instant emergency roll call.",
+  "shortDescription": "Automated visitor and access management replacing manual logbooks with fast digital sign-in, instant host alerts, ID capture, and live emergency roll calls.",
+  "longDescription": "iVisit transforms reception from a static paper bottleneck into a high-speed security asset. Guests check in seamlessly on a dedicated tablet, verify credentials via ID and photo capture, trigger instant SMS or email host alerts, and give facilities real-time building accountability—including instant emergency evacuation roll calls.",
   "category": "Visitor Management",
-  "tagline": "A smarter first impression.",
+  "tagline": "Automated visitor & access management.",
   "features": [
     "Fast digital visitor check-in replacing messy paper logbooks",
     "Automated instant host notifications via SMS or email",
@@ -14,9 +14,9 @@
     "Emergency occupancy list for rapid evacuation roll call"
   ],
   "benefits": [
-    "Protects visitor privacy compared to open paper sign-in sheets",
-    "Reduces lobby congestion and unannounced guest waits",
-    "Delivers verifiable security and compliance accountability"
+    "Seamless efficiency that eliminates front-desk congestion and greets guests instantly",
+    "Enhanced security and compliance through encrypted visitor audit trails",
+    "Real-time accountability and instant evacuation visibility across all occupants"
   ],
   "useCases": [
     "Corporate headquarters and financial institutions managing daily guest arrivals",
