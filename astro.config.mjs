@@ -5,6 +5,9 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://axxendcorp.com',
+  devToolbar: {
+    enabled: false,
+  },
   integrations: [
     react(),
     sitemap({
