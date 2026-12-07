@@ -59,29 +59,10 @@
         { "label": "iVisit", "href": "/products/#ivisit", "active": true },
         { "label": "Stratify", "href": "/products/#stratify", "active": true },
         {
-          "label": "Enterprise Applications",
+          "label": "Enterprise Suite",
           "href": "/products/#enterprise-applications",
           "active": true
         }
-      ]
-    },
-    {
-      "title": "Enterprise Solutions",
-      "items": [
-        { "label": "Claims App", "href": "/products/#claims-app", "active": true },
-        { "label": "Mail to SMS Solution", "href": "/products/#mail-to-sms", "active": true },
-        {
-          "label": "Leave Management System",
-          "href": "/products/#leave-management",
-          "active": true
-        },
-        { "label": "Memo App", "href": "/products/#memo-app", "active": true },
-        {
-          "label": "Procurement Request App",
-          "href": "/products/#procurement-request",
-          "active": true
-        },
-        { "label": "Virtual Career Fair", "href": "/products/#virtual-career-fair", "active": true }
       ]
     }
   ],
