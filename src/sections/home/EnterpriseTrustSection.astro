@@ -12,7 +12,7 @@ const { trust, clients } = Astro.props;
 
 <section
   aria-labelledby="enterprise-trust-heading"
-  class="border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-14 sm:py-16"
+  class="border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-12 sm:py-16"
 >
   <div class="axxend-container">
     <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -34,7 +34,7 @@ const { trust, clients } = Astro.props;
         type="button"
         id="client-marquee-toggle"
         aria-pressed="false"
-        class="inline-flex w-fit items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-4 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+        class="inline-flex min-h-10 w-fit shrink-0 items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-4 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
       >
         <span
           id="client-marquee-dot"
@@ -66,7 +66,7 @@ const { trust, clients } = Astro.props;
                   width={140}
                   height={48}
                   decoding="async"
-                  class="logo-for-dark h-10 w-auto max-w-[144px] shrink-0 object-contain opacity-90 transition-opacity hover:opacity-100 sm:h-12"
+                  class="logo-for-dark h-9 w-auto max-w-[120px] shrink-0 object-contain opacity-90 transition-opacity hover:opacity-100 sm:h-11 sm:max-w-[144px] lg:h-12"
                 />
                 <img
                   src={withBase(client.logoPath)}
@@ -75,7 +75,7 @@ const { trust, clients } = Astro.props;
                   width={140}
                   height={48}
                   decoding="async"
-                  class="logo-for-light h-10 w-auto max-w-[144px] shrink-0 object-contain opacity-95 transition-opacity hover:opacity-100 sm:h-12"
+                  class="logo-for-light h-9 w-auto max-w-[120px] shrink-0 object-contain opacity-95 transition-opacity hover:opacity-100 sm:h-11 sm:max-w-[144px] lg:h-12"
                 />
               </>
             ))
@@ -98,7 +98,7 @@ const { trust, clients } = Astro.props;
                   height={48}
                   loading="lazy"
                   decoding="async"
-                  class="logo-for-dark h-10 w-auto max-w-[144px] shrink-0 object-contain opacity-90 sm:h-12"
+                  class="logo-for-dark h-9 w-auto max-w-[120px] shrink-0 object-contain opacity-90 sm:h-11 sm:max-w-[144px] lg:h-12"
                 />
                 <img
                   src={withBase(client.logoPath)}
@@ -107,7 +107,7 @@ const { trust, clients } = Astro.props;
                   height={48}
                   loading="lazy"
                   decoding="async"
-                  class="logo-for-light h-10 w-auto max-w-[144px] shrink-0 object-contain opacity-95 sm:h-12"
+                  class="logo-for-light h-9 w-auto max-w-[120px] shrink-0 object-contain opacity-95 sm:h-11 sm:max-w-[144px] lg:h-12"
                 />
               </>
             ))

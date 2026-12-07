@@ -269,9 +269,9 @@ function HealthneutronSculpture({
           <circle cx={sat.cx} cy={sat.cy} r="3.2" fill={accentCssVar} />
           <text
             x={sat.anchor === 'end' ? sat.cx - 16 : sat.cx + 16}
-            y={sat.cy + 4}
+            y={sat.cy + 4.5}
             textAnchor={sat.anchor}
-            className="fill-[var(--text-primary)] font-display text-[12px] font-medium"
+            className="fill-[var(--text-primary)] font-display text-[13px] font-medium"
           >
             {sat.label}
           </text>
@@ -283,15 +283,15 @@ function HealthneutronSculpture({
 
 function IVisitSculpture({ accentCssVar, animate }: { accentCssVar: string; animate: boolean }) {
   const checkpoints = [
-    { x: 90, y: 46, label: '01 · Tablet Sign-In', anchor: 'start' as const, labelDy: -12 },
-    { x: 430, y: 46, label: '02 · Host SMS <2s', anchor: 'end' as const, labelDy: -12 },
-    { x: 260, y: 342, label: '03 · Emergency Roll Call', anchor: 'middle' as const, labelDy: 22 },
+    { x: 86, y: 20, label: '01 · Tablet Sign-In', anchor: 'start' as const, labelDy: -14 },
+    { x: 434, y: 20, label: '02 · Host SMS <2s', anchor: 'end' as const, labelDy: -14 },
+    { x: 260, y: 368, label: '03 · Emergency Roll Call', anchor: 'middle' as const, labelDy: 24 },
   ];
 
   return (
     <div className="relative flex w-full max-w-[540px] items-center justify-center">
       {/* Open Orbital Security Aperture Behind Floating Pass */}
-      <svg viewBox="0 0 520 380" className="w-full select-none" aria-hidden="true">
+      <svg viewBox="0 -28 520 436" className="w-full select-none" aria-hidden="true">
         <OrbitalHalos color={accentCssVar} animate={animate} innerRadius={122} outerRadius={156} />
 
         {checkpoints.map((cp, idx) => (
@@ -329,7 +329,7 @@ function IVisitSculpture({ accentCssVar, animate }: { accentCssVar: string; anim
               x={cp.x}
               y={cp.y + cp.labelDy}
               textAnchor={cp.anchor}
-              className="fill-[var(--text-secondary)] font-display text-[11px] font-semibold tracking-wide"
+              className="fill-[var(--text-secondary)] font-display text-[13px] font-semibold tracking-wide"
             >
               {cp.label}
             </text>
@@ -348,7 +348,7 @@ function IVisitSculpture({ accentCssVar, animate }: { accentCssVar: string; anim
             transform: 'perspective(960px) rotateY(-9deg) rotateX(4deg)',
             borderColor: `color-mix(in srgb, ${accentCssVar} 42%, transparent)`,
           }}
-          className="relative w-[228px] overflow-hidden rounded-2xl border bg-[var(--bg-primary)]/60 p-4 backdrop-blur-xl shadow-[var(--shadow-lg)] sm:w-[272px] sm:p-5"
+          className="relative w-[198px] overflow-hidden rounded-2xl border bg-[var(--bg-primary)]/70 p-3 backdrop-blur-xl shadow-[var(--shadow-lg)] sm:w-[272px] sm:p-5"
         >
           {/* Continuous Vertical Laser Check-In Scanner */}
           {animate && (
@@ -363,10 +363,10 @@ function IVisitSculpture({ accentCssVar, animate }: { accentCssVar: string; anim
             />
           )}
 
-          <div className="relative z-10 space-y-3.5 sm:space-y-4">
+          <div className="relative z-10 space-y-2.5 sm:space-y-4">
             <div className="flex items-center justify-between">
               <span
-                className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em]"
+                className="inline-flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.14em] sm:text-[10px] sm:tracking-[0.16em]"
                 style={{ color: accentCssVar }}
               >
                 <span
@@ -375,26 +375,26 @@ function IVisitSculpture({ accentCssVar, animate }: { accentCssVar: string; anim
                 />
                 Verified Pass
               </span>
-              <span className="font-display text-[11px] font-semibold tabular-nums text-[var(--text-secondary)]">
+              <span className="font-display text-[10px] font-semibold tabular-nums text-[var(--text-secondary)] sm:text-[11px]">
                 IV-0942
               </span>
             </div>
 
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
+            <div className="flex items-center justify-between gap-2 sm:gap-3">
+              <div className="flex min-w-0 items-center gap-2 sm:gap-3">
                 <div
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border font-display text-sm font-semibold text-[var(--text-primary)] sm:h-11 sm:w-11"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border font-display text-xs font-semibold text-[var(--text-primary)] sm:h-11 sm:w-11 sm:text-sm"
                   style={{
                     borderColor: `color-mix(in srgb, ${accentCssVar} 45%, transparent)`,
                   }}
                 >
                   KB
                 </div>
-                <div>
-                  <p className="font-display text-sm font-semibold text-[var(--text-primary)]">
+                <div className="min-w-0">
+                  <p className="truncate font-display text-xs font-semibold text-[var(--text-primary)] sm:text-sm">
                     Lobby Clearance
                   </p>
-                  <p className="text-[11px] text-[var(--text-muted)]">
+                  <p className="truncate text-[10px] text-[var(--text-muted)] sm:text-[11px]">
                     Photo Verified · Host Alerted
                   </p>
                 </div>
@@ -404,11 +404,12 @@ function IVisitSculpture({ accentCssVar, animate }: { accentCssVar: string; anim
                 name="iVisit"
                 accentToken="ivisit"
                 mode="icon"
+                size="sm"
                 accentVar={accentCssVar}
               />
             </div>
 
-            <div className="flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 text-[11px] font-medium text-[var(--text-secondary)]">
+            <div className="flex items-center justify-between border-t border-[var(--border-subtle)] pt-2 text-[10px] font-medium text-[var(--text-secondary)] sm:pt-3 sm:text-[11px]">
               <span>Audit Encrypted</span>
               <span style={{ color: accentCssVar }}>Gate A · Active</span>
             </div>
@@ -439,9 +440,9 @@ function StratifySculpture({ accentCssVar, animate }: { accentCssVar: string; an
       <OrbitalHalos color={accentCssVar} animate={animate} innerRadius={120} outerRadius={156} />
 
       <line
-        x1="192"
+        x1="172"
         y1="296"
-        x2="192"
+        x2="172"
         y2="64"
         stroke={accentCssVar}
         strokeOpacity="0.38"
@@ -450,7 +451,7 @@ function StratifySculpture({ accentCssVar, animate }: { accentCssVar: string; an
       />
 
       {strataLayers.map((layer) => {
-        const d = `M 192 ${layer.y - 42} L 320 ${layer.y} L 192 ${layer.y + 42} L 64 ${layer.y} Z`;
+        const d = `M 172 ${layer.y - 42} L 300 ${layer.y} L 172 ${layer.y + 42} L 44 ${layer.y} Z`;
         return (
           <motion.g
             key={layer.label}
@@ -472,19 +473,19 @@ function StratifySculpture({ accentCssVar, animate }: { accentCssVar: string; an
               strokeLinejoin="round"
             />
             <line
-              x1="320"
+              x1="300"
               y1={layer.y}
-              x2="348"
+              x2="326"
               y2={layer.y}
               stroke={accentCssVar}
               strokeOpacity="0.55"
               strokeWidth="1"
             />
-            <circle cx="348" cy={layer.y} r="2.8" fill={accentCssVar} />
+            <circle cx="326" cy={layer.y} r="2.8" fill={accentCssVar} />
             <text
-              x="358"
-              y={layer.y + 4}
-              className="fill-[var(--text-primary)] font-display text-[11px] font-semibold"
+              x="336"
+              y={layer.y + 4.5}
+              className="fill-[var(--text-primary)] font-display text-[13px] font-semibold"
             >
               {layer.label}
             </text>
@@ -493,9 +494,9 @@ function StratifySculpture({ accentCssVar, animate }: { accentCssVar: string; an
       })}
 
       <SignalPacket
-        fromX={192}
+        fromX={172}
         fromY={280}
-        toX={192}
+        toX={172}
         toY={72}
         color={accentCssVar}
         duration={2.3}
@@ -503,9 +504,9 @@ function StratifySculpture({ accentCssVar, animate }: { accentCssVar: string; an
         enabled={animate}
       />
       <SignalPacket
-        fromX={154}
+        fromX={134}
         fromY={260}
-        toX={154}
+        toX={134}
         toY={98}
         color={accentCssVar}
         duration={2.7}
@@ -513,9 +514,9 @@ function StratifySculpture({ accentCssVar, animate }: { accentCssVar: string; an
         enabled={animate}
       />
       <SignalPacket
-        fromX={230}
+        fromX={210}
         fromY={260}
-        toX={230}
+        toX={210}
         toY={98}
         color={accentCssVar}
         duration={2.7}
@@ -607,7 +608,7 @@ function EnterpriseOrbitSculpture({
               y={labelY}
               textAnchor={pt.align === 'center' ? 'middle' : pt.align === 'left' ? 'start' : 'end'}
               className={cn(
-                'font-display text-[12px] transition-opacity duration-300',
+                'font-display text-[13px] transition-opacity duration-300',
                 isHighlighted
                   ? 'fill-[var(--text-primary)] font-semibold'
                   : 'fill-[var(--text-secondary)] font-medium',
@@ -623,7 +624,7 @@ function EnterpriseOrbitSculpture({
         <motion.circle
           cx="260"
           cy="190"
-          r="34"
+          r="46"
           fill="var(--bg-secondary)"
           stroke={accentCssVar}
           strokeWidth="1.6"
@@ -633,9 +634,9 @@ function EnterpriseOrbitSculpture({
         />
         <text
           x="260"
-          y="187"
+          y="186"
           textAnchor="middle"
-          className="fill-[var(--text-primary)] font-display text-[12px] font-bold"
+          className="fill-[var(--text-primary)] font-display text-[13px] font-bold"
         >
           {enterpriseApps.length} APPS
         </text>
@@ -643,7 +644,7 @@ function EnterpriseOrbitSculpture({
           x="260"
           y="202"
           textAnchor="middle"
-          className="fill-[var(--text-muted)] font-display text-[9px] uppercase tracking-[0.14em]"
+          className="fill-[var(--text-muted)] font-display text-[9px] uppercase tracking-[0.08em]"
         >
           Unified Core
         </text>
@@ -747,16 +748,16 @@ export function FeaturedProductsStage({
 
   return (
     <div
-      className="relative"
+      className="relative overflow-x-clip"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
       {/* Top Open Borderless Architectural Index Rail */}
-      <div className="flex flex-col gap-3 border-b border-[var(--border-subtle)] pb-1 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:border-b lg:border-[var(--border-subtle)] lg:pb-1">
         <div
           role="tablist"
           aria-label="Featured Axxend product platforms"
-          className="grid flex-1 grid-cols-2 gap-x-4 gap-y-2 lg:grid-cols-4"
+          className="grid flex-1 grid-cols-2 gap-x-4 gap-y-1 lg:grid-cols-4 lg:gap-y-2"
         >
           {stages.map((stage, idx) => {
             const isActive = stage.id === current.id;
@@ -771,7 +772,7 @@ export function FeaturedProductsStage({
                   setAutoCycle(false);
                 }}
                 className={cn(
-                  'group relative flex flex-col items-start px-1 py-3.5 text-left transition-colors',
+                  'group relative flex flex-col items-start border-b border-[var(--border-subtle)] px-1 py-3.5 text-left transition-colors lg:border-b-0',
                   isActive
                     ? 'text-[var(--text-primary)]'
                     : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]',
@@ -789,16 +790,16 @@ export function FeaturedProductsStage({
                   <span className="font-display text-xs tabular-nums opacity-75">0{idx + 1}</span>
                 </div>
 
-                <span className="mt-2 font-display text-base font-semibold tracking-tight sm:text-lg">
+                <span className="mt-2 font-display text-sm font-semibold tracking-tight sm:text-lg">
                   {stage.name}
                 </span>
-                <span className="text-xs opacity-75">{stage.category}</span>
+                <span className="text-[11px] opacity-75 sm:text-xs">{stage.category}</span>
 
                 {isActive && (
                   <>
                     <motion.span
                       layoutId="featured-tab-laser"
-                      className="absolute inset-x-0 -bottom-[5px] h-[2px]"
+                      className="absolute inset-x-0 -bottom-px h-[2px] lg:-bottom-[5px]"
                       style={{ backgroundColor: stage.accentCssVar }}
                       transition={{
                         duration: disableMotion ? 0 : 0.35,
@@ -809,7 +810,7 @@ export function FeaturedProductsStage({
                       <motion.span
                         key={`progress-${stage.id}`}
                         aria-hidden="true"
-                        className="absolute inset-x-0 -bottom-[5px] h-[2px] opacity-40"
+                        className="absolute inset-x-0 -bottom-px h-[2px] opacity-40 lg:-bottom-[5px]"
                         style={{
                           backgroundColor: 'var(--text-primary)',
                           transformOrigin: 'left',
@@ -830,7 +831,7 @@ export function FeaturedProductsStage({
           <button
             type="button"
             onClick={() => setAutoCycle((prev) => !prev)}
-            className="mb-3 inline-flex w-fit items-center gap-2 self-end text-xs font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)] lg:ml-6"
+            className="inline-flex min-h-9 w-fit items-center gap-2 self-end rounded-full border border-[var(--border-subtle)] bg-[var(--surface-card)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] lg:mb-2 lg:ml-6"
             aria-label={autoCycle ? 'Pause platform auto-cycle' : 'Resume platform auto-cycle'}
           >
             {autoCycle ? (
@@ -844,11 +845,11 @@ export function FeaturedProductsStage({
       </div>
 
       {/* Un-boxed Open-Canvas Choreography Stage */}
-      <div className="relative pt-6 lg:pt-8">
+      <div className="relative overflow-x-clip pt-6 lg:pt-8">
         {!isLite && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 right-[10%] h-72 w-72 -translate-y-1/2 rounded-full opacity-[0.16] blur-3xl transition-colors duration-700 lg:h-96 lg:w-96"
+            className="pointer-events-none absolute top-1/2 right-[8%] h-56 w-56 -translate-y-1/2 rounded-full opacity-[0.16] blur-3xl transition-colors duration-700 sm:right-[10%] sm:h-72 sm:w-72 lg:h-96 lg:w-96"
             style={{ backgroundColor: current.accentCssVar }}
           />
         )}
@@ -940,7 +941,7 @@ export function FeaturedProductsStage({
             </div>
 
             {/* Right Free-Floating Animated Sculpture — Zero Container Box */}
-            <div className="flex min-h-[300px] items-center justify-center sm:min-h-[340px] lg:col-span-7">
+            <div className="flex min-h-[250px] items-center justify-center sm:min-h-[340px] lg:col-span-7">
               <StageSignatureVisual
                 kind={current.previewKind}
                 accentCssVar={current.accentCssVar}

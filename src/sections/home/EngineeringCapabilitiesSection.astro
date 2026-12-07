@@ -54,7 +54,7 @@ const roleBadges: Record<'A' | 'B', string> = {
             <article
               aria-label={`Division ${division.divisionCode}: ${division.title}`}
               class:list={[
-                'flex min-w-0 flex-col justify-between rounded-3xl border border-[var(--border-subtle)] p-6 sm:p-8 shadow-[var(--shadow-sm)]',
+                'flex min-w-0 flex-col justify-between rounded-3xl border border-[var(--border-subtle)] p-5 sm:p-8 shadow-[var(--shadow-sm)]',
                 surfaceTone,
                 topBar,
               ]}
@@ -89,7 +89,7 @@ const roleBadges: Record<'A' | 'B', string> = {
                 {/* Parallel 01 - 02 - 03 Service List */}
                 <div class="divide-y divide-[var(--border-subtle)] pt-2">
                   {division.services.map((service, sIndex) => (
-                    <div class="flex items-center justify-between gap-5 py-5 last:pb-1">
+                    <div class="flex items-center justify-between gap-3.5 py-5 last:pb-1 sm:gap-5">
                       <div class="min-w-0 space-y-1">
                         <div class="flex items-baseline gap-2.5">
                           <span class:list={['text-xs font-semibold tabular-nums', accentText]}>

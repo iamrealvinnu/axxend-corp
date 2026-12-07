@@ -16,7 +16,7 @@ const { identityCopy, siteIdentity, stats } = Astro.props;
   class="border-b border-[var(--border-subtle)] py-[var(--space-section)]"
 >
   <div class="axxend-container">
-    <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
+    <div class="grid gap-10 sm:gap-12 lg:grid-cols-12 lg:items-start">
       <!-- Editorial Left Anchor -->
       <div class="space-y-6 lg:col-span-5">
         <p
@@ -42,7 +42,6 @@ const { identityCopy, siteIdentity, stats } = Astro.props;
             alt={siteIdentity.certification.badgeAlt}
             width={52}
             height={61}
-            loading="lazy"
             class="h-14 w-auto rounded-sm"
           />
           <div>
@@ -72,7 +71,7 @@ const { identityCopy, siteIdentity, stats } = Astro.props;
                 <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--text-muted)]">
                   {stat.label}
                 </dt>
-                <dd class="mt-1.5 font-display text-3xl font-semibold text-[var(--text-primary)]">
+                <dd class="mt-1.5 font-display text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">
                   {stat.value}
                 </dd>
                 <p class="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">

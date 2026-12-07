@@ -51,7 +51,7 @@ export function ContinuousTabs({
               aria-selected={isActive}
               onClick={() => onChange(option.id)}
               className={cn(
-                'relative inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium tracking-tight transition-colors sm:text-sm',
+                'relative inline-flex min-h-9 items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium tracking-tight transition-colors sm:text-sm',
                 isActive
                   ? 'text-[var(--bg-primary)]'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]',

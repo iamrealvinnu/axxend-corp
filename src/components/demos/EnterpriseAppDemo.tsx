@@ -180,7 +180,7 @@ export function EnterpriseAppDemo({ template, product }: EnterpriseAppDemoProps)
         <span className="text-[11px] font-medium text-[var(--text-muted)]">Interactive Sample</span>
       </div>
 
-      <div className="p-4 sm:p-5">
+      <div className="p-3.5 sm:p-5">
         <div
           className="grid gap-2 sm:grid-cols-3"
           role="tablist"
@@ -196,7 +196,7 @@ export function EnterpriseAppDemo({ template, product }: EnterpriseAppDemoProps)
                 aria-selected={isSelected}
                 onClick={() => setActiveStage(idx)}
                 className={cn(
-                  'rounded-xl border p-3 text-left text-xs transition-colors',
+                  'min-w-0 rounded-xl border p-3 text-left text-xs transition-colors',
                   isSelected
                     ? 'border-[var(--product-enterprise)] bg-[var(--surface-elevated)] text-[var(--text-primary)] shadow-[var(--shadow-sm)]'
                     : 'border-[var(--border-subtle)] bg-[var(--bg-secondary)]/60 text-[var(--text-secondary)] hover:text-[var(--text-primary)]',

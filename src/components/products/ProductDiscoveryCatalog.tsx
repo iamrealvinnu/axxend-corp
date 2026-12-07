@@ -85,14 +85,14 @@ export function ProductDiscoveryCatalog({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search products..."
-            className="w-full rounded-full border border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-2.5 pr-9 pl-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
+            className="w-full min-h-11 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-2.5 pr-10 pl-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
               aria-label="Clear search query"
-              className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-full p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+              className="absolute top-1/2 right-2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-[var(--text-muted)] hover:text-[var(--text-primary)]"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -119,7 +119,7 @@ export function ProductDiscoveryCatalog({
           <button
             type="button"
             onClick={resetFilters}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-primary-text)] hover:underline"
+            className="inline-flex min-h-9 items-center gap-1.5 text-xs font-semibold text-[var(--accent-primary-text)] hover:underline"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Reset Filters</span>
@@ -216,10 +216,10 @@ export function ProductDiscoveryCatalog({
                     </p>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4">
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4">
                     <a
                       href={`#${product.anchorId}`}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--accent-primary-text)]"
+                      className="inline-flex min-h-9 items-center gap-1 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--accent-primary-text)]"
                     >
                       <span>View Section</span>
                       <ArrowDownRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -232,7 +232,7 @@ export function ProductDiscoveryCatalog({
                         setSpotlightTrigger(event.currentTarget);
                         setSpotlightSlug(product.slug);
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-premium)]"
+                      className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-premium)]"
                     >
                       <Maximize2
                         className="h-3 w-3 text-[var(--accent-premium-text)]"

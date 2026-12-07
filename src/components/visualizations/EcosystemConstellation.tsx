@@ -31,9 +31,9 @@ export function EcosystemConstellation({ nodes }: EcosystemConstellationProps) {
   return (
     <div className="grid items-start gap-8 lg:grid-cols-12">
       {/* Interactive Constellation Graph & Accessible Button Grid */}
-      <div className="space-y-5 lg:col-span-7">
-        <div className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-5 sm:p-7">
-          <div className="mb-3 flex items-center justify-between text-xs text-[var(--text-muted)]">
+      <div className="min-w-0 space-y-5 lg:col-span-7">
+        <div className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-3.5 sm:p-6">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
             <span className="inline-flex items-center gap-2 font-medium text-[var(--text-secondary)]">
               <Network
                 className="h-3.5 w-3.5 text-[var(--accent-premium-text)]"
@@ -125,8 +125,8 @@ export function EcosystemConstellation({ nodes }: EcosystemConstellationProps) {
             {nodes.map((node) => {
               const isSelected = node.id === activeNode.id;
               const isConnected = activeNode.connectedIds.includes(node.id);
-              const pillWidth = 104;
-              const pillHeight = 36;
+              const pillWidth = 118;
+              const pillHeight = 40;
               return (
                 <g
                   key={node.id}
@@ -162,9 +162,9 @@ export function EcosystemConstellation({ nodes }: EcosystemConstellationProps) {
                   />
                   <text
                     x={node.coordinates.x}
-                    y={node.coordinates.y + 4}
+                    y={node.coordinates.y + 4.5}
                     textAnchor="middle"
-                    fontSize="11"
+                    fontSize="13.5"
                     fontWeight="600"
                     fill={isSelected ? '#ffffff' : 'var(--text-primary)'}
                     className="font-display select-none"
@@ -192,7 +192,7 @@ export function EcosystemConstellation({ nodes }: EcosystemConstellationProps) {
                 aria-pressed={isSelected}
                 onClick={() => setSelectedId(node.id)}
                 className={cn(
-                  'rounded-xl border px-3 py-2.5 text-left text-xs font-medium transition-colors',
+                  'min-h-11 rounded-xl border px-3 py-2.5 text-left text-xs font-medium leading-snug transition-colors',
                   isSelected
                     ? 'border-[var(--accent-primary)] bg-[var(--accent-primary-fill)] text-white shadow-xs'
                     : 'border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]',
@@ -206,10 +206,10 @@ export function EcosystemConstellation({ nodes }: EcosystemConstellationProps) {
       </div>
 
       {/* Synchronized Core Preview + Selected Node Detail Inspector */}
-      <div className="space-y-6 lg:col-span-5">
+      <div className="grid min-w-0 gap-6 md:grid-cols-12 md:items-center lg:col-span-5 lg:grid-cols-1">
         <div
           aria-live="polite"
-          className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-6 sm:p-7"
+          className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-5 sm:p-7 md:col-span-7 lg:col-span-1"
         >
           <div className="flex items-center justify-between gap-3">
             <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-premium-text)]">
@@ -258,7 +258,7 @@ export function EcosystemConstellation({ nodes }: EcosystemConstellationProps) {
                     key={connId}
                     type="button"
                     onClick={() => setSelectedId(connId)}
-                    className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"
+                    className="min-h-9 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"
                   >
                     {target.title}
                   </button>
@@ -269,11 +269,13 @@ export function EcosystemConstellation({ nodes }: EcosystemConstellationProps) {
         </div>
 
         {/* Adaptive Intelligence Core evolving with the active node */}
-        <AxxendIntelligenceCore
-          mode={coreModeMap[activeNode.corePhase]}
-          compact
-          className="mx-auto hidden sm:block"
-        />
+        <div className="md:col-span-5 lg:col-span-1">
+          <AxxendIntelligenceCore
+            mode={coreModeMap[activeNode.corePhase]}
+            compact
+            className="mx-auto"
+          />
+        </div>
       </div>
     </div>
   );

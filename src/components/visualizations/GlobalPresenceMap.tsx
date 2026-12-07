@@ -22,8 +22,8 @@ export function GlobalPresenceMap({ offices }: GlobalPresenceMapProps) {
   return (
     <div className="grid gap-8 lg:grid-cols-12">
       {/* Lightweight Architectural SVG Regional Map */}
-      <div className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-5 sm:p-7 lg:col-span-7">
-        <div className="mb-3 flex items-center justify-between text-xs text-[var(--text-muted)]">
+      <div className="relative min-w-0 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4 sm:p-7 lg:col-span-7">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
           <span className="inline-flex items-center gap-2 font-medium text-[var(--text-secondary)]">
             <Globe2 className="h-3.5 w-3.5 text-[var(--accent-premium-text)]" aria-hidden="true" />
             Regional Presence
@@ -32,7 +32,7 @@ export function GlobalPresenceMap({ offices }: GlobalPresenceMapProps) {
         </div>
 
         <svg
-          viewBox="0 0 820 440"
+          viewBox="65 55 685 335"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           role="img"
@@ -101,6 +101,12 @@ export function GlobalPresenceMap({ offices }: GlobalPresenceMapProps) {
           {/* Interactive Hub Markers */}
           {offices.map((office) => {
             const isSelected = office.id === activeOffice.id;
+            const labelOffset =
+              office.id === 'monrovia-liberia'
+                ? { dx: -18, dy: -28 }
+                : office.id === 'accra-ghana'
+                  ? { dx: 12, dy: 28 }
+                  : { dx: -6, dy: 28 };
             return (
               <g
                 key={office.id}
@@ -135,22 +141,22 @@ export function GlobalPresenceMap({ offices }: GlobalPresenceMapProps) {
                   strokeWidth="2.25"
                 />
                 <g
-                  transform={`translate(${office.coordinates.svgX}, ${office.coordinates.svgY + 26})`}
+                  transform={`translate(${office.coordinates.svgX + labelOffset.dx}, ${office.coordinates.svgY + labelOffset.dy})`}
                 >
                   <rect
-                    x="-46"
-                    y="-12"
-                    width="92"
-                    height="22"
-                    rx="11"
+                    x="-52"
+                    y="-14"
+                    width="104"
+                    height="26"
+                    rx="13"
                     fill="var(--bg-secondary)"
                     stroke={isSelected ? 'var(--accent-secondary)' : 'var(--border-strong)'}
                   />
                   <text
                     x="0"
-                    y="3"
+                    y="4"
                     textAnchor="middle"
-                    fontSize="11"
+                    fontSize="13.5"
                     fontWeight="600"
                     fill="var(--text-primary)"
                     className="font-display select-none"
@@ -174,13 +180,13 @@ export function GlobalPresenceMap({ offices }: GlobalPresenceMapProps) {
                 aria-pressed={isSelected}
                 onClick={() => setSelectedId(office.id)}
                 className={cn(
-                  'inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors',
+                  'inline-flex min-h-10 items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors',
                   isSelected
                     ? 'border-[var(--accent-secondary)] bg-[var(--accent-primary-fill)] text-white'
                     : 'border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]',
                 )}
               >
-                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 {office.city}, {office.country}
               </button>
             );
@@ -189,10 +195,10 @@ export function GlobalPresenceMap({ offices }: GlobalPresenceMapProps) {
       </div>
 
       {/* Selected Office Spotlight + Always-Visible Textual Directory */}
-      <div className="space-y-4 lg:col-span-5">
+      <div className="min-w-0 space-y-4 lg:col-span-5">
         <div
           aria-live="polite"
-          className="rounded-3xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] p-6 shadow-[var(--shadow-sm)]"
+          className="rounded-3xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] p-5 shadow-[var(--shadow-sm)] sm:p-6"
         >
           <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent-secondary-text)]">
             {activeOffice.regionLabel}
@@ -253,7 +259,7 @@ export function GlobalPresenceMap({ offices }: GlobalPresenceMapProps) {
         </div>
 
         {/* Complete Textual Office List (Accessible & Static-Readable) */}
-        <div className="space-y-2.5">
+        <div className="grid gap-2.5 sm:grid-cols-3 lg:grid-cols-1">
           {offices.map((office) => (
             <div
               key={`list-${office.id}`}

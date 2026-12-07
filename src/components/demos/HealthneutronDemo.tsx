@@ -76,16 +76,16 @@ function SimpleModuleVisual({
   if (moduleId === 'consult') {
     const heights = [7, 15, 21, 11, 22, 16, 9, 17];
     return (
-      <div className="flex items-center justify-between gap-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-3.5">
-        <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--product-healthneutron)] bg-[var(--surface-elevated)] font-display text-xs font-semibold text-[var(--product-healthneutron)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3.5 py-3.5 sm:px-4">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--product-healthneutron)] bg-[var(--surface-elevated)] font-display text-xs font-semibold text-[var(--product-healthneutron)]">
             AS
           </div>
-          <div>
+          <div className="min-w-0">
             <p className="text-xs font-semibold text-[var(--text-primary)]">
               Sample Consultation Room
             </p>
-            <p className="text-[11px] text-[var(--text-muted)]">Encrypted video & chat ready</p>
+            <p className="text-[11px] text-[var(--text-muted)]">Encrypted video &amp; chat ready</p>
           </div>
         </div>
         <svg viewBox="0 0 84 24" className="h-6 w-20 shrink-0" aria-hidden="true">
@@ -167,7 +167,7 @@ function SimpleModuleVisual({
   }
 
   return (
-    <div className="grid grid-cols-3 gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-3.5 text-center">
+    <div className="grid grid-cols-3 gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-3 text-center sm:gap-3 sm:p-3.5">
       {['General Panel', 'Blood Sugar', 'Lipid Profile'].map((test) => (
         <div key={test}>
           <p className="text-[11px] text-[var(--text-muted)]">{test}</p>
@@ -192,7 +192,7 @@ export function HealthneutronDemo() {
       className="overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] shadow-[var(--shadow-md)]"
     >
       {/* Clean Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-5 py-3.5 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-3.5 text-xs sm:px-5">
         <span className="inline-flex items-center gap-2 font-display font-semibold text-[var(--text-primary)]">
           <ProductEmblem kind="healthneutron" size="xs" />
           Healthneutron · Care Flow
@@ -206,7 +206,7 @@ export function HealthneutronDemo() {
         </span>
       </div>
 
-      <div className="space-y-5 p-5 sm:p-6">
+      <div className="space-y-5 p-4 sm:p-6">
         {/* Horizontal 4-Step Tabs */}
         <div
           className="grid grid-cols-2 gap-2 sm:grid-cols-4"
@@ -240,7 +240,7 @@ export function HealthneutronDemo() {
         {/* Animated Single Clear Focused Canvas */}
         <div
           aria-live="polite"
-          className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-5 sm:p-6"
+          className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4 sm:p-6"
         >
           <AnimatePresence mode={disableMotion ? undefined : 'wait'}>
             <motion.div

@@ -19,7 +19,7 @@ export function SpotlightTriggerButton({
       onClick={(event) => dispatchOpenSpotlight(slug, event.currentTarget)}
       data-testid={`spotlight-trigger-${slug}`}
       className={cn(
-        'inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-5 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-secondary)]',
+        'inline-flex min-h-10 items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-5 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-secondary)]',
         className,
       )}
     >

@@ -79,13 +79,13 @@ export function ProductSpotlightDialog({
               }, 0);
             }
           }}
-          className="fixed inset-4 z-[var(--z-modal)] mx-auto my-auto flex max-h-[90dvh] w-auto max-w-4xl flex-col overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-secondary)] shadow-[var(--shadow-lg)] focus:outline-none sm:inset-8"
+          className="fixed inset-2.5 z-[var(--z-modal)] mx-auto my-auto flex max-h-[92dvh] w-auto max-w-4xl flex-col overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-secondary)] shadow-[var(--shadow-lg)] focus:outline-none sm:inset-6 md:inset-8"
         >
           {selectedProduct && (
             <>
               {/* Dialog Header */}
-              <div className="flex items-start justify-between gap-4 border-b border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-6 py-5">
-                <div className="flex items-start gap-3.5">
+              <div className="flex items-start justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-4 py-4 sm:gap-4 sm:px-6 sm:py-5">
+                <div className="flex min-w-0 items-start gap-3.5">
                   <ProductBrandMark
                     name={selectedProduct.name}
                     accentToken={selectedProduct.accentToken}
@@ -94,14 +94,13 @@ export function ProductSpotlightDialog({
                     accentVar={`var(--product-${selectedProduct.accentToken})`}
                     className="mt-1 hidden sm:block"
                   />
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
                       <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-[0.14em] text-[var(--accent-premium-text)]">
-                        <Sparkles className="h-3 w-3" aria-hidden="true" />
+                        <Sparkles className="h-3 w-3 shrink-0" aria-hidden="true" />
                         Product Spotlight
                       </span>
-                      <span className="text-[var(--border-strong)]">·</span>
-                      <span className="text-[var(--text-muted)]">{selectedProduct.category}</span>
+                      <span className="text-[var(--text-muted)]">· {selectedProduct.category}</span>
                     </div>
                     <Dialog.Title className="mt-2 font-display text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">
                       {selectedProduct.name}
@@ -125,7 +124,7 @@ export function ProductSpotlightDialog({
               </div>
 
               {/* Scrollable Exhibition Content */}
-              <div className="flex-1 space-y-8 overflow-y-auto p-6">
+              <div className="min-w-0 flex-1 space-y-6 overflow-y-auto overscroll-contain p-4 sm:space-y-8 sm:p-6">
                 <p className="text-base leading-relaxed text-[var(--text-secondary)]">
                   {selectedProduct.longDescription}
                 </p>
@@ -191,7 +190,7 @@ export function ProductSpotlightDialog({
               </div>
 
               {/* Dialog Footer */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-6 py-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-4 py-3.5 sm:px-6 sm:py-4">
                 <div className="flex flex-wrap items-center gap-3">
                   <a
                     href={selectedProduct.officialUrl}

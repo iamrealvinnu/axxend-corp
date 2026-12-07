@@ -39,7 +39,7 @@ export function SiteHeader({ navItems, currentPathname }: SiteHeaderProps) {
           : 'border-transparent bg-[var(--bg-primary)]/95 py-5',
       )}
     >
-      <div className="axxend-container flex items-center justify-between gap-6">
+      <div className="axxend-container flex items-center justify-between gap-3 sm:gap-6">
         {/* Official Brand Logo (theme-aware via CSS without hydration flash) */}
         <a
           href={withBase('/')}
@@ -64,7 +64,7 @@ export function SiteHeader({ navItems, currentPathname }: SiteHeaderProps) {
 
         {/* Clean Editorial Desktop Navigation */}
         <nav aria-label="Primary Navigation" className="hidden lg:block">
-          <ul className="flex items-center gap-7">
+          <ul className="flex items-center gap-5 xl:gap-7">
             {navItems.map((item) => {
               const isCurrent = isNavItemCurrent(item, currentPathname);
               if (!item.active) {
@@ -118,7 +118,7 @@ export function SiteHeader({ navItems, currentPathname }: SiteHeaderProps) {
                 type="button"
                 aria-label="Open navigation menu"
                 data-testid="mobile-menu-trigger"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] lg:hidden"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] lg:hidden"
               >
                 <Menu className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -128,7 +128,7 @@ export function SiteHeader({ navItems, currentPathname }: SiteHeaderProps) {
               <Dialog.Overlay className="fixed inset-0 z-[var(--z-drawer)] bg-black/60 backdrop-blur-xs" />
               <Dialog.Content
                 aria-describedby={undefined}
-                className="fixed inset-y-0 right-0 z-[var(--z-modal)] flex w-full max-w-sm flex-col justify-between border-l border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-6 shadow-[var(--shadow-lg)] focus:outline-none"
+                className="fixed inset-y-0 right-0 z-[var(--z-modal)] flex w-full max-w-xs flex-col justify-between gap-6 overflow-y-auto overscroll-contain border-l border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-5 shadow-[var(--shadow-lg)] focus:outline-none sm:max-w-sm sm:p-6"
               >
                 <div>
                   <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
@@ -139,24 +139,24 @@ export function SiteHeader({ navItems, currentPathname }: SiteHeaderProps) {
                       <button
                         type="button"
                         aria-label="Close navigation menu"
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-primary)]"
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-primary)]"
                       >
                         <X className="h-4 w-4" aria-hidden="true" />
                       </button>
                     </Dialog.Close>
                   </div>
 
-                  <nav aria-label="Mobile Navigation" className="mt-6">
+                  <nav aria-label="Mobile Navigation" className="mt-4 sm:mt-6">
                     <ul className="divide-y divide-[var(--border-subtle)]">
                       {navItems.map((item) => {
                         const isCurrent = isNavItemCurrent(item, currentPathname);
                         if (!item.active) {
                           return (
-                            <li key={item.id} className="py-3">
+                            <li key={item.id} className="py-2.5 sm:py-3">
                               <div
                                 aria-disabled="true"
                                 data-nav-inactive="true"
-                                className="nav-item-inactive flex items-center justify-between text-sm font-medium text-[var(--text-muted)]"
+                                className="nav-item-inactive flex min-h-9 items-center justify-between text-sm font-medium text-[var(--text-muted)]"
                               >
                                 <span>{item.label}</span>
                                 <span className="text-[11px] text-[var(--text-muted)]">
@@ -168,13 +168,13 @@ export function SiteHeader({ navItems, currentPathname }: SiteHeaderProps) {
                         }
 
                         return (
-                          <li key={item.id} className="py-3">
+                          <li key={item.id} className="py-2 sm:py-2.5">
                             <a
                               href={withBase(item.href)}
                               aria-current={isCurrent ? 'page' : undefined}
                               onClick={() => setMobileOpen(false)}
                               className={cn(
-                                'flex items-center justify-between text-base font-medium transition-colors',
+                                'flex min-h-10 items-center justify-between text-base font-medium transition-colors',
                                 isCurrent
                                   ? 'text-[var(--accent-primary-text)]'
                                   : 'text-[var(--text-primary)]',

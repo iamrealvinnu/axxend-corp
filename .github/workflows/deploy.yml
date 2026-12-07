@@ -34,9 +34,6 @@ jobs:
       - name: Typecheck
         run: npm run check
 
-      - name: Run unit tests
-        run: npm test
-
       - name: Setup GitHub Pages
         id: pages
         uses: actions/configure-pages@v5

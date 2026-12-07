@@ -60,7 +60,7 @@ export function IVisitDemo() {
       className="overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] shadow-[var(--shadow-md)]"
     >
       {/* Clean Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-5 py-3.5 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-3.5 text-xs sm:px-5">
         <span className="inline-flex items-center gap-2 font-display font-semibold text-[var(--text-primary)]">
           <ProductEmblem kind="ivisit" size="xs" />
           iVisit · Reception Walkthrough
@@ -68,7 +68,7 @@ export function IVisitDemo() {
         <span className="text-[11px] text-[var(--text-muted)]">Simulated Flow</span>
       </div>
 
-      <div className="space-y-5 p-5 sm:p-6">
+      <div className="space-y-5 p-4 sm:p-6">
         {/* Clean 4-Step Tabs */}
         <div
           className="grid grid-cols-2 gap-2 sm:grid-cols-4"
@@ -103,10 +103,10 @@ export function IVisitDemo() {
         </div>
 
         {/* Open 2-Part Animated Explanation + Live Pass */}
-        <div className="grid items-stretch gap-5 sm:grid-cols-12">
+        <div className="grid items-stretch gap-4 sm:grid-cols-12 sm:gap-5">
           <div
             aria-live="polite"
-            className="flex flex-col justify-between space-y-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-5 sm:col-span-7"
+            className="flex min-w-0 flex-col justify-between space-y-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4 sm:col-span-7 sm:p-5"
           >
             <AnimatePresence mode={disableMotion ? undefined : 'wait'}>
               <motion.div
@@ -136,14 +136,14 @@ export function IVisitDemo() {
                 type="button"
                 disabled={stepIdx === 0}
                 onClick={() => setStepIdx((i) => Math.max(0, i - 1))}
-                className="rounded-full border border-[var(--border-strong)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] disabled:opacity-40"
+                className="min-h-9 rounded-full border border-[var(--border-strong)] px-3.5 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] disabled:opacity-40"
               >
                 Previous Stage
               </button>
               <button
                 type="button"
                 onClick={() => setStepIdx((i) => (i + 1) % STEPS.length)}
-                className="rounded-full bg-[var(--accent-primary-fill)] px-4 py-2 text-xs font-semibold text-[var(--text-on-accent)] transition-transform hover:-translate-y-0.5"
+                className="min-h-9 rounded-full bg-[var(--accent-primary-fill)] px-4 py-2 text-xs font-semibold text-[var(--text-on-accent)] transition-transform hover:-translate-y-0.5"
               >
                 {stepIdx === STEPS.length - 1 ? 'Restart Simulation' : 'Advance Visitor Flow'}
               </button>
@@ -151,8 +151,8 @@ export function IVisitDemo() {
           </div>
 
           {/* Uncluttered Digital Visitor Badge with Motion Progress */}
-          <div className="flex flex-col justify-between space-y-4 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-secondary)] p-5 sm:col-span-5">
-            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
+          <div className="flex min-w-0 flex-col justify-between space-y-4 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-secondary)] p-4 sm:col-span-5 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
               <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--text-muted)]">
                 Visitor Pass
               </span>
@@ -161,7 +161,7 @@ export function IVisitDemo() {
               </span>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex min-w-0 items-center gap-3">
               <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] font-display text-sm font-semibold text-[var(--text-primary)]">
                 KB
                 {stepIdx >= 1 && (
@@ -183,7 +183,7 @@ export function IVisitDemo() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={disableMotion ? undefined : { opacity: 0, y: -4 }}
                   transition={{ duration: disableMotion ? 0 : 0.2 }}
-                  className="min-w-0"
+                  className="min-w-0 flex-1"
                 >
                   <p className="truncate font-display text-sm font-semibold text-[var(--text-primary)]">
                     Kwame Boateng

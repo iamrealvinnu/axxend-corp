@@ -205,7 +205,9 @@ export function AxxendIntelligenceCore({
       data-core-mode={mode}
       className={cn(
         'relative flex select-none flex-col items-center justify-center',
-        compact ? 'w-full max-w-[320px]' : 'w-full max-w-[500px]',
+        compact
+          ? 'w-full max-w-[240px] sm:max-w-[300px] lg:max-w-[320px]'
+          : 'w-full max-w-[280px] sm:max-w-[360px] md:max-w-[400px] lg:max-w-[480px] xl:max-w-[500px]',
         className,
       )}
     >

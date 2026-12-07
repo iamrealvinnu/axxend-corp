@@ -12,14 +12,15 @@ export function CapabilitiesSyncBridge() {
   return (
     <div
       aria-hidden="true"
-      className="hidden items-center justify-between gap-6 px-2 lg:flex select-none"
+      className="flex select-none items-center justify-between gap-2.5 px-1 sm:gap-4 md:gap-6 md:px-2"
     >
-      <div className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[var(--accent-primary-text)]">
-        <span className="h-2 w-2 rounded-full bg-[var(--accent-primary)]" />
-        <span>Division A · Build & Innovate</span>
+      <div className="inline-flex shrink-0 items-center gap-1.5 text-[10px] font-semibold tracking-[0.12em] uppercase text-[var(--accent-primary-text)] sm:gap-2 sm:text-[11px] sm:tracking-[0.16em]">
+        <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent-primary)]" />
+        <span className="sm:hidden">Build &amp; Innovate</span>
+        <span className="hidden sm:inline">Division A · Build &amp; Innovate</span>
       </div>
 
-      <div className="relative flex flex-1 items-center">
+      <div className="relative flex min-w-8 flex-1 items-center">
         <svg viewBox="0 0 320 20" fill="none" className="h-5 w-full overflow-visible">
           <line
             x1="0"
@@ -57,9 +58,10 @@ export function CapabilitiesSyncBridge() {
         </svg>
       </div>
 
-      <div className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[var(--accent-secondary-text)]">
-        <span>Division B · Run & Support</span>
-        <span className="h-2 w-2 rounded-full bg-[var(--accent-secondary)]" />
+      <div className="inline-flex shrink-0 items-center gap-1.5 text-[10px] font-semibold tracking-[0.12em] uppercase text-[var(--accent-secondary-text)] sm:gap-2 sm:text-[11px] sm:tracking-[0.16em]">
+        <span className="sm:hidden">Run &amp; Support</span>
+        <span className="hidden sm:inline">Division B · Run &amp; Support</span>
+        <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent-secondary)]" />
       </div>
     </div>
   );

@@ -137,7 +137,7 @@ export function WhyAxxendShowcase({ pillars }: WhyAxxendShowcaseProps) {
       onMouseLeave={() => setHovered(false)}
     >
       {/* Synchronized Kinetic Horizon Track Linking 01 · 02 · 03 */}
-      <div aria-hidden="true" className="relative hidden lg:block">
+      <div aria-hidden="true" className="relative hidden md:block">
         <svg viewBox="0 0 900 18" fill="none" className="h-4.5 w-full overflow-visible">
           <line x1="0" y1="9" x2="900" y2="9" stroke="var(--border-subtle)" strokeWidth="1" />
           {animate && (
@@ -169,7 +169,7 @@ export function WhyAxxendShowcase({ pillars }: WhyAxxendShowcaseProps) {
       </div>
 
       {/* Three Compact Open Pillars */}
-      <div className="grid gap-8 lg:grid-cols-3">
+      <div className="grid gap-6 sm:gap-8 md:grid-cols-3">
         {pillars.map((pillar, idx) => {
           const isActive = idx === activeIdx;
           return (

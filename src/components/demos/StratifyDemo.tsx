@@ -49,10 +49,10 @@ export function StratifyDemo() {
       className="overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] shadow-[var(--shadow-md)]"
     >
       {/* Clean Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-5 py-3.5 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-3.5 text-xs sm:px-5">
         <span className="inline-flex items-center gap-2 font-display font-semibold text-[var(--text-primary)]">
           <ProductEmblem kind="stratify" size="xs" />
-          Stratify · Unified Sales & Order View
+          Stratify · Unified Sales &amp; Order View
         </span>
 
         <div
@@ -68,7 +68,7 @@ export function StratifyDemo() {
               aria-pressed={exportFormat === fmt}
               onClick={() => setExportFormat(fmt)}
               className={cn(
-                'rounded-md border px-2 py-0.5 font-medium transition-colors',
+                'min-h-8 rounded-md border px-2.5 py-1 font-medium transition-colors',
                 exportFormat === fmt
                   ? 'border-[var(--product-stratify)] bg-[var(--surface-elevated)] text-[var(--product-stratify)]'
                   : 'border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-primary)]',
@@ -80,7 +80,7 @@ export function StratifyDemo() {
         </div>
       </div>
 
-      <div className="space-y-5 p-5 sm:p-6">
+      <div className="space-y-5 p-4 sm:p-6">
         {/* Simple Filter Pills + Calm Summary */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div
@@ -97,7 +97,7 @@ export function StratifyDemo() {
                   aria-pressed={active}
                   onClick={() => setStage(item)}
                   className={cn(
-                    'rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors',
+                    'min-h-9 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors',
                     active
                       ? 'border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-primary)]'
                       : 'border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]',
@@ -130,7 +130,7 @@ export function StratifyDemo() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={disableMotion ? undefined : { opacity: 0, y: -4 }}
                 transition={{ duration: disableMotion ? 0 : 0.22, ease: MOTION_EASING.precision }}
-                className="flex flex-wrap items-center justify-between gap-3 px-5 py-4"
+                className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-5"
               >
                 <div>
                   <p className="font-display text-sm font-semibold text-[var(--text-primary)] sm:text-base">

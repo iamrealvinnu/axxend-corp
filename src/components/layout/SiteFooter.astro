@@ -93,7 +93,6 @@ const { identity, navigation, offices } = Astro.props;
             width={36}
             height={42}
             class="h-9 w-auto rounded-sm"
-            loading="lazy"
           />
           <div class="leading-tight text-[var(--text-muted)]">
             <p class="font-semibold text-[var(--text-primary)]">{identity.certification.name}</p>
@@ -122,15 +121,19 @@ const { identity, navigation, offices } = Astro.props;
     </div>
 
     {/* Compact Direct Grid: Icons-Only Socials | Navigation | Hubs */}
-    <div class="grid gap-8 py-8 lg:grid-cols-12 lg:items-start">
+    <div class="grid gap-8 py-8 md:grid-cols-12 md:items-start">
       {/* Crisp Short Statement + Icons-Only Official Social Links */}
-      <div class="space-y-5 lg:col-span-5">
+      <div class="space-y-5 md:col-span-5">
         <p class="max-w-sm text-sm leading-relaxed text-[var(--text-secondary)]">
           Intelligent software, cloud foundations, and resilience engineered for ambitious
           enterprises.
         </p>
 
-        <div class="flex items-center gap-5" role="list" aria-label="Axxend social media channels">
+        <div
+          class="flex flex-wrap items-center gap-3 sm:gap-4"
+          role="list"
+          aria-label="Axxend social media channels"
+        >
           {
             identity.socials.map((social) => (
               <a
@@ -140,7 +143,7 @@ const { identity, navigation, offices } = Astro.props;
                 rel="noopener noreferrer"
                 aria-label={`${social.label} — Axxend Corporation`}
                 title={social.label}
-                class="inline-flex h-9 w-9 items-center justify-center text-[var(--text-muted)] transition-transform duration-200 hover:-translate-y-0.5 hover:text-[var(--text-primary)]"
+                class="inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--text-muted)] transition-transform duration-200 hover:-translate-y-0.5 hover:text-[var(--text-primary)]"
               >
                 {social.platform === 'linkedin' && (
                   <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true">
@@ -199,7 +202,7 @@ const { identity, navigation, offices } = Astro.props;
       </div>
 
       {/* Compact Two-Column Directory */}
-      <div class="grid grid-cols-2 gap-8 lg:col-span-4">
+      <div class="grid grid-cols-2 gap-6 sm:gap-8 md:col-span-4">
         {
           navigation.footerSections.map((section) => (
             <div class="space-y-3">
@@ -234,7 +237,7 @@ const { identity, navigation, offices } = Astro.props;
       </div>
 
       {/* Direct Single-Line Regional Hubs */}
-      <div class="space-y-3 lg:col-span-3">
+      <div class="space-y-3 md:col-span-3">
         <h3
           class="font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]"
         >
