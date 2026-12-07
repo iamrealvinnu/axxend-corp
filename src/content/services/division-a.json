@@ -3,14 +3,14 @@
   "divisionCode": "A",
   "title": "Intelligent Product Development",
   "subtitle": "Custom digital architecture from strategy through launch",
-  "summary": "Architecting proprietary web, mobile, and AI-enabled products built for scale.",
+  "summary": "Custom software, AI, and product architecture built from strategy to launch.",
   "accentToken": "primary",
   "displayOrder": 1,
   "services": [
     {
       "id": "web-mobile-engineering",
       "title": "Web and Mobile App Development",
-      "description": "Resilient web platforms and mobile applications designed around usability and speed.",
+      "description": "Custom websites, web platforms, and mobile apps built for speed and scale.",
       "highlights": [
         "Modular frontends & resilient API layers",
         "Responsive multi-device experience engineering",
@@ -21,7 +21,7 @@
     {
       "id": "ai-integration-automation",
       "title": "AI Integration and Automation",
-      "description": "Applied AI and workflow automation embedded cleanly to eliminate bottlenecks.",
+      "description": "Practical AI tools and workflow automation that eliminate manual work.",
       "highlights": [
         "Intelligent routing & document workflows",
         "Data-privacy conscious AI orchestration",
@@ -32,7 +32,7 @@
     {
       "id": "it-consulting-product-strategy",
       "title": "IT Consulting and Product Strategy",
-      "description": "Technical discovery and architecture roadmaps aligned with business readiness.",
+      "description": "Clear technical architecture and product roadmaps aligned with your goals.",
       "highlights": [
         "Systems integration & architecture blueprints",
         "Build-vs-integrate technical advisory",

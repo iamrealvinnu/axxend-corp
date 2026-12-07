@@ -3,14 +3,14 @@
   "divisionCode": "B",
   "title": "Foundational Business Support",
   "subtitle": "Secure enterprise foundations, licensing, and managed reliability",
-  "summary": "Cloud modernization, compliant licensing, and dependable ongoing IT support.",
+  "summary": "Trusted cloud setup, enterprise software licensing, and continuous IT care.",
   "accentToken": "secondary",
   "displayOrder": 2,
   "services": [
     {
       "id": "microsoft-solutions",
       "title": "Microsoft Solutions",
-      "description": "Implementation, migration, and licensing across Microsoft 365 and Azure.",
+      "description": "Setup, cloud migration, and licensing across Microsoft 365 and Azure.",
       "highlights": [
         "On-premise to Microsoft 365 cloud migrations",
         "Azure infrastructure & security optimization",
@@ -21,7 +21,7 @@
     {
       "id": "adobe-licensing-esignature",
       "title": "Adobe Licensing and e-Signature Solutions",
-      "description": "Enterprise Adobe creative tools, Acrobat workflows, and compliant digital signatures.",
+      "description": "Adobe Creative Cloud, Acrobat tools, and compliant digital e-signatures.",
       "highlights": [
         "Enterprise Creative Cloud & Acrobat provisioning",
         "Compliant e-signature document workflows",
@@ -32,7 +32,7 @@
     {
       "id": "managed-services",
       "title": "Managed Services",
-      "description": "Annual and pay-as-you-go engineering support for cloud and cybersecurity continuity.",
+      "description": "Annual or flexible IT engineering support keeping cloud and security healthy.",
       "highlights": [
         "Annual managed service & SLA engineering",
         "Flexible hourly or prepaid engineering blocks",
