@@ -1,5 +1,6 @@
-import { BarChart3, Filter, Mail, PackageCheck } from 'lucide-react';
+import { Filter, Mail, PackageCheck } from 'lucide-react';
 import { useState } from 'react';
+import { ProductEmblem } from '@/components/products/ProductEmblem';
 import { cn } from '@/lib/utils';
 
 type PipelineStage = 'All' | 'Lead Qualification' | 'Proposal Active' | 'Order Fulfillment';
@@ -13,6 +14,7 @@ const SAMPLE_DEALS = [
     contact: 'Nana K. Osei (Fictional)',
     orderStatus: 'Discovery Sync',
     score: 68,
+    volumeLabel: 'Q1 Pipeline',
   },
   {
     id: 'deal-2',
@@ -22,6 +24,7 @@ const SAMPLE_DEALS = [
     contact: 'Abena Mensah (Fictional)',
     orderStatus: 'Inventory Check Passed',
     score: 84,
+    volumeLabel: 'Q2 Proposal',
   },
   {
     id: 'deal-3',
@@ -31,6 +34,7 @@ const SAMPLE_DEALS = [
     contact: 'Kojo Annan (Fictional)',
     orderStatus: 'Fulfillment Scheduled',
     score: 95,
+    volumeLabel: 'Active Order',
   },
 ];
 
@@ -39,6 +43,14 @@ const STAGES: PipelineStage[] = [
   'Lead Qualification',
   'Proposal Active',
   'Order Fulfillment',
+];
+
+const VELOCITY_POINTS = [
+  { label: 'S1', x: 18, y: 66, stage: 'Lead Qualification' as const },
+  { label: 'S2', x: 98, y: 52, stage: 'Lead Qualification' as const },
+  { label: 'S3', x: 178, y: 38, stage: 'Proposal Active' as const },
+  { label: 'S4', x: 258, y: 24, stage: 'Proposal Active' as const },
+  { label: 'S5', x: 338, y: 12, stage: 'Order Fulfillment' as const },
 ];
 
 export function StratifyDemo() {
@@ -50,48 +62,23 @@ export function StratifyDemo() {
   return (
     <div
       data-testid="demo-stratify"
-      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-5 shadow-[var(--shadow-md)]"
+      className="overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] shadow-[var(--shadow-lg)]"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3 text-xs">
-        <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--product-stratify)]">
-          <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
-          Stratify · CRM Pipeline Preview
-        </span>
-        <span className="text-[11px] text-[var(--text-muted)]">Illustrative Sample Accounts</span>
-      </div>
-
-      {/* Pipeline Stage Filter */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <div
-          className="flex flex-wrap gap-1.5"
-          role="group"
-          aria-label="Filter Stratify pipeline stages"
-        >
-          {STAGES.map((item) => (
-            <button
-              key={item}
-              type="button"
-              aria-pressed={stage === item}
-              onClick={() => setStage(item)}
-              className={cn(
-                'inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors',
-                stage === item
-                  ? 'border-[var(--product-stratify)] bg-[var(--surface-elevated)] text-[var(--text-primary)]'
-                  : 'border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--text-secondary)]',
-              )}
-            >
-              <Filter className="h-3 w-3" aria-hidden="true" />
-              <span>{item}</span>
-            </button>
-          ))}
+      {/* Executive Command Header */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-5 py-3.5 text-xs">
+        <div className="flex items-center gap-2.5">
+          <ProductEmblem kind="stratify" size="xs" />
+          <span className="font-display font-semibold text-[var(--text-primary)]">
+            Stratify · CRM & Pipeline Blueprint
+          </span>
         </div>
 
         <div
-          className="flex items-center gap-1 text-[11px]"
+          className="flex items-center gap-1.5 text-[11px]"
           role="group"
           aria-label="Simulated export format"
         >
-          <span className="text-[var(--text-muted)] mr-1">Export format:</span>
+          <span className="text-[var(--text-muted)]">Report export:</span>
           {(['CSV', 'PDF', 'Excel'] as const).map((fmt) => (
             <button
               key={fmt}
@@ -99,10 +86,10 @@ export function StratifyDemo() {
               aria-pressed={exportFormat === fmt}
               onClick={() => setExportFormat(fmt)}
               className={cn(
-                'rounded-md border px-2 py-1 font-mono transition-colors',
+                'rounded-md border px-2 py-0.5 font-medium transition-colors',
                 exportFormat === fmt
-                  ? 'border-[var(--product-stratify)] text-[var(--product-stratify)]'
-                  : 'border-[var(--border-subtle)] text-[var(--text-muted)]',
+                  ? 'border-[var(--product-stratify)] bg-[var(--surface-elevated)] text-[var(--product-stratify)]'
+                  : 'border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-primary)]',
               )}
             >
               {fmt}
@@ -111,59 +98,167 @@ export function StratifyDemo() {
         </div>
       </div>
 
-      {/* Fictional Account Cards & Visual Momentum Bars */}
-      <div className="mt-4 space-y-2.5" aria-live="polite">
-        {filtered.map((deal) => (
-          <div
-            key={deal.id}
-            className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-3.5"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <p className="font-display text-sm font-semibold text-[var(--text-primary)]">
-                  {deal.account}
-                </p>
-                <p className="text-[11px] text-[var(--text-muted)]">
-                  {deal.segment} · Contact: {deal.contact}
-                </p>
-              </div>
-              <span className="rounded-full border border-[var(--border-strong)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--product-stratify)]">
-                {deal.stage}
-              </span>
-            </div>
+      <div className="space-y-5 p-5 sm:p-6">
+        {/* Top Metrics + SVG Velocity Spline Overview */}
+        <div className="grid items-center gap-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-4 sm:grid-cols-12">
+          <div className="space-y-2 sm:col-span-5">
+            <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[var(--product-stratify)]">
+              Illustrative Pipeline Velocity
+            </p>
+            <p className="font-display text-2xl font-semibold text-[var(--text-primary)]">
+              {filtered.length} Active {filtered.length === 1 ? 'Account' : 'Accounts'}
+            </p>
+            <p className="text-xs text-[var(--text-muted)]">
+              Selected export layout:{' '}
+              <span className="font-semibold text-[var(--text-primary)]">{exportFormat}</span>{' '}
+              summary (sample data)
+            </p>
+          </div>
 
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3 text-[11px] text-[var(--text-secondary)]">
-                <span className="inline-flex items-center gap-1">
-                  <PackageCheck
-                    className="h-3.5 w-3.5 text-[var(--product-stratify)]"
-                    aria-hidden="true"
+          <div className="sm:col-span-7">
+            <svg viewBox="0 0 360 82" className="h-20 w-full" aria-hidden="true">
+              <defs>
+                <linearGradient id="stratifyArea" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stopColor="var(--product-stratify)" stopOpacity="0.28" />
+                  <stop offset="100%" stopColor="var(--product-stratify)" stopOpacity="0.02" />
+                </linearGradient>
+              </defs>
+              <line
+                x1="12"
+                y1="70"
+                x2="348"
+                y2="70"
+                stroke="var(--border-subtle)"
+                strokeWidth="1"
+              />
+              <line
+                x1="12"
+                y1="42"
+                x2="348"
+                y2="42"
+                stroke="var(--border-subtle)"
+                strokeWidth="1"
+                strokeDasharray="3 3"
+              />
+              <line
+                x1="12"
+                y1="14"
+                x2="348"
+                y2="14"
+                stroke="var(--border-subtle)"
+                strokeWidth="1"
+                strokeDasharray="3 3"
+              />
+              <path
+                d="M18 66 C60 62, 74 54, 98 52 C136 48, 152 40, 178 38 C216 35, 232 28, 258 24 C296 18, 318 14, 338 12 L338 70 L18 70 Z"
+                fill="url(#stratifyArea)"
+              />
+              <path
+                d="M18 66 C60 62, 74 54, 98 52 C136 48, 152 40, 178 38 C216 35, 232 28, 258 24 C296 18, 318 14, 338 12"
+                fill="none"
+                stroke="var(--product-stratify)"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              />
+              {VELOCITY_POINTS.map((pt) => {
+                const highlighted = stage === 'All' || stage === pt.stage;
+                return (
+                  <circle
+                    key={pt.label}
+                    cx={pt.x}
+                    cy={pt.y}
+                    r={highlighted ? 4 : 2.5}
+                    fill={highlighted ? 'var(--product-stratify)' : 'var(--border-strong)'}
                   />
-                  {deal.orderStatus}
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <Mail className="h-3.5 w-3.5 text-[var(--text-muted)]" aria-hidden="true" />
-                  Email Synced
+                );
+              })}
+            </svg>
+          </div>
+        </div>
+
+        {/* Stage Filters */}
+        <div
+          className="flex flex-wrap gap-2"
+          role="group"
+          aria-label="Filter Stratify pipeline stages"
+        >
+          {STAGES.map((item) => {
+            const active = stage === item;
+            return (
+              <button
+                key={item}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setStage(item)}
+                className={cn(
+                  'inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors',
+                  active
+                    ? 'border-[var(--product-stratify)] bg-[var(--text-primary)] text-[var(--bg-primary)]'
+                    : 'border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]',
+                )}
+              >
+                <Filter className="h-3 w-3" aria-hidden="true" />
+                <span>{item}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Hairline Account Ledger */}
+        <div
+          className="divide-y divide-[var(--border-subtle)] overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)]"
+          aria-live="polite"
+        >
+          {filtered.map((deal) => (
+            <div key={deal.id} className="space-y-2.5 p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="font-display text-sm font-semibold text-[var(--text-primary)] sm:text-base">
+                    {deal.account}
+                  </p>
+                  <p className="text-xs text-[var(--text-muted)]">
+                    {deal.segment} · Contact: {deal.contact}
+                  </p>
+                </div>
+                <span className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-3 py-0.5 text-[11px] font-medium text-[var(--product-stratify)]">
+                  {deal.stage}
                 </span>
               </div>
-              <div className="w-32">
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-inset)]">
-                  <div
-                    className="h-full rounded-full transition-all duration-300"
-                    style={{ width: `${deal.score}%`, backgroundColor: 'var(--product-stratify)' }}
-                  />
+
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--text-secondary)]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <PackageCheck
+                      className="h-3.5 w-3.5 text-[var(--product-stratify)]"
+                      aria-hidden="true"
+                    />
+                    {deal.orderStatus}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Mail className="h-3.5 w-3.5 text-[var(--text-muted)]" aria-hidden="true" />
+                    Email Synced
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2.5">
+                  <span className="text-[11px] font-medium tabular-nums text-[var(--text-muted)]">
+                    Readiness {deal.score}%
+                  </span>
+                  <div className="h-1.5 w-24 overflow-hidden rounded-full bg-[var(--surface-inset)]">
+                    <div
+                      className="h-full rounded-full transition-all duration-300"
+                      style={{
+                        width: `${deal.score}%`,
+                        backgroundColor: 'var(--product-stratify)',
+                      }}
+                    />
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
-
-      <p className="mt-3 text-[11px] text-[var(--text-muted)]">
-        Selected reporting layout:{' '}
-        <span className="font-mono text-[var(--text-primary)]">{exportFormat}</span> summary ready
-        (illustrative interface blueprint, not a live Stratify production screenshot).
-      </p>
     </div>
   );
 }

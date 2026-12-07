@@ -37,7 +37,7 @@ export function ContinuousTabs({
         role="tablist"
         aria-label={ariaLabel}
         className={cn(
-          'inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-inset)] p-1.5',
+          'inline-flex max-w-full flex-wrap items-center gap-1 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/90 p-1.5 sm:rounded-full',
           className,
         )}
       >
@@ -51,9 +51,9 @@ export function ContinuousTabs({
               aria-selected={isActive}
               onClick={() => onChange(option.id)}
               className={cn(
-                'relative inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium tracking-tight transition-colors sm:text-sm',
+                'relative inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium tracking-tight transition-colors sm:text-sm',
                 isActive
-                  ? 'text-[var(--text-on-accent)]'
+                  ? 'text-[var(--bg-primary)]'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]',
               )}
             >
@@ -65,7 +65,7 @@ export function ContinuousTabs({
                       ? { duration: 0 }
                       : { type: 'spring', stiffness: 390, damping: 32 }
                   }
-                  className="absolute inset-0 rounded-xl bg-[var(--accent-primary-fill)] shadow-sm"
+                  className="absolute inset-0 rounded-full bg-[var(--text-primary)] shadow-[var(--shadow-sm)]"
                   aria-hidden="true"
                 />
               )}
@@ -75,8 +75,8 @@ export function ContinuousTabs({
                   className={cn(
                     'relative z-10 rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular-nums',
                     isActive
-                      ? 'bg-white/20 text-white'
-                      : 'bg-[var(--surface-elevated)] text-[var(--text-muted)]',
+                      ? 'bg-[var(--bg-primary)]/18 text-[var(--bg-primary)]'
+                      : 'bg-[var(--surface-inset)] text-[var(--text-muted)]',
                   )}
                 >
                   {option.count}

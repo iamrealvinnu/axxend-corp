@@ -1,5 +1,7 @@
 ---
+import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { ProductDemoRouter } from '@/components/demos/ProductDemoRouter';
+import { ProductEmblem } from '@/components/products/ProductEmblem';
 import { SpotlightTriggerButton } from '@/components/products/SpotlightTriggerButton';
 import type { ProductRecord } from '@/types/content';
 
@@ -9,101 +11,230 @@ interface Props {
   reversed?: boolean;
 }
 
-const { product, sectionIndex, reversed = false } = Astro.props;
+const { product, sectionIndex } = Astro.props;
 const accentVar = `var(--product-${product.accentToken})`;
+const layoutMode =
+  product.accentToken === 'healthneutron'
+    ? 'stage-first'
+    : product.accentToken === 'ivisit'
+      ? 'monolith-rail'
+      : 'command-deck';
 ---
 
 <section
   id={product.anchorId}
-  aria-labelledby={`heading-${product.id}`}
-  class="scroll-mt-24 border-b border-[var(--border-subtle)] py-[var(--space-section-sm)]"
+  class:list={[
+    'scroll-mt-24 border-b border-[var(--border-subtle)] py-16 sm:py-22 lg:py-26',
+    layoutMode === 'monolith-rail' ? 'bg-[var(--bg-secondary)]/55' : '',
+  ]}
 >
   <div class="axxend-container">
-    <div class="grid items-start gap-12 lg:grid-cols-12">
-      <!-- Narrative & Verified Capabilities -->
-      <div class:list={['min-w-0 space-y-6 lg:col-span-5', reversed && 'lg:order-2']}>
-        <div
-          class="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em]"
-        >
-          <span class="font-display text-sm" style={`color: ${accentVar};`}>
-            {sectionIndex}
-          </span>
-          <span class="h-px w-5 bg-[var(--border-strong)]" aria-hidden="true"></span>
-          <span class="text-[var(--text-muted)]">{product.category}</span>
+    {/* Layout 1 (Healthneutron): Asymmetric Editorial Header + Full-Width Showcase Stage */}
+    {
+      layoutMode === 'stage-first' && (
+        <div class="space-y-10">
+          <div class="grid items-end gap-8 lg:grid-cols-12 lg:gap-12">
+            <div class="min-w-0 space-y-4 lg:col-span-7">
+              <div class="flex items-center gap-3">
+                <ProductEmblem kind={product.accentToken} size="md" accentVar={accentVar} />
+                <div>
+                  <p class="text-[11px] font-semibold tracking-[0.16em] uppercase text-[var(--text-muted)]">
+                    {sectionIndex} · Flagship Platform · {product.category}
+                  </p>
+                  <p class="text-sm font-medium" style={`color: ${accentVar}`}>
+                    {product.tagline}
+                  </p>
+                </div>
+              </div>
+
+              <h2 class="font-display text-4xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-5xl">
+                {product.name}
+              </h2>
+
+              <p class="max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+                {product.longDescription}
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <SpotlightTriggerButton
+                  client:visible
+                  slug={product.slug}
+                  productName={product.name}
+                />
+                {product.externalProductUrl && (
+                  <a
+                    href={product.externalProductUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] px-4 py-2.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                  >
+                    <span>Visit Platform Domain</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            </div>
+
+            <div class="min-w-0 lg:col-span-5">
+              <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-5 sm:p-6">
+                <p class="text-[11px] font-semibold tracking-[0.14em] uppercase text-[var(--text-muted)]">
+                  Key Care Outcomes
+                </p>
+                <ul class="mt-3 space-y-2.5">
+                  {product.benefits.map((benefit) => (
+                    <li class="flex items-start gap-2.5 text-sm text-[var(--text-primary)]">
+                      <CheckCircle2
+                        className="mt-0.5 h-4 w-4 shrink-0"
+                        style={{ color: accentVar }}
+                        aria-hidden="true"
+                      />
+                      <span>{benefit}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div class="mt-4 flex flex-wrap gap-1.5 border-t border-[var(--border-subtle)] pt-4">
+                  {product.useCases.map((useCase) => (
+                    <span class="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)]">
+                      {useCase}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ProductDemoRouter client:visible product={product} />
         </div>
+      )
+    }
 
-        <div>
-          <h2
-            id={`heading-${product.id}`}
-            class="font-display text-[length:var(--text-display)] font-semibold leading-tight text-[var(--text-primary)]"
-          >
-            {product.name}
-          </h2>
-          <p class="mt-1.5 font-display text-lg font-medium" style={`color: ${accentVar};`}>
-            {product.tagline}
-          </p>
-        </div>
+    {
+      /* Layout 2 (iVisit): Compact Sticky Narrative Rail (4 cols) + Expansive Kiosk Stage (8 cols) */
+    }
+    {
+      layoutMode === 'monolith-rail' && (
+        <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="min-w-0 space-y-6 lg:col-span-4">
+            <div class="flex items-center gap-3">
+              <ProductEmblem kind={product.accentToken} size="md" accentVar={accentVar} />
+              <span class="text-[11px] font-semibold tracking-[0.16em] uppercase text-[var(--text-muted)]">
+                {sectionIndex} · Flagship Platform
+              </span>
+            </div>
 
-        <p class="text-base leading-relaxed text-[var(--text-secondary)]">
-          {product.longDescription}
-        </p>
+            <div>
+              <p
+                class="text-xs font-semibold uppercase tracking-[0.12em]"
+                style={`color: ${accentVar}`}
+              >
+                {product.category}
+              </p>
+              <h2 class="mt-1.5 font-display text-4xl font-semibold tracking-tight text-[var(--text-primary)]">
+                {product.name}
+              </h2>
+              <p class="mt-2 font-display text-base font-medium text-[var(--text-secondary)]">
+                {product.tagline}
+              </p>
+            </div>
 
-        <div class="space-y-3 border-t border-[var(--border-subtle)] pt-5">
-          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
-            Verified Capabilities
-          </p>
-          <ul class="space-y-2">
-            {
-              product.features.map((feature) => (
+            <p class="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+              {product.longDescription}
+            </p>
+
+            <ul class="space-y-2.5 border-t border-[var(--border-subtle)] pt-4">
+              {product.benefits.slice(0, 3).map((benefit) => (
                 <li class="flex items-start gap-2.5 text-sm text-[var(--text-primary)]">
-                  <span
-                    class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full"
-                    style={`background-color: ${accentVar};`}
+                  <CheckCircle2
+                    className="mt-0.5 h-4 w-4 shrink-0"
+                    style={{ color: accentVar }}
                     aria-hidden="true"
                   />
-                  <span>{feature}</span>
+                  <span>{benefit}</span>
                 </li>
-              ))
-            }
-          </ul>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-4 pt-2">
-          <SpotlightTriggerButton client:visible slug={product.slug} productName={product.name} />
-          <a
-            href={product.officialUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-xs font-semibold text-[var(--text-secondary)] underline-offset-4 hover:text-[var(--text-primary)] hover:underline"
-          >
-            Official Reference ↗
-          </a>
-        </div>
-      </div>
-
-      <!-- Interactive Conceptual Product Stage -->
-      <div class:list={['min-w-0 space-y-5 lg:col-span-7', reversed && 'lg:order-1']}>
-        <ProductDemoRouter client:visible product={product} />
-
-        <div class="grid gap-6 border-t border-[var(--border-subtle)] pt-5 sm:grid-cols-2">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--text-muted)]">
-              Key Outcomes
-            </p>
-            <ul class="mt-2.5 space-y-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-              {product.benefits.map((b) => <li>• {b}</li>)}
+              ))}
             </ul>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <SpotlightTriggerButton
+                client:visible
+                slug={product.slug}
+                productName={product.name}
+              />
+            </div>
           </div>
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--text-muted)]">
-              Deployment Contexts
-            </p>
-            <ul class="mt-2.5 space-y-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-              {product.useCases.map((u) => <li>• {u}</li>)}
-            </ul>
+
+          <div class="min-w-0 lg:col-span-8">
+            <ProductDemoRouter client:visible product={product} />
           </div>
         </div>
-      </div>
-    </div>
+      )
+    }
+
+    {
+      /* Layout 3 (Stratify): Executive Command Deck (7 cols) + Narrative & Three-Column Context Strip */
+    }
+    {
+      layoutMode === 'command-deck' && (
+        <div class="space-y-8">
+          <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <div class="min-w-0 lg:col-span-7">
+              <ProductDemoRouter client:visible product={product} />
+            </div>
+
+            <div class="min-w-0 space-y-5 lg:col-span-5">
+              <div class="flex items-center gap-3">
+                <ProductEmblem kind={product.accentToken} size="md" accentVar={accentVar} />
+                <div>
+                  <p class="text-[11px] font-semibold tracking-[0.16em] uppercase text-[var(--text-muted)]">
+                    {sectionIndex} · Flagship Platform
+                  </p>
+                  <p class="text-xs font-medium" style={`color: ${accentVar}`}>
+                    {product.category}
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <h2 class="font-display text-4xl font-semibold tracking-tight text-[var(--text-primary)]">
+                  {product.name}
+                </h2>
+                <p class="mt-1.5 font-display text-lg font-medium" style={`color: ${accentVar}`}>
+                  {product.tagline}
+                </p>
+              </div>
+
+              <p class="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+                {product.longDescription}
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <SpotlightTriggerButton
+                  client:visible
+                  slug={product.slug}
+                  productName={product.name}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* 3-Column Capabilities & Environments Footer Strip */}
+          <div class="grid gap-4 border-t border-[var(--border-subtle)] pt-6 md:grid-cols-3">
+            {product.benefits.slice(0, 3).map((benefit, bIdx) => (
+              <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-4">
+                <p
+                  class="text-[11px] font-semibold tracking-[0.12em] uppercase"
+                  style={`color: ${accentVar}`}
+                >
+                  Capability 0{bIdx + 1}
+                </p>
+                <p class="mt-1.5 text-sm font-medium leading-relaxed text-[var(--text-primary)]">
+                  {benefit}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )
+    }
   </div>
 </section>

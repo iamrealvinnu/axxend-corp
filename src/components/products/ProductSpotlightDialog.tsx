@@ -2,6 +2,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { CheckCircle2, ExternalLink, Sparkles, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { ProductDemoRouter } from '@/components/demos/ProductDemoRouter';
+import { ProductEmblem } from '@/components/products/ProductEmblem';
 import type { ProductRecord } from '@/types/content';
 
 export const OPEN_SPOTLIGHT_EVENT = 'axxend:open-spotlight';
@@ -84,21 +85,29 @@ export function ProductSpotlightDialog({
             <>
               {/* Dialog Header */}
               <div className="flex items-start justify-between gap-4 border-b border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-6 py-5">
-                <div>
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-[0.14em] text-[var(--accent-premium-text)]">
-                      <Sparkles className="h-3 w-3" aria-hidden="true" />
-                      Product Spotlight
-                    </span>
-                    <span className="text-[var(--border-strong)]">·</span>
-                    <span className="text-[var(--text-muted)]">{selectedProduct.category}</span>
+                <div className="flex items-start gap-3.5">
+                  <ProductEmblem
+                    kind={selectedProduct.accentToken}
+                    size="md"
+                    accentVar={`var(--product-${selectedProduct.accentToken})`}
+                    className="mt-1 hidden sm:block"
+                  />
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
+                      <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-[0.14em] text-[var(--accent-premium-text)]">
+                        <Sparkles className="h-3 w-3" aria-hidden="true" />
+                        Product Spotlight
+                      </span>
+                      <span className="text-[var(--border-strong)]">·</span>
+                      <span className="text-[var(--text-muted)]">{selectedProduct.category}</span>
+                    </div>
+                    <Dialog.Title className="mt-2 font-display text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">
+                      {selectedProduct.name}
+                    </Dialog.Title>
+                    <Dialog.Description className="mt-1 text-sm font-medium text-[var(--accent-primary-text)]">
+                      {selectedProduct.tagline}
+                    </Dialog.Description>
                   </div>
-                  <Dialog.Title className="mt-2 font-display text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">
-                    {selectedProduct.name}
-                  </Dialog.Title>
-                  <Dialog.Description className="mt-1 text-sm font-medium text-[var(--accent-primary-text)]">
-                    {selectedProduct.tagline}
-                  </Dialog.Description>
                 </div>
 
                 <Dialog.Close asChild>

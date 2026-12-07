@@ -1,146 +1,229 @@
 ---
-import { AxxendIntelligenceCore } from '@/components/visualizations/AxxendIntelligenceCore';
-import type { ProductRecord, ProductsPageContent } from '@/types/content';
+import { ArrowDownRight, Compass, Layers } from 'lucide-react';
+import { ProductEmblem } from '@/components/products/ProductEmblem';
+import type { ProductRecord } from '@/types/content';
 
 interface Props {
-  hero: ProductsPageContent['hero'];
-  universe: ProductsPageContent['universe'];
+  hero: {
+    eyebrow: string;
+    headlineLine1: string;
+    headlineLine2: string;
+    supportingText: string;
+  };
+  universe: {
+    eyebrow: string;
+    heading: string;
+    description: string;
+  };
   flagshipProducts: ProductRecord[];
   enterpriseCount: number;
 }
 
 const { hero, universe, flagshipProducts, enterpriseCount } = Astro.props;
+
+const pillarHighlights: Record<string, string> = {
+  healthneutron: 'Telehealth · Diagnostics · E-Pharmacy',
+  ivisit: 'Digital Check-In · Host Alert · Roll Call',
+  stratify: 'Unified CRM · Inventory · Reports',
+};
 ---
 
 <section
-  aria-labelledby="products-hero-headline"
-  class="axxend-editorial-wash border-b border-[var(--border-subtle)] pt-10 pb-16 sm:pt-16 sm:pb-24"
+  class="relative overflow-hidden border-b border-[var(--border-subtle)] pt-12 pb-16 sm:pt-18 sm:pb-22 lg:pt-22"
 >
-  <div class="axxend-container space-y-16">
-    <!-- Hero Row -->
-    <div class="grid items-center gap-12 lg:grid-cols-12">
-      <div class="min-w-0 space-y-7 lg:col-span-7">
-        <p
-          class="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-premium-text)]"
+  <div class="axxend-editorial-wash pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+  <div class="axxend-container relative z-10">
+    {/* Exhibition Headline & Architectural Portfolio Dossier */}
+    <div class="grid items-end gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="min-w-0 space-y-6 lg:col-span-8">
+        <div
+          class="inline-flex items-center gap-3 text-xs font-semibold tracking-[0.16em] uppercase text-[var(--text-muted)]"
         >
-          <span class="h-px w-8 bg-[var(--accent-premium)]" aria-hidden="true"></span>
+          <span class="h-1.5 w-6 rounded-full bg-[var(--accent-premium)]" aria-hidden="true"></span>
           <span>{hero.eyebrow}</span>
-        </p>
+        </div>
 
         <h1
-          id="products-hero-headline"
-          class="font-display text-[length:var(--text-hero)] font-semibold leading-[1.02] tracking-tight text-[var(--text-primary)]"
+          class="font-display text-4xl leading-[1.03] font-semibold tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-6xl"
         >
-          <span class="block">{hero.headlineLine1}</span>
-          <span class="mt-1 block text-[var(--accent-primary-text)]">{hero.headlineLine2}</span>
+          {hero.headlineLine1}
+          <span class="mt-1 block text-[var(--accent-premium-text)]">{hero.headlineLine2}</span>
         </h1>
 
-        <p
-          class="max-w-xl text-[length:var(--text-body-lg)] leading-relaxed text-[var(--text-secondary)]"
-        >
+        <p class="max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
           {hero.supportingText}
         </p>
 
-        <div class="flex flex-wrap gap-4 pt-1">
-          <a
-            href="#product-discovery"
-            class="inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--accent-primary-fill)] px-7 py-3 text-sm font-semibold text-white shadow-[var(--shadow-accent)] transition-transform hover:-translate-y-0.5"
-          >
-            <span>Explore Full Catalogue</span>
-          </a>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
           <a
             href="#healthneutron"
-            class="inline-flex min-h-12 items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface-card)] px-6 py-3 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-premium)]"
+            class="inline-flex items-center gap-2 rounded-full bg-[var(--accent-primary-fill)] px-6 py-3 text-sm font-semibold text-[var(--text-on-accent)] transition-transform hover:-translate-y-0.5"
           >
-            <span>Begin Guided Tour</span>
+            <span>Explore Flagship Platforms</span>
+            <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a
+            href="#product-discovery"
+            class="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-5 py-3 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-premium)]"
+          >
+            <Compass className="h-4 w-4 text-[var(--accent-premium-text)]" aria-hidden="true" />
+            <span>Filter Catalogue ({flagshipProducts.length + enterpriseCount})</span>
           </a>
         </div>
       </div>
 
-      <div class="min-w-0 lg:col-span-5">
-        <AxxendIntelligenceCore client:load mode="products" className="mx-auto" />
+      {/* Exhibition Portfolio Dossier Plaque (Distinct from Home Hero) */}
+      <div class="min-w-0 lg:col-span-4">
+        <div
+          class="relative overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-6 shadow-[var(--shadow-md)]"
+        >
+          <div
+            class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4"
+          >
+            <div>
+              <p
+                class="text-[11px] font-semibold tracking-[0.14em] uppercase text-[var(--text-muted)]"
+              >
+                Portfolio Architecture
+              </p>
+              <p class="mt-0.5 font-display text-base font-semibold text-[var(--text-primary)]">
+                Zero-Bloat Product Suite
+              </p>
+            </div>
+            <Layers className="h-5 w-5 text-[var(--accent-premium-text)]" aria-hidden="true" />
+          </div>
+
+          <div class="mt-5 grid grid-cols-2 gap-3">
+            <div
+              class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-3.5"
+            >
+              <p class="font-display text-2xl font-semibold text-[var(--text-primary)]">
+                0{flagshipProducts.length}
+              </p>
+              <p class="mt-1 text-xs text-[var(--text-secondary)]">Flagship Platforms</p>
+            </div>
+            <div
+              class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-3.5"
+            >
+              <p class="font-display text-2xl font-semibold text-[var(--text-primary)]">
+                0{enterpriseCount}
+              </p>
+              <p class="mt-1 text-xs text-[var(--text-secondary)]">Enterprise Workflows</p>
+            </div>
+          </div>
+
+          <div
+            class="mt-4 flex items-center justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-inset)] px-4 py-3 text-xs text-[var(--text-secondary)]"
+          >
+            <span>Interactive conceptual previews</span>
+            <span class="font-semibold text-[var(--accent-secondary-text)]">Sample Data</span>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Section 01: Editorial Product Universe Strip -->
-    <div class="space-y-8 border-t border-[var(--border-subtle)] pt-12">
-      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+    {/* Section 01: Interactive Product Universe Anchor Index */}
+    <div id="product-universe" class="mt-14 border-t border-[var(--border-subtle)] pt-10">
+      <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div class="space-y-2">
-          <p
-            class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-premium-text)]"
+          <div
+            class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] uppercase text-[var(--text-muted)]"
           >
-            {universe.eyebrow}
-          </p>
-          <h2 class="font-display text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">
+            <span>01 · {universe.eyebrow}</span>
+          </div>
+          <h2
+            class="font-display text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl"
+          >
             {universe.heading}
           </h2>
         </div>
-        <p class="max-w-xl text-sm text-[var(--text-secondary)]">{universe.description}</p>
+        <p class="max-w-lg text-sm leading-relaxed text-[var(--text-secondary)]">
+          {universe.description}
+        </p>
       </div>
 
-      <nav
-        aria-label="Product Exhibition Anchors"
-        class="grid divide-y divide-[var(--border-subtle)] border-t border-b border-[var(--border-subtle)] sm:grid-cols-2 sm:divide-y-0 sm:divide-x lg:grid-cols-4"
-      >
+      <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {
-          flagshipProducts.map((product, idx) => (
-            <a
-              href={`#${product.anchorId}`}
-              class="group flex flex-col justify-between p-6 transition-colors hover:bg-[var(--surface-card)]"
-            >
-              <div>
-                <div class="flex items-center justify-between text-xs text-[var(--text-muted)]">
-                  <span class="font-display font-semibold">0{idx + 1}</span>
-                  <span
-                    class="h-2 w-2 rounded-full"
-                    style={`background-color: var(--product-${product.accentToken});`}
+          flagshipProducts.map((product, index) => {
+            const accentVar = `var(--product-${product.accentToken})`;
+            return (
+              <a
+                href={`#${product.anchorId}`}
+                class="group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-5 transition-all hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:bg-[var(--surface-elevated)]"
+              >
+                <span
+                  class="absolute inset-x-0 top-0 h-0.5 transition-opacity group-hover:opacity-100"
+                  style={`background-color: ${accentVar}; opacity: 0.72;`}
+                  aria-hidden="true"
+                />
+                <div>
+                  <div class="flex items-center justify-between gap-3">
+                    <ProductEmblem kind={product.accentToken} size="sm" accentVar={accentVar} />
+                    <span class="text-xs font-medium tabular-nums text-[var(--text-muted)]">
+                      0{index + 1}
+                    </span>
+                  </div>
+                  <h3 class="mt-4 font-display text-xl font-semibold text-[var(--text-primary)]">
+                    {product.name}
+                  </h3>
+                  <p class="mt-1 text-xs font-medium" style={`color: ${accentVar}`}>
+                    {product.category}
+                  </p>
+                  <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {product.tagline}
+                  </p>
+                </div>
+
+                <div class="mt-5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 text-xs text-[var(--text-muted)]">
+                  <span class="truncate">{pillarHighlights[product.slug] ?? product.category}</span>
+                  <ArrowDownRight
+                    className="h-4 w-4 shrink-0 text-[var(--text-primary)] transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5"
                     aria-hidden="true"
                   />
                 </div>
-                <h3 class="mt-4 font-display text-xl font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-primary-text)]">
-                  {product.name}
-                </h3>
-                <p class="mt-1 text-xs font-medium text-[var(--text-muted)]">{product.category}</p>
-                <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  {product.tagline}
-                </p>
-              </div>
-              <span class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-primary-text)]">
-                Inspect Showcase →
-              </span>
-            </a>
-          ))
+              </a>
+            );
+          })
         }
 
         <a
           href="#enterprise-applications"
-          class="group flex flex-col justify-between p-6 transition-colors hover:bg-[var(--surface-card)]"
+          class="group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-5 transition-all hover:-translate-y-0.5 hover:border-[var(--border-strong)] hover:bg-[var(--surface-elevated)]"
         >
+          <span
+            class="absolute inset-x-0 top-0 h-0.5 opacity-75 transition-opacity group-hover:opacity-100"
+            style="background-color: var(--product-enterprise);"
+            aria-hidden="true"></span>
           <div>
-            <div class="flex items-center justify-between text-xs text-[var(--text-muted)]">
-              <span class="font-display font-semibold">04</span>
-              <span class="h-2 w-2 rounded-full bg-[var(--product-enterprise)]" aria-hidden="true"
-              ></span>
+            <div class="flex items-center justify-between gap-3">
+              <ProductEmblem kind="enterprise" size="sm" accentVar="var(--product-enterprise)" />
+              <span class="text-xs font-medium tabular-nums text-[var(--text-muted)]">
+                0{flagshipProducts.length + 1}
+              </span>
             </div>
-            <h3
-              class="mt-4 font-display text-xl font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-primary-text)]"
-            >
-              Enterprise Applications
+            <h3 class="mt-4 font-display text-xl font-semibold text-[var(--text-primary)]">
+              Enterprise Suite
             </h3>
-            <p class="mt-1 text-xs font-medium text-[var(--text-muted)]">
-              {enterpriseCount} Workflow Solutions
+            <p class="mt-1 text-xs font-medium text-[var(--product-enterprise)]">
+              {enterpriseCount} Modular Applications
             </p>
             <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-              Modular internal applications built for velocity and compliance.
+              Internal workflow velocity with audit-ready governance.
             </p>
           </div>
-          <span
-            class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-primary-text)]"
+
+          <div
+            class="mt-5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 text-xs text-[var(--text-muted)]"
           >
-            Inspect Suite →
-          </span>
+            <span class="truncate">Claims · SMS · Leave · Memo · Procurement · Fair</span>
+            <ArrowDownRight
+              className="h-4 w-4 shrink-0 text-[var(--text-primary)] transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+              aria-hidden="true"
+            />
+          </div>
         </a>
-      </nav>
+      </div>
     </div>
   </div>
 </section>

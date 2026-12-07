@@ -15,11 +15,11 @@ _(Note: Tier classification never infers device capability from viewport width a
 
 ## Measured Production Artifacts & Telemetry
 
-Measured against the static build (`npm run build`) previewed via `npm run preview` on **December 6, 2026**:
+Measured against the static build (`npm run build`) previewed via `npm run preview` on **December 7, 2026**:
 
 ### 1. Build Bundle Sizes
 
-- **Stylesheet (`dist/_astro/index.*.css`)**: `45 KB` raw / **`9.3 KB` gzipped** (Target: `<= 50 KB` compressed CSS)
+- **Stylesheet (`dist/_astro/index.*.css`)**: `53.4 KB` raw (`53,390 B`) / **`10.0 KB` gzipped (`10,189 B`)** (Target: `<= 50 KB` compressed CSS)
 - **Self-Hosted Variable Fonts**: Subsetted `.woff2` (`Inter Latin`: `47 KB`, `Space Grotesk Latin`: `22 KB`)
 - **Initial Above-the-Fold JS (`SiteHeader` + `AxxendIntelligenceCore` + React runtime)**: Header pill animation uses pure GPU CSS transitions instead of `motion/react`, keeping initial compressed JavaScript transfer under budget.
 
@@ -28,10 +28,10 @@ Measured against the static build (`npm run build`) previewed via `npm run previ
 Measured in Chromium Playwright via CDP under **Fast 3G (`1.6 Mbps` down / `750 Kbps` up / `150 ms` RTT) + `4x` CPU throttling** with browser cache disabled on `/`:
 
 - **First Contentful Paint (FCP)**: `596 ms`
-- **DOMContentLoaded**: `584 ms`
-- **Load Event**: `2,161 ms`
-- **Initial JS Transfer Size (compressed)**: `123,954 bytes` (`~121.0 KB`, within `150 KB` target)
-- **Total Initial Page Transfer Size**: `374,583 bytes` (`~365.8 KB`, within `500 KB` target)
+- **DOMContentLoaded**: `531 ms`
+- **Load Event**: `2,132 ms`
+- **Initial JS Transfer Size (compressed)**: `123,467 bytes` (`~120.6 KB`, within `150 KB` target)
+- **Total Initial Page Transfer Size**: `375,280 bytes` (`~366.5 KB`, within `500 KB` target)
 
 _(Note: Dedicated Google Lighthouse CLI scores were not collected because `lighthouse` is not installed in the current workstation environment; all above figures reflect direct Chromium CDP measurements.)_
 

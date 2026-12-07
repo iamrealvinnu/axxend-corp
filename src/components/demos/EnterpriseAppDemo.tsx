@@ -1,5 +1,6 @@
-import { CheckCircle2, Layers } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { useState } from 'react';
+import { ProductEmblem } from '@/components/products/ProductEmblem';
 import type { ProductDemoTemplate, ProductRecord } from '@/types/content';
 import { cn } from '@/lib/utils';
 
@@ -169,58 +170,76 @@ export function EnterpriseAppDemo({ template, product }: EnterpriseAppDemoProps)
   return (
     <div
       data-testid={`demo-${product.slug}`}
-      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-4 sm:p-5"
+      className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] shadow-[var(--shadow-sm)]"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5 text-xs">
-        <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--accent-primary-text)]">
-          <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-3 text-xs">
+        <span className="inline-flex items-center gap-2 font-display font-semibold text-[var(--text-primary)]">
+          <ProductEmblem kind="enterprise" size="xs" accentVar="var(--product-enterprise)" />
           {workflow.header}
         </span>
-        <span className="text-[11px] text-[var(--text-muted)]">Interactive Sample</span>
+        <span className="text-[11px] font-medium text-[var(--text-muted)]">Interactive Sample</span>
       </div>
 
-      <div
-        className="mt-3 grid gap-2 sm:grid-cols-3"
-        role="tablist"
-        aria-label={`${product.name} workflow stages`}
-      >
-        {workflow.stages.map((stage, idx) => {
-          const isSelected = idx === activeStage;
-          return (
-            <button
-              key={stage.label}
-              type="button"
-              role="tab"
-              aria-selected={isSelected}
-              onClick={() => setActiveStage(idx)}
-              className={cn(
-                'rounded-xl border p-3 text-left text-xs transition-colors',
-                isSelected
-                  ? 'border-[var(--accent-primary)] bg-[var(--surface-elevated)] text-[var(--text-primary)]'
-                  : 'border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]',
-              )}
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-semibold">{stage.label}</span>
-                {idx <= activeStage && (
-                  <CheckCircle2
-                    className="h-3.5 w-3.5 text-[var(--accent-secondary-text)]"
-                    aria-hidden="true"
-                  />
+      <div className="p-4 sm:p-5">
+        <div
+          className="grid gap-2 sm:grid-cols-3"
+          role="tablist"
+          aria-label={`${product.name} workflow stages`}
+        >
+          {workflow.stages.map((stage, idx) => {
+            const isSelected = idx === activeStage;
+            return (
+              <button
+                key={stage.label}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => setActiveStage(idx)}
+                className={cn(
+                  'rounded-xl border p-3 text-left text-xs transition-colors',
+                  isSelected
+                    ? 'border-[var(--product-enterprise)] bg-[var(--surface-elevated)] text-[var(--text-primary)] shadow-[var(--shadow-sm)]'
+                    : 'border-[var(--border-subtle)] bg-[var(--bg-secondary)]/60 text-[var(--text-secondary)] hover:text-[var(--text-primary)]',
                 )}
-              </div>
-              <p className="mt-1 text-[11px] text-[var(--text-muted)]">{stage.actor}</p>
-            </button>
-          );
-        })}
-      </div>
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-semibold">{stage.label}</span>
+                  {idx <= activeStage && (
+                    <CheckCircle2
+                      className="h-3.5 w-3.5 shrink-0 text-[var(--accent-secondary-text)]"
+                      aria-hidden="true"
+                    />
+                  )}
+                </div>
+                <p className="mt-1 text-[11px] text-[var(--text-muted)]">{stage.actor}</p>
+              </button>
+            );
+          })}
+        </div>
 
-      <div
-        aria-live="polite"
-        className="mt-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-3.5"
-      >
-        <p className="text-xs font-semibold text-[var(--text-primary)]">{current.label}</p>
-        <p className="mt-1 text-xs text-[var(--text-secondary)]">{current.detail}</p>
+        {/* Continuous Stage Progress Indicator */}
+        <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-[var(--surface-inset)]">
+          <div
+            className="h-full rounded-full transition-all duration-300"
+            style={{
+              width: `${((activeStage + 1) / workflow.stages.length) * 100}%`,
+              backgroundColor: 'var(--product-enterprise)',
+            }}
+          />
+        </div>
+
+        <div
+          aria-live="polite"
+          className="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-3.5"
+        >
+          <div>
+            <p className="text-xs font-semibold text-[var(--text-primary)]">{current.label}</p>
+            <p className="mt-1 text-xs text-[var(--text-secondary)]">{current.detail}</p>
+          </div>
+          <span className="rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--accent-premium-text)]">
+            {current.actor}
+          </span>
+        </div>
       </div>
     </div>
   );
