@@ -6,7 +6,6 @@ import { SITE_DEFAULTS } from '@/config/site';
 import { useAdaptiveTier } from '@/hooks/useAdaptiveTier';
 import type { NavItem } from '@/types/content';
 import { cn } from '@/lib/utils';
-import { ExperienceTierControl } from '@/components/ui/ExperienceTierControl';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 interface SiteHeaderProps {
@@ -191,18 +190,12 @@ export function SiteHeader({ navItems, currentPathname }: SiteHeaderProps) {
                   </nav>
                 </div>
 
-                <div className="space-y-4 border-t border-[var(--border-subtle)] pt-5">
+                <div className="border-t border-[var(--border-subtle)] pt-5">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-medium text-[var(--text-secondary)]">
                       Appearance
                     </span>
                     <ThemeToggle reducedMotion={disableMotion} />
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-medium text-[var(--text-secondary)]">
-                      Visual Motion
-                    </span>
-                    <ExperienceTierControl />
                   </div>
                 </div>
               </Dialog.Content>

@@ -141,14 +141,9 @@ test.describe('Axxend Corporation — Phase 1 Quality & Behavioral Verification'
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-theme', toggledTheme);
 
-    const tierBtn = page.getByTestId('experience-tier-toggle').first();
-    await tierBtn.scrollIntoViewIfNeeded();
-    await expect(tierBtn).toBeVisible();
-    await tierBtn.click(); // auto -> high
-    await expect(page.locator('html')).toHaveAttribute('data-tier', 'high');
-    await tierBtn.click(); // high -> balanced
-    await expect(page.locator('html')).toHaveAttribute('data-tier', 'balanced');
-    await tierBtn.click(); // balanced -> lite
+    await expect(page.getByTestId('experience-tier-toggle')).toHaveCount(0);
+    await page.evaluate(() => localStorage.setItem('axxend-experience-tier', 'lite'));
+    await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-tier', 'lite');
   });
 

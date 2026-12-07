@@ -1,5 +1,4 @@
 ---
-import { ExperienceTierControl } from '@/components/ui/ExperienceTierControl';
 import { SITE_DEFAULTS } from '@/config/site';
 import type { NavigationConfig, OfficeLocation, SiteIdentity } from '@/types/content';
 
@@ -12,18 +11,57 @@ interface Props {
 const { identity, navigation, offices } = Astro.props;
 ---
 
-<footer class="border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)] pt-16 pb-10">
-  <div class="axxend-container">
-    <div class="grid gap-12 lg:grid-cols-12">
-      <!-- Brand Column -->
-      <div class="space-y-5 lg:col-span-4">
-        <a href="/" class="inline-flex items-center gap-3" aria-label="Axxend Corporation Home">
+<footer
+  class="relative overflow-hidden border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)] pt-14 pb-10"
+>
+  {/* Top Architectural Moving Light Beam Across Horizon */}
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] overflow-hidden"
+  >
+    <div
+      class="axxend-footer-beam h-full w-1/3"
+      style="background: linear-gradient(90deg, transparent, var(--accent-primary), var(--accent-premium), transparent);"
+    >
+    </div>
+  </div>
+
+  {/* Subtle Rotating Orbital Filigree Emblem Anchoring the Horizon */}
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 280 280"
+    fill="none"
+    class="axxend-slow-spin pointer-events-none absolute -right-24 -bottom-24 h-80 w-80 opacity-[0.07]"
+  >
+    <circle
+      cx="140"
+      cy="140"
+      r="128"
+      stroke="var(--accent-premium)"
+      stroke-width="1"
+      stroke-dasharray="4 8"></circle>
+    <circle cx="140" cy="140" r="92" stroke="var(--accent-primary)" stroke-width="1"></circle>
+    <path
+      d="M52 52 228 228M228 52 52 228"
+      stroke="var(--text-primary)"
+      stroke-width="0.75"
+      stroke-opacity="0.6"></path>
+    <circle cx="140" cy="140" r="14" stroke="var(--accent-premium)" stroke-width="1.2"></circle>
+  </svg>
+
+  <div class="axxend-container relative z-10">
+    {/* Signature Architectural Masthead Strip */}
+    <div
+      class="flex flex-col justify-between gap-8 border-b border-[var(--border-subtle)] pb-10 lg:flex-row lg:items-center"
+    >
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+        <a href="/" class="inline-flex shrink-0 items-center" aria-label="Axxend Corporation Home">
           <img
             src={SITE_DEFAULTS.darkLogoPath}
             alt={identity.brandName}
             width={150}
             height={79}
-            class="logo-for-dark h-10 w-auto"
+            class="logo-for-dark h-10 w-auto sm:h-11"
             loading="lazy"
           />
           <img
@@ -31,57 +69,153 @@ const { identity, navigation, offices } = Astro.props;
             alt={identity.brandName}
             width={150}
             height={79}
-            class="logo-for-light h-10 w-auto"
+            class="logo-for-light h-10 w-auto sm:h-11"
             loading="lazy"
           />
         </a>
-        <p class="max-w-sm text-sm leading-relaxed text-[var(--text-secondary)]">
-          {identity.description}
+        <span class="hidden h-7 w-px bg-[var(--border-subtle)] sm:inline-block" aria-hidden="true"
+        ></span>
+        <p class="font-display text-sm font-medium tracking-wide text-[var(--text-primary)]">
+          {identity.tagline}
         </p>
+      </div>
 
-        <div class="flex flex-wrap items-center gap-4 pt-1">
+      {/* ISO Certification & Direct Channels (Open, Un-boxed) */}
+      <div class="flex flex-wrap items-center gap-x-7 gap-y-4 text-xs">
+        <div class="flex items-center gap-3">
           <img
             src={identity.certification.badgePath}
             alt={identity.certification.badgeAlt}
-            width={44}
-            height={52}
-            class="h-11 w-auto rounded-sm"
+            width={40}
+            height={48}
+            class="h-10 w-auto rounded-sm"
             loading="lazy"
           />
-          <div class="text-xs text-[var(--text-muted)]">
+          <div class="leading-tight text-[var(--text-muted)]">
             <p class="font-semibold text-[var(--text-primary)]">{identity.certification.name}</p>
             <p>Certified via {identity.certification.issuer}</p>
           </div>
         </div>
 
-        <div class="space-y-1.5 pt-2 text-sm text-[var(--text-secondary)]">
-          <p>
-            <span class="text-[var(--text-muted)]">Tel:</span>{' '}
-            <a
-              href={`tel:${identity.phone.replace(/\s+/g, '')}`}
-              class="font-medium text-[var(--text-primary)] underline-offset-4 hover:underline"
-            >
-              {identity.phone}
-            </a>
+        <span class="hidden h-7 w-px bg-[var(--border-subtle)] sm:inline-block" aria-hidden="true"
+        ></span>
+
+        <div class="flex flex-wrap items-center gap-5 text-sm">
+          <a
+            href={`tel:${identity.phone.replace(/\s+/g, '')}`}
+            class="font-medium text-[var(--text-primary)] underline-offset-4 transition-colors hover:text-[var(--accent-primary-text)] hover:underline"
+          >
+            {identity.phone}
+          </a>
+          <a
+            href={`mailto:${identity.email}`}
+            class="font-medium text-[var(--text-primary)] underline-offset-4 transition-colors hover:text-[var(--accent-primary-text)] hover:underline"
+          >
+            {identity.email}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    {/* Main Open Grid: Identity & Official Channels | Directory | Regional Offices */}
+    <div class="grid gap-10 py-12 lg:grid-cols-12 lg:gap-8">
+      {/* Identity + Verified Social Icons (LinkedIn, Instagram, X, Facebook, WhatsApp) */}
+      <div class="space-y-6 lg:col-span-4">
+        <p class="max-w-sm text-sm leading-relaxed text-[var(--text-secondary)]">
+          {identity.description}
+        </p>
+
+        <div class="space-y-3">
+          <p
+            class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-premium-text)]"
+          >
+            Connect Directly
           </p>
-          <p>
-            <span class="text-[var(--text-muted)]">Email:</span>{' '}
-            <a
-              href={`mailto:${identity.email}`}
-              class="font-medium text-[var(--text-primary)] underline-offset-4 hover:underline"
-            >
-              {identity.email}
-            </a>
-          </p>
+          <div class="flex flex-wrap items-center gap-3">
+            {
+              identity.socials.map((social) => (
+                <a
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${social.label} — Axxend Corporation`}
+                  title={social.label}
+                  class="group inline-flex items-center gap-2 border-b border-transparent pb-1 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"
+                >
+                  {social.platform === 'linkedin' && (
+                    <svg
+                      viewBox="0 0 24 24"
+                      class="h-4 w-4 text-[var(--text-muted)] transition-colors group-hover:text-[var(--accent-primary-text)]"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                    </svg>
+                  )}
+                  {social.platform === 'instagram' && (
+                    <svg
+                      viewBox="0 0 24 24"
+                      class="h-4 w-4 text-[var(--text-muted)] transition-colors group-hover:text-[var(--accent-premium-text)]"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                  )}
+                  {social.platform === 'twitter' && (
+                    <svg
+                      viewBox="0 0 24 24"
+                      class="h-4 w-4 text-[var(--text-muted)] transition-colors group-hover:text-[var(--text-primary)]"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                    </svg>
+                  )}
+                  {social.platform === 'facebook' && (
+                    <svg
+                      viewBox="0 0 24 24"
+                      class="h-4 w-4 text-[var(--text-muted)] transition-colors group-hover:text-[var(--accent-primary-text)]"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
+                    </svg>
+                  )}
+                  {social.platform === 'whatsapp' && (
+                    <svg
+                      viewBox="0 0 24 24"
+                      class="h-4 w-4 text-[var(--text-muted)] transition-colors group-hover:text-[var(--accent-secondary-text)]"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                    </svg>
+                  )}
+                  <span>{social.label}</span>
+                </a>
+              ))
+            }
+          </div>
         </div>
       </div>
 
-      <!-- Navigation Skeleton Columns -->
+      {/* Navigation Skeleton Columns */}
       <div class="grid gap-8 sm:grid-cols-3 lg:col-span-5">
         {
           navigation.footerSections.map((section) => (
-            <div class="space-y-3.5">
-              <h3 class="font-display text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
+            <div class="space-y-3.5 border-t border-[var(--border-subtle)] pt-4 sm:border-t-0 sm:pt-0">
+              <h3 class="font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
                 {section.title}
               </h3>
               <ul class="space-y-2.5 text-sm">
@@ -111,58 +245,44 @@ const { identity, navigation, offices } = Astro.props;
         }
       </div>
 
-      <!-- Regional Offices & Verified Social Channels -->
-      <div class="space-y-5 lg:col-span-3">
+      {/* Regional Offices With Kinetic Location Indicators */}
+      <div class="space-y-4 lg:col-span-3">
         <h3
-          class="font-display text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]"
+          class="font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]"
         >
-          Regional Offices
+          Regional Hubs
         </h3>
         <ul class="space-y-4 text-xs leading-relaxed text-[var(--text-secondary)]">
           {
             offices.map((office) => (
-              <li class="border-l border-[var(--border-strong)] pl-3">
-                <p class="font-semibold text-[var(--text-primary)]">
+              <li class="border-l-2 border-[var(--accent-secondary)]/45 pl-3.5 transition-colors hover:border-[var(--accent-secondary)]">
+                <p class="font-display font-semibold text-[var(--text-primary)]">
                   {office.city}, {office.country}
                 </p>
-                <p>{office.address}</p>
+                <p class="mt-0.5 text-[var(--text-muted)]">{office.address}</p>
               </li>
             ))
           }
         </ul>
-
-        <div class="pt-2">
-          <p
-            class="mb-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]"
-          >
-            Connect
-          </p>
-          <div class="flex flex-wrap gap-3 text-xs">
-            {
-              identity.socials.map((social) => (
-                <a
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="font-medium text-[var(--text-secondary)] underline-offset-4 transition-colors hover:text-[var(--text-primary)] hover:underline"
-                >
-                  {social.label}
-                </a>
-              ))
-            }
-          </div>
-        </div>
       </div>
     </div>
 
-    <!-- Bottom Legal, Adaptive Visual Mode & Copyright Bar -->
+    {/* Signature Architectural Colophon & Copyright */}
     <div
-      class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--text-muted)] lg:flex-row lg:items-center"
+      class="flex flex-col items-start justify-between gap-4 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center"
     >
-      <p>
-        © {identity.copyrightYear}
-        {identity.legalName}. All rights reserved.
-      </p>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <p>
+          © {identity.copyrightYear}
+          {identity.legalName}. All rights reserved.
+        </p>
+        <span class="hidden text-[var(--border-strong)] sm:inline" aria-hidden="true">·</span>
+        <span
+          class="font-display text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--accent-premium-text)] opacity-80"
+        >
+          {identity.internalDirection}
+        </span>
+      </div>
 
       <div class="flex flex-wrap items-center gap-5">
         {
@@ -172,7 +292,6 @@ const { identity, navigation, offices } = Astro.props;
             </span>
           ))
         }
-        <ExperienceTierControl client:visible />
       </div>
     </div>
   </div>

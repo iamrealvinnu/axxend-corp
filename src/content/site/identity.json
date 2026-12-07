@@ -22,6 +22,11 @@
       "url": "https://www.linkedin.com/company/axxend-corp/"
     },
     {
+      "platform": "instagram",
+      "label": "Instagram",
+      "url": "https://www.instagram.com/axxend_corp/"
+    },
+    {
       "platform": "twitter",
       "label": "X (Twitter)",
       "url": "https://twitter.com/axxend_corp"
@@ -32,9 +37,9 @@
       "url": "https://www.facebook.com/AxxendCorp/"
     },
     {
-      "platform": "instagram",
-      "label": "Instagram",
-      "url": "https://www.instagram.com/axxend_corp/"
+      "platform": "whatsapp",
+      "label": "WhatsApp",
+      "url": "https://wa.me/233559306410"
     }
   ],
   "seo": {
