@@ -2,6 +2,7 @@ import { ArrowRight, Pause, Play } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useId, useState } from 'react';
 import { ProductBrandMark } from '@/components/products/ProductBrandMark';
+import { withBase } from '@/config/site';
 import { useAdaptiveTier } from '@/hooks/useAdaptiveTier';
 import { MOTION_EASING } from '@/lib/animation/tokens';
 import { cn } from '@/lib/utils';
@@ -227,7 +228,7 @@ function HealthneutronSculpture({
 
       {/* Official HealthNeutron Mark Anchored in Orbit Core */}
       <image
-        href="/images/products/healthneutron-icon.webp"
+        href={withBase('/images/products/healthneutron-icon.webp')}
         x="241"
         y="171"
         width="38"
@@ -700,7 +701,7 @@ export function FeaturedProductsStage({
         logo: product.logo,
         logoDark: product.logoDark,
         logoIcon: product.logoIcon,
-        href: `/products/#${product.anchorId}`,
+        href: withBase(`/products/#${product.anchorId}`),
         ctaLabel: `Explore ${product.name}`,
         accentCssVar: `var(--product-${product.accentToken})`,
         previewKind: product.accentToken,
@@ -713,7 +714,7 @@ export function FeaturedProductsStage({
       tagline: 'Operational velocity with audit-ready governance.',
       glimpse: `${enterpriseApps.length} purpose-built tools replacing manual claims, memos, leave sheets, procurement, SMS alerts, and hiring queues.`,
       highlights: ['Claims & Procurement', 'Leave & Memos', 'Mail-to-SMS & Hiring'],
-      href: '/products/#enterprise-applications',
+      href: withBase('/products/#enterprise-applications'),
       ctaLabel: 'Explore Enterprise Suite',
       accentCssVar: 'var(--product-enterprise)',
       previewKind: 'enterprise',

@@ -1,4 +1,5 @@
 ---
+import { withBase } from '@/config/site';
 import type { CompanyStat, HomePageContent, SiteIdentity } from '@/types/content';
 
 interface Props {
@@ -37,7 +38,7 @@ const { identityCopy, siteIdentity, stats } = Astro.props;
 
         <div class="flex items-center gap-4 border-t border-[var(--border-subtle)] pt-6">
           <img
-            src={siteIdentity.certification.badgePath}
+            src={withBase(siteIdentity.certification.badgePath)}
             alt={siteIdentity.certification.badgeAlt}
             width={52}
             height={61}

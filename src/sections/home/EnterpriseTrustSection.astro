@@ -1,4 +1,5 @@
 ---
+import { withBase } from '@/config/site';
 import type { ClientLogo, HomePageContent } from '@/types/content';
 
 interface Props {
@@ -59,7 +60,7 @@ const { trust, clients } = Astro.props;
             clients.map((client) => (
               <>
                 <img
-                  src={client.logoDarkPath ?? client.logoPath}
+                  src={withBase(client.logoDarkPath ?? client.logoPath)}
                   alt={client.alt}
                   title={client.name}
                   width={140}
@@ -68,7 +69,7 @@ const { trust, clients } = Astro.props;
                   class="logo-for-dark h-10 w-auto max-w-[144px] shrink-0 object-contain opacity-90 transition-opacity hover:opacity-100 sm:h-12"
                 />
                 <img
-                  src={client.logoPath}
+                  src={withBase(client.logoPath)}
                   alt={client.alt}
                   title={client.name}
                   width={140}
@@ -91,7 +92,7 @@ const { trust, clients } = Astro.props;
             clients.map((client) => (
               <>
                 <img
-                  src={client.logoDarkPath ?? client.logoPath}
+                  src={withBase(client.logoDarkPath ?? client.logoPath)}
                   alt=""
                   width={140}
                   height={48}
@@ -100,7 +101,7 @@ const { trust, clients } = Astro.props;
                   class="logo-for-dark h-10 w-auto max-w-[144px] shrink-0 object-contain opacity-90 sm:h-12"
                 />
                 <img
-                  src={client.logoPath}
+                  src={withBase(client.logoPath)}
                   alt=""
                   width={140}
                   height={48}

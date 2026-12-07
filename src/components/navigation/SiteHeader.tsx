@@ -2,7 +2,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { isNavItemCurrent } from '@/config/navigation';
-import { SITE_DEFAULTS } from '@/config/site';
+import { SITE_DEFAULTS, withBase } from '@/config/site';
 import { useAdaptiveTier } from '@/hooks/useAdaptiveTier';
 import type { NavItem } from '@/types/content';
 import { cn } from '@/lib/utils';
@@ -42,19 +42,19 @@ export function SiteHeader({ navItems, currentPathname }: SiteHeaderProps) {
       <div className="axxend-container flex items-center justify-between gap-6">
         {/* Official Brand Logo (theme-aware via CSS without hydration flash) */}
         <a
-          href="/"
+          href={withBase('/')}
           className="group inline-flex shrink-0 items-center rounded-md py-0.5 focus-visible:outline-2 focus-visible:outline-[var(--accent-primary)]"
           aria-label="Axxend Corporation — Return to Home"
         >
           <img
-            src={SITE_DEFAULTS.darkLogoPath}
+            src={withBase(SITE_DEFAULTS.darkLogoPath)}
             alt="Axxend Corporation"
             width={136}
             height={72}
             className="logo-for-dark h-8 w-auto transition-opacity duration-200 group-hover:opacity-90 sm:h-9"
           />
           <img
-            src={SITE_DEFAULTS.lightLogoPath}
+            src={withBase(SITE_DEFAULTS.lightLogoPath)}
             alt="Axxend Corporation"
             width={136}
             height={72}
@@ -85,7 +85,7 @@ export function SiteHeader({ navItems, currentPathname }: SiteHeaderProps) {
               return (
                 <li key={item.id}>
                   <a
-                    href={item.href}
+                    href={withBase(item.href)}
                     aria-current={isCurrent ? 'page' : undefined}
                     className={cn(
                       'relative inline-flex items-center py-1.5 text-sm font-medium transition-colors',
@@ -170,7 +170,7 @@ export function SiteHeader({ navItems, currentPathname }: SiteHeaderProps) {
                         return (
                           <li key={item.id} className="py-3">
                             <a
-                              href={item.href}
+                              href={withBase(item.href)}
                               aria-current={isCurrent ? 'page' : undefined}
                               onClick={() => setMobileOpen(false)}
                               className={cn(

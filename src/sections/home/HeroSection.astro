@@ -1,4 +1,5 @@
 ---
+import { withBase } from '@/config/site';
 import { AxxendIntelligenceCore } from '@/components/visualizations/AxxendIntelligenceCore';
 import type { HomePageContent, SiteIdentity } from '@/types/content';
 
@@ -41,7 +42,7 @@ const { hero, identity } = Astro.props;
 
         <div class="flex flex-wrap items-center gap-4 pt-1">
           <a
-            href={hero.primaryCtaHref}
+            href={withBase(hero.primaryCtaHref)}
             data-testid="hero-primary-cta"
             class="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-[var(--accent-primary-fill)] px-7 py-3.5 text-sm font-semibold text-white shadow-[var(--shadow-accent)] transition-transform duration-200 hover:-translate-y-0.5"
           >
@@ -59,7 +60,7 @@ const { hero, identity } = Astro.props;
           </a>
 
           <a
-            href={hero.secondaryCtaHref}
+            href={withBase(hero.secondaryCtaHref)}
             data-testid="hero-secondary-cta"
             class="inline-flex min-h-12 items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface-card)] px-6 py-3.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-premium)]"
           >

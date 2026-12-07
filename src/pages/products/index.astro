@@ -3,6 +3,7 @@ import SectionHeading from '@/components/layout/SectionHeading.astro';
 import { EnterpriseSuiteSection } from '@/components/products/EnterpriseSuiteSection';
 import { ProductDiscoveryCatalog } from '@/components/products/ProductDiscoveryCatalog';
 import { ProductsMotionEnhancer } from '@/components/products/ProductsMotionEnhancer';
+import { withBase } from '@/config/site';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { contentProvider } from '@/lib/content/astro-provider';
 import FlagshipProductSection from '@/sections/products/FlagshipProductSection.astro';
@@ -24,7 +25,10 @@ const softwareSchemas = flagshipProducts.map((product) => ({
   name: product.name,
   applicationCategory: product.category,
   description: product.shortDescription,
-  url: new URL(`/products/#${product.anchorId}`, siteIdentity.seo.siteUrl).toString(),
+  url: new URL(
+    withBase(`/products/#${product.anchorId}`),
+    Astro.site ?? siteIdentity.seo.siteUrl,
+  ).toString(),
   publisher: {
     '@type': 'Organization',
     name: siteIdentity.legalName,

@@ -3,7 +3,7 @@ import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 
 const SCREENSHOT_DIR =
-  '/Users/gdinexus/.gemini/antigravity-cli/brain/e937757b-91e6-48da-804a-508370857933/screenshots';
+  process.env.PLAYWRIGHT_SCREENSHOT_DIR || path.join(process.cwd(), 'test-results', 'screenshots');
 
 function trackRuntimeErrors(page: Page) {
   const consoleErrors: string[] = [];

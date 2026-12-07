@@ -1,10 +1,15 @@
+import process from 'node:process';
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
+const site = process.env.SITE_URL || 'https://axxendcorp.com';
+const base = process.env.BASE_PATH || '/';
+
 export default defineConfig({
-  site: 'https://axxendcorp.com',
+  site,
+  base,
   devToolbar: {
     enabled: false,
   },

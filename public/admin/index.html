@@ -12,7 +12,7 @@
         var link = document.createElement('link');
         link.rel = 'cms-config-url';
         link.type = 'text/yaml';
-        link.href = isLocal ? '/admin/config.local.yml' : '/admin/config.yml';
+        link.href = isLocal ? 'config.local.yml' : 'config.yml';
         document.head.appendChild(link);
       })();
     </script>

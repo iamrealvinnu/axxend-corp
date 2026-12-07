@@ -1,3 +1,4 @@
+import { withBase } from '@/config/site';
 import { ProductEmblem, type ProductEmblemKind } from '@/components/products/ProductEmblem';
 import { cn } from '@/lib/utils';
 
@@ -44,7 +45,7 @@ export function ProductBrandMark({
     if (logoIcon) {
       return (
         <img
-          src={logoIcon}
+          src={withBase(logoIcon)}
           alt={`${name} icon`}
           width={36}
           height={36}
@@ -72,7 +73,7 @@ export function ProductBrandMark({
       return (
         <span className={cn('inline-flex items-center', className)}>
           <img
-            src={resolvedDark}
+            src={withBase(resolvedDark)}
             alt={`${name} official logo`}
             width={160}
             height={48}
@@ -81,7 +82,7 @@ export function ProductBrandMark({
             className={cn('logo-for-dark', imgClass)}
           />
           <img
-            src={logo}
+            src={withBase(logo)}
             alt={`${name} official logo`}
             width={160}
             height={48}
@@ -95,7 +96,7 @@ export function ProductBrandMark({
 
     return (
       <img
-        src={logo}
+        src={withBase(logo)}
         alt={`${name} official logo`}
         width={215}
         height={40}

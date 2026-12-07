@@ -1,5 +1,5 @@
 ---
-import { SITE_DEFAULTS } from '@/config/site';
+import { SITE_DEFAULTS, withBase } from '@/config/site';
 import type { NavigationConfig, OfficeLocation, SiteIdentity } from '@/types/content';
 
 interface Props {
@@ -55,9 +55,13 @@ const { identity, navigation, offices } = Astro.props;
       class="flex flex-col justify-between gap-6 border-b border-[var(--border-subtle)] pb-7 lg:flex-row lg:items-center"
     >
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-        <a href="/" class="inline-flex shrink-0 items-center" aria-label="Axxend Corporation Home">
+        <a
+          href={withBase('/')}
+          class="inline-flex shrink-0 items-center"
+          aria-label="Axxend Corporation Home"
+        >
           <img
-            src={SITE_DEFAULTS.darkLogoPath}
+            src={withBase(SITE_DEFAULTS.darkLogoPath)}
             alt={identity.brandName}
             width={150}
             height={79}
@@ -65,7 +69,7 @@ const { identity, navigation, offices } = Astro.props;
             loading="lazy"
           />
           <img
-            src={SITE_DEFAULTS.lightLogoPath}
+            src={withBase(SITE_DEFAULTS.lightLogoPath)}
             alt={identity.brandName}
             width={150}
             height={79}
@@ -84,7 +88,7 @@ const { identity, navigation, offices } = Astro.props;
       <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-xs">
         <div class="flex items-center gap-2.5">
           <img
-            src={identity.certification.badgePath}
+            src={withBase(identity.certification.badgePath)}
             alt={identity.certification.badgeAlt}
             width={36}
             height={42}
@@ -207,7 +211,7 @@ const { identity, navigation, offices } = Astro.props;
                   <li>
                     {item.active ? (
                       <a
-                        href={item.href}
+                        href={withBase(item.href)}
                         class="text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
                       >
                         {item.label}

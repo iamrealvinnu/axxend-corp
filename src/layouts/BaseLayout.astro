@@ -1,5 +1,6 @@
 ---
 import '@/styles/global.css';
+import { SITE_DEFAULTS, withBase } from '@/config/site';
 import SiteFooter from '@/components/layout/SiteFooter.astro';
 import { SiteHeader } from '@/components/navigation/SiteHeader';
 import { contentProvider } from '@/lib/content/astro-provider';
@@ -30,16 +31,17 @@ const [identity, navigation, offices] = await Promise.all([
 
 const pageTitle = title ?? identity.defaultTitle;
 const pageDescription = description ?? identity.description;
-const canonicalUrl = new URL(canonicalPath, identity.seo.siteUrl).toString();
-const resolvedOgImage = new URL(ogImage ?? identity.seo.ogImage, identity.seo.siteUrl).toString();
+const siteOrigin = Astro.site ?? new URL(identity.seo.siteUrl);
+const canonicalUrl = new URL(withBase(canonicalPath), siteOrigin).toString();
+const resolvedOgImage = new URL(withBase(ogImage ?? identity.seo.ogImage), siteOrigin).toString();
 const currentPathname = Astro.url.pathname;
 
 const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: identity.legalName,
-  url: identity.seo.siteUrl,
-  logo: new URL('/brand/axxend-logo-dark.png', identity.seo.siteUrl).toString(),
+  url: new URL(withBase('/'), siteOrigin).toString(),
+  logo: new URL(withBase(SITE_DEFAULTS.lightLogoPath), siteOrigin).toString(),
   email: identity.email,
   telephone: identity.phone,
   sameAs: identity.socials.map((s) => s.url),
@@ -62,7 +64,7 @@ const allSchemas = [organizationSchema, ...structuredData];
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/png" href={withBase('/favicon.png')} />
 
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 

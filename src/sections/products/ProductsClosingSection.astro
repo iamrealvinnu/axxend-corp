@@ -1,4 +1,5 @@
 ---
+import { withBase } from '@/config/site';
 import type { ProductsPageContent, SiteIdentity } from '@/types/content';
 
 interface Props {
@@ -41,7 +42,7 @@ const { closing, siteIdentity } = Astro.props;
             {closing.inactiveCtaLabel}
           </span>
           <a
-            href="/"
+            href={withBase('/')}
             class="inline-flex min-h-12 items-center rounded-full bg-[var(--accent-primary-fill)] px-7 py-3 text-sm font-semibold text-white shadow-[var(--shadow-accent)] transition-transform hover:-translate-y-0.5"
           >
             Back to Home Overview
