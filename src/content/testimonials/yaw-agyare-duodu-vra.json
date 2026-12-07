@@ -4,7 +4,8 @@
   "role": "Principal Programmer - MIS",
   "organization": "Volta River Authority, Ghana",
   "quote": "Axxend has provided us with top-notched Microsoft infrastructure solutions making our work easier. They respect project timelines.",
-  "logoPath": "/images/clients/vra.jpg",
+  "logoPath": "/images/clients/vra-light.webp",
+  "logoDarkPath": "/images/clients/vra-dark.webp",
   "logoAlt": "Volta River Authority (VRA) logo",
   "displayOrder": 3
 }

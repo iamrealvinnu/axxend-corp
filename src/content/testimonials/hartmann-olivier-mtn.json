@@ -4,7 +4,8 @@
   "role": "Supervisor IP Networking System",
   "organization": "I.T. Dept - MTN Benin",
   "quote": "Axxend has assisted and supported us with all our Microsoft Infrastructure optimizations, and we are delighted with their performance.",
-  "logoPath": "/images/clients/mtn.jpg",
+  "logoPath": "/images/clients/mtn-light.webp",
+  "logoDarkPath": "/images/clients/mtn-dark.webp",
   "logoAlt": "MTN logo",
   "displayOrder": 4
 }

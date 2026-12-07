@@ -2,7 +2,8 @@
   "id": "agricultural-development-bank",
   "name": "Agricultural Development Bank",
   "sector": "Banking & Financial Services",
-  "logoPath": "/images/clients/adb.jpg",
+  "logoPath": "/images/clients/adb-light.webp",
+  "logoDarkPath": "/images/clients/adb-dark.webp",
   "alt": "Agricultural Development Bank (ADB) logo",
   "displayOrder": 6
 }

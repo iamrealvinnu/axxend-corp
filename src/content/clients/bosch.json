@@ -2,7 +2,8 @@
   "id": "bosch",
   "name": "Robert Bosch Limited",
   "sector": "Engineering & Industrial Technology",
-  "logoPath": "/images/clients/bosch.jpg",
+  "logoPath": "/images/clients/bosch-light.webp",
+  "logoDarkPath": "/images/clients/bosch-dark.webp",
   "alt": "Bosch logo",
   "displayOrder": 11
 }

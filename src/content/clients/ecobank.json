@@ -2,7 +2,8 @@
   "id": "ecobank",
   "name": "Ecobank",
   "sector": "Pan-African Banking",
-  "logoPath": "/images/clients/ecobank.jpg",
+  "logoPath": "/images/clients/ecobank-light.webp",
+  "logoDarkPath": "/images/clients/ecobank-dark.webp",
   "alt": "Ecobank The Pan African Bank logo",
   "displayOrder": 7
 }

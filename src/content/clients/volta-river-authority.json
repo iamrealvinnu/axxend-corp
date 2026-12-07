@@ -2,7 +2,8 @@
   "id": "volta-river-authority",
   "name": "Volta River Authority",
   "sector": "Energy & Utilities",
-  "logoPath": "/images/clients/vra.jpg",
+  "logoPath": "/images/clients/vra-light.webp",
+  "logoDarkPath": "/images/clients/vra-dark.webp",
   "alt": "Volta River Authority (VRA) logo",
   "displayOrder": 10
 }

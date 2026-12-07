@@ -2,7 +2,8 @@
   "id": "orabank",
   "name": "Orabank",
   "sector": "Regional Banking",
-  "logoPath": "/images/clients/orabank.jpg",
+  "logoPath": "/images/clients/orabank-light.webp",
+  "logoDarkPath": "/images/clients/orabank-dark.webp",
   "alt": "Orabank logo",
   "displayOrder": 9
 }

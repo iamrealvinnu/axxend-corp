@@ -2,7 +2,8 @@
   "id": "calbank",
   "name": "CalBank",
   "sector": "Banking & Financial Services",
-  "logoPath": "/images/clients/calbank.jpg",
+  "logoPath": "/images/clients/calbank-light.webp",
+  "logoDarkPath": "/images/clients/calbank-dark.webp",
   "alt": "CalBank Ghana logo",
   "displayOrder": 8
 }

@@ -2,7 +2,8 @@
   "id": "mtn",
   "name": "MTN",
   "sector": "Telecommunications",
-  "logoPath": "/images/clients/mtn.jpg",
+  "logoPath": "/images/clients/mtn-light.webp",
+  "logoDarkPath": "/images/clients/mtn-dark.webp",
   "alt": "MTN logo",
   "displayOrder": 3
 }

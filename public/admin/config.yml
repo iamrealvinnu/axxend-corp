@@ -232,5 +232,6 @@ collections:
       - { label: 'Organization', name: 'organization', widget: 'string' }
       - { label: 'Quote', name: 'quote', widget: 'text' }
       - { label: 'Company Logo Path', name: 'logoPath', widget: 'image', required: false }
+      - { label: 'Company Logo Dark Path', name: 'logoDarkPath', widget: 'image', required: false }
       - { label: 'Company Logo Alt Text', name: 'logoAlt', widget: 'string', required: false }
       - { label: 'Display Order', name: 'displayOrder', widget: 'number', value_type: 'int' }

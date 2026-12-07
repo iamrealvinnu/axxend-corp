@@ -172,6 +172,7 @@ export const clientLogoSchema = z.object({
   name: safeText(2, 100),
   sector: safeText(2, 80),
   logoPath: safeText(2, 200),
+  logoDarkPath: safeText(2, 200).optional(),
   alt: safeText(4, 200),
   displayOrder: z.number().int().min(1),
 });
@@ -183,6 +184,7 @@ export const testimonialSchema = z.object({
   organization: safeText(2, 140),
   quote: safeText(15, 700),
   logoPath: safeText(2, 200).optional(),
+  logoDarkPath: safeText(2, 200).optional(),
   logoAlt: safeText(4, 200).optional(),
   displayOrder: z.number().int().min(1),
 });

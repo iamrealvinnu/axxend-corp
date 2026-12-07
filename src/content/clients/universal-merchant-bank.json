@@ -2,7 +2,8 @@
   "id": "universal-merchant-bank",
   "name": "Universal Merchant Bank",
   "sector": "Banking & Financial Services",
-  "logoPath": "/images/clients/umb.jpg",
+  "logoPath": "/images/clients/umb-light.webp",
+  "logoDarkPath": "/images/clients/umb-dark.webp",
   "alt": "Universal Merchant Bank (UMB) logo",
   "displayOrder": 4
 }

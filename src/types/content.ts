@@ -126,6 +126,7 @@ export interface ClientLogo {
   name: string;
   sector: string;
   logoPath: string;
+  logoDarkPath?: string;
   alt: string;
   displayOrder: number;
 }
@@ -137,6 +138,7 @@ export interface ClientTestimonial {
   organization: string;
   quote: string;
   logoPath?: string;
+  logoDarkPath?: string;
   logoAlt?: string;
   displayOrder: number;
 }

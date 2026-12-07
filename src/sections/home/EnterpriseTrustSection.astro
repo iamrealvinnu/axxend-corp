@@ -17,7 +17,7 @@ const { trust, clients } = Astro.props;
     <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
       <div class="space-y-2">
         <p
-          class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-primary-text)]"
+          class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-primary-text)]"
         >
           {trust.eyebrow}
         </p>
@@ -43,72 +43,100 @@ const { trust, clients } = Astro.props;
       </button>
     </div>
 
-    <!-- Restrained Moving Strip on Capable Devices, Static Grid in Lite / Reduced Motion -->
+    <!-- Direct Flowing Client Logos (Zero Card Boxes or Captions), Responsive Grid in Lite / Reduced Motion -->
     <div
       id="client-marquee-container"
       data-paused="false"
-      class="axxend-marquee-container mt-8 overflow-hidden"
+      class="axxend-marquee-container mt-9 overflow-hidden"
     >
       <div class="axxend-marquee-track" id="client-marquee-track">
-        {
-          clients.map((client) => (
-            <figure class="flex w-44 shrink-0 flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-3">
-              <div class="flex h-16 items-center justify-center overflow-hidden rounded-xl border border-[var(--client-plate-border)] bg-[var(--client-plate-bg)] px-3 py-2">
+        {/* Primary Accessible Direct Transparent Logos */}
+        <div
+          id="client-marquee-primary"
+          class="flex shrink-0 items-center gap-10 pr-10 sm:gap-14 sm:pr-14"
+        >
+          {
+            clients.map((client) => (
+              <>
+                <img
+                  src={client.logoDarkPath ?? client.logoPath}
+                  alt={client.alt}
+                  title={client.name}
+                  width={140}
+                  height={48}
+                  decoding="async"
+                  class="logo-for-dark h-10 w-auto max-w-[144px] shrink-0 object-contain opacity-90 transition-opacity hover:opacity-100 sm:h-12"
+                />
                 <img
                   src={client.logoPath}
                   alt={client.alt}
-                  width={160}
-                  height={90}
+                  title={client.name}
+                  width={140}
+                  height={48}
                   decoding="async"
-                  class="max-h-12 w-auto object-contain"
+                  class="logo-for-light h-10 w-auto max-w-[144px] shrink-0 object-contain opacity-95 transition-opacity hover:opacity-100 sm:h-12"
                 />
-              </div>
-              <figcaption class="mt-2 truncate text-center text-[11px] font-medium text-[var(--text-muted)]">
-                {client.name}
-              </figcaption>
-            </figure>
-          ))
-        }
-        {
-          clients.map((client) => (
-            <figure
-              aria-hidden="true"
-              data-marquee-duplicate="true"
-              class="flex w-44 shrink-0 flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-3"
-            >
-              <div class="flex h-16 items-center justify-center overflow-hidden rounded-xl border border-[var(--client-plate-border)] bg-[var(--client-plate-bg)] px-3 py-2">
+              </>
+            ))
+          }
+        </div>
+
+        {/* Seamless Mirror Strip for Infinite Loop */}
+        <div
+          aria-hidden="true"
+          data-marquee-duplicate="true"
+          class="flex shrink-0 items-center gap-10 pr-10 sm:gap-14 sm:pr-14"
+        >
+          {
+            clients.map((client) => (
+              <>
+                <img
+                  src={client.logoDarkPath ?? client.logoPath}
+                  alt=""
+                  width={140}
+                  height={48}
+                  loading="lazy"
+                  decoding="async"
+                  class="logo-for-dark h-10 w-auto max-w-[144px] shrink-0 object-contain opacity-90 sm:h-12"
+                />
                 <img
                   src={client.logoPath}
                   alt=""
-                  width={160}
-                  height={90}
+                  width={140}
+                  height={48}
                   loading="lazy"
-                  class="max-h-12 w-auto object-contain"
+                  decoding="async"
+                  class="logo-for-light h-10 w-auto max-w-[144px] shrink-0 object-contain opacity-95 sm:h-12"
                 />
-              </div>
-              <figcaption class="mt-2 truncate text-center text-[11px] font-medium text-[var(--text-muted)]">
-                {client.name}
-              </figcaption>
-            </figure>
-          ))
-        }
+              </>
+            ))
+          }
+        </div>
       </div>
     </div>
 
-    <p class="mt-5 text-xs text-[var(--text-muted)]">{trust.disclaimer}</p>
+    <p class="mt-7 text-xs text-[var(--text-muted)]">{trust.disclaimer}</p>
   </div>
 </section>
 
 <style>
   html[data-tier='lite'] #client-marquee-track,
   html[data-reduced-motion='true'] #client-marquee-track {
-    display: grid;
+    display: block;
     width: 100%;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   }
 
-  html[data-tier='lite'] [data-marquee-duplicate='true'],
-  html[data-reduced-motion='true'] [data-marquee-duplicate='true'],
+  html[data-tier='lite'] #client-marquee-primary,
+  html[data-reduced-motion='true'] #client-marquee-primary {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    padding-right: 0;
+    gap: 1.5rem 2rem;
+  }
+
+  html[data-tier='lite'] #client-marquee-container [data-marquee-duplicate='true'],
+  html[data-reduced-motion='true'] #client-marquee-container [data-marquee-duplicate='true'],
   html[data-tier='lite'] #client-marquee-toggle,
   html[data-reduced-motion='true'] #client-marquee-toggle {
     display: none;
