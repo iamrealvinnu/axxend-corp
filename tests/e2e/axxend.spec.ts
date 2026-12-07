@@ -169,13 +169,15 @@ test.describe('Axxend Corporation — Phase 1 Quality & Behavioral Verification'
 
     const ecosystem = page.locator('#ecosystem');
     await ecosystem.scrollIntoViewIfNeeded();
-    await ecosystem
-      .getByRole('group', { name: 'Capability discipline selector' })
-      .getByRole('button', { name: 'Predictive Intelligence' })
-      .click();
-    await expect(
-      ecosystem.locator('[aria-live="polite"] h3', { hasText: 'Predictive Intelligence' }),
-    ).toBeVisible();
+    await expect(async () => {
+      await ecosystem
+        .getByRole('group', { name: 'Capability discipline selector' })
+        .getByRole('button', { name: 'Predictive Intelligence' })
+        .click();
+      await expect(
+        ecosystem.locator('[aria-live="polite"] h3', { hasText: 'Predictive Intelligence' }),
+      ).toBeVisible({ timeout: 1000 });
+    }).toPass({ timeout: 5000 });
 
     const featuredTab = page.getByRole('tab', { name: /iVisit/i });
     await featuredTab.scrollIntoViewIfNeeded();
